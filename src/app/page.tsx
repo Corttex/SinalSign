@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { OfficialServicesBannerGrid } from "@/components/portal/OfficialServicesBannerGrid";
 import { InstitutionalAuthoritySection } from "@/components/portal/InstitutionalAuthoritySection";
 import { ClientsLogoCarousel } from "@/components/portal/ClientsLogoCarousel";
@@ -12,6 +13,7 @@ import { FinalCtaConversationSection } from "@/components/portal/FinalCtaConvers
 import { ComprehensiveFooter } from "@/components/portal/ComprehensiveFooter";
 import { SinalSignLogo } from "@/components/brand/SinalSignLogo";
 import { siteConfig } from "@/lib/seo";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import {
   ArrowUpRight,
   ShieldCheck,
@@ -43,7 +45,7 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-4 sm:py-6 flex flex-col gap-8 sm:gap-12 md:gap-16">
           {/* Bloco Hero Principal */}
           <div className="pt-2 sm:pt-4 pb-10 sm:pb-14 md:pb-20 flex flex-col gap-6 sm:gap-8 max-w-5xl">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full liquid-pill text-[11px] sm:text-xs text-[#85BCD7] w-fit font-mono border border-[#85BCD7]/30 backdrop-blur-md">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full liquid-pill text-xs text-[#85BCD7] w-fit font-heading font-semibold border border-[#85BCD7]/30 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
               <span>FABRICAÇÃO PRÓPRIA DE COMUNICAÇÃO VISUAL &amp; SINALIZAÇÃO NO DF</span>
             </div>
@@ -110,59 +112,59 @@ export default function HomePage() {
             color: "text-[#85BCD7]",
           },
         ].map((item, idx) => (
-          <div key={idx} className="liquid-glass p-3.5 sm:p-6 flex flex-col justify-start gap-2.5 sm:gap-5">
+          <RevealItem key={idx} index={idx} className="h-full"><div className="liquid-glass h-full p-3.5 sm:p-6 flex flex-col justify-start gap-2.5 sm:gap-5">
             <div className="h-6 sm:h-7 flex items-center">
               <item.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${item.color}`} />
             </div>
             <div className="min-h-[36px] sm:min-h-[48px] flex items-center">
-              <h4 className="text-xs sm:text-base font-semibold text-white tracking-tight leading-snug font-heading">
+              <h4 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug font-heading">
                 {item.title}
               </h4>
             </div>
-            <p className="text-[10px] sm:text-xs text-neutral-400 leading-relaxed font-sans pt-1 border-t border-white/5 line-clamp-3 sm:line-clamp-none">
+            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans pt-1 border-t border-white/5 line-clamp-3 sm:line-clamp-none">
               {item.desc}
             </p>
-          </div>
+          </div></RevealItem>
         ))}
       </section>
 
       {/* 4. As 17 Categorias Oficiais dos Serviços (Blocos em Banner com Imagem de Fundo) */}
-      <OfficialServicesBannerGrid />
+      <Reveal><OfficialServicesBannerGrid /></Reveal>
 
       {/* 5. Carrossel Contínuo com Logos dos Clientes Atendidos */}
-      <ClientsLogoCarousel />
+      <Reveal><ClientsLogoCarousel /></Reveal>
 
       {/* 5.1 Prova Social: Carrossel do Google com Nota 4.9 e as 10 Últimas Avaliações */}
-      <GoogleReviewsCarousel />
+      <Reveal><GoogleReviewsCarousel /></Reveal>
 
       {/* 6. Autoridade Institucional: Nós Projetamos, Prestamos os Serviços e Gerenciamos sua Obra */}
       <div id="institucional">
-        <InstitutionalAuthoritySection />
+        <Reveal><InstitutionalAuthoritySection /></Reveal>
       </div>
 
       {/* 7. Galeria dos Clientes Atendidos com Fichas Técnicas Reais */}
-      <PortfolioGallery />
+      <Reveal><PortfolioGallery /></Reveal>
 
       {/* 8. Simulador Dinâmico Seguro de Pré-Orçamento ($m²) */}
-      <QuoteSimulator />
+      <Reveal><QuoteSimulator /></Reveal>
 
       {/* 9. Guia Técnico & FAQ */}
       <div id="faq">
-        <FaqSection />
+        <Reveal><FaqSection /></Reveal>
       </div>
 
       {/* 10. Bloco Final de Alta Conversão: "Tem uma ideia e quer colocar em prática? (Vamos conversar)" */}
-      <FinalCtaConversationSection />
+      <Reveal><FinalCtaConversationSection /></Reveal>
 
       {/* 11. Cobertura Regional de Brasília e Entorno */}
-      <section className="liquid-glass p-5 sm:p-8 space-y-4 sm:space-y-6">
+      <Reveal><section className="liquid-glass p-5 sm:p-8 space-y-4 sm:space-y-6">
         <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-white/10">
           <div>
-            <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight flex items-center gap-2 font-heading">
+            <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2 font-heading">
               <MapPin className="w-5 h-5 text-[#85BCD7] shrink-0" />
               <span>Atendimento &amp; Instalação Técnica em Todo o Distrito Federal e Entorno</span>
             </h3>
-            <p className="text-xs text-neutral-400 font-sans mt-0.5">
+            <p className="text-xs sm:text-sm text-neutral-400 font-sans mt-0.5">
               Fabricação com medição in-loco e instalação profissional nas seguintes regiões:
             </p>
           </div>
@@ -170,32 +172,69 @@ export default function HomePage() {
 
         <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {[
-            "Plano Piloto (Asa Sul & Asa Norte)",
-            "Águas Claras",
-            "Taguatinga",
-            "Sudoeste & Octogonal",
-            "Noroeste",
-            "Lago Sul & Lago Norte",
-            "Guará I e II",
-            "Vicente Pires",
-            "Ceilândia & Samambaia",
-            "SIA & SOF Sul/Norte",
-            "Sobradinho & Planaltina",
-            "Gama & Santa Maria",
-            "Valparaíso de Goiás & Luziânia",
-          ].map((region, i) => (
-            <span
-              key={i}
-              className="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10 text-neutral-300 hover:border-[#85BCD7]/40 transition-colors"
+            { label: "Recanto das Emas (Sede & Fábrica)", href: "/comunicacao-visual-recanto-das-emas-df" },
+            { label: "Plano Piloto — Asa Sul", href: "/comunicacao-visual-asa-sul-brasilia" },
+            { label: "Plano Piloto — Asa Norte", href: "/comunicacao-visual-asa-norte-brasilia" },
+            { label: "Águas Claras", href: "/comunicacao-visual-aguas-claras" },
+            { label: "Taguatinga", href: "/comunicacao-visual-taguatinga-df" },
+            { label: "Sudoeste & Noroeste", href: "/comunicacao-visual-sudoeste-noroeste-df" },
+            { label: "Lago Sul & Lago Norte", href: "/comunicacao-visual-lago-sul-lago-norte-df" },
+            { label: "Guará I e II & Vicente Pires", href: "/comunicacao-visual-guara-vicente-pires-df" },
+            { label: "Ceilândia & Samambaia", href: "/comunicacao-visual-ceilandia-samambaia-df" },
+            { label: "SIA & SOF Sul/Norte", href: "/comunicacao-visual-sia-sof-brasilia" },
+            { label: "Sobradinho & Planaltina", href: "/comunicacao-visual-sobradinho-planaltina-df" },
+            { label: "Gama & Santa Maria", href: "/comunicacao-visual-gama-santa-maria-df" },
+            { label: "Valparaíso de Goiás & Entorno DF", href: "/comunicacao-visual-valparaiso-entorno-df" },
+          ].map((region) => (
+            <Link
+              key={region.href}
+              href={region.href}
+              className="text-xs sm:text-sm font-sans font-medium px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10 text-neutral-300 hover:text-white hover:border-[#85BCD7]/60 hover:bg-[#303590]/30 transition-colors"
             >
-              • {region}
-            </span>
+              • {region.label}
+            </Link>
           ))}
         </div>
-      </section>
+
+        {/* Diretório Rápido de Guias e Especialidades Técnicas (100% das Páginas Pilares Conectadas) */}
+        <div className="pt-4 border-t border-white/10 space-y-2.5">
+          <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#85BCD7] block">
+            Especialidades Técnicas &amp; Guias de Engenharia Visual no DF:
+          </span>
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
+            {[
+              { label: "Sinalização em Brasília", href: "/sinalizacao-em-brasilia" },
+              { label: "Comunicação Visual no DF", href: "/comunicacao-visual-brasilia" },
+              { label: "Fachadas em ACM", href: "/fachadas-em-acm-brasilia" },
+              { label: "Letras Caixa 3D & LED", href: "/letras-caixa-brasilia" },
+              { label: "Letreiros Luminosos & Totens", href: "/letreiros-luminosos-totens-brasilia" },
+              { label: "Corte a Laser em Acrílico", href: "/corte-laser-acrilico-brasilia" },
+              { label: "Logo em Acrílico p/ Recepção", href: "/logo-acrilico-recepcao-brasilia" },
+              { label: "Placas em Acrílico p/ Consultórios", href: "/placas-acrilico-consultorio-brasilia" },
+              { label: "Placas em PS e PVC", href: "/placas-ps-pvc-sinalizacao-brasilia" },
+              { label: "Impressão Digital UV & DTF", href: "/impressao-digital-uv-dtf-brasilia" },
+              { label: "Adesivos & Plotagem de Frotas", href: "/adesivos-plotagem-veiculos-brasilia" },
+              { label: "Adesivos Jateados p/ Vidros", href: "/adesivos-jateados-vidros-divisorias-df" },
+              { label: "Vitrines & Tapumes de Shopping", href: "/adesivacao-vitrines-tapumes-shoppings-df" },
+              { label: "Banners & Lonas 440g", href: "/impressao-banners-lonas-brasilia" },
+              { label: "Backdrops p/ Eventos e Congressos", href: "/backdrops-eventos-congressos-brasilia" },
+              { label: "Sinalização Viária & Condomínios", href: "/sinalizacao-viaria-estacionamentos-df" },
+              { label: "Como Orçar Fachada em ACM no DF", href: "/quanto-custa-fachada-acm-preco-m2-brasilia" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs sm:text-sm font-sans px-3 py-1 rounded-lg bg-white/[0.02] border border-white/10 text-neutral-300 hover:text-[#85BCD7] hover:border-[#85BCD7]/50 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section></Reveal>
 
       {/* 12. Rodapé Completo */}
-      <ComprehensiveFooter />
+      <Reveal><ComprehensiveFooter /></Reveal>
       </div>
     </div>
   );

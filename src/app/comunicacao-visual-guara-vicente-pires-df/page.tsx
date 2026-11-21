@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual no Guará e Vicente Pires (DF) | Sinal Sign",
   description:
     "Projetos de fachadas em ACM, letreiros em relevo 3D, banners, faixas e adesivos comerciais para o comércio do Guará I e II e Vicente Pires no Distrito Federal.",
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-guara-vicente-pires-df", defaultMetadata);
+}
+
 export default function ComunicacaoVisualGuaraVicentePiresPage() {
   return (
     <PillarPageLayout
@@ -44,7 +49,7 @@ export default function ComunicacaoVisualGuaraVicentePiresPage() {
         { label: "Visita Técnica no Local", value: "Atendimento em até 24 horas para levantamento de medidas" },
         { label: "Garantia Térmica", value: "Pintura resistente ao sol forte e às chuvas intensas do DF" },
         { label: "Equipe de Instalação", value: "Montadores próprios certificados e veículos equipados" },
-        { label: "Preço de Fábrica", value: "Fabricação direta sem custos de intermediários" },
+        { label: "Fabricação Direta", value: "Produção própria sem intermediários" },
       ]}
       materialsUsed={[
         "Chapas de Alumínio Composto ACM 3mm e 4mm",
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualGuaraVicentePiresPage() {
           niche: "Gastronomia & Comércio",
           location: "Guará II - DF",
           specs: "Fachada em ACM preto fosco com letras em aço escovado e retroiluminação LED quente de alta elegância.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         },
         {
           clientName: "Condomínio Residencial Fechado",
           niche: "Condomínio Horizontal",
           location: "Vicente Pires (Rua 4) - DF",
           specs: "Totem monolítico de portaria com letras em relevo vazadas iluminadas e placas de trânsito internas.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
         }
       ]}
       faqs={[

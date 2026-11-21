@@ -1,10 +1,11 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual em Ceilândia e Samambaia (DF) | Sinal Sign",
   description:
-    "Soluções em Comunicação Visual de alto impacto e preço de fábrica para Ceilândia Centro, Ceilândia Sul/Norte e Samambaia DF: Fachadas em ACM, Letreiros Luminosos, Lonas e Banners.",
+    "Soluções em Comunicação Visual de alto impacto e fabricação própria para Ceilândia Centro, Ceilândia Sul/Norte e Samambaia DF: Fachadas em ACM, Letreiros Luminosos, Lonas e Banners.",
   alternates: {
     canonical: "https://sinalsign.com.br/comunicacao-visual-ceilandia-samambaia-df",
   },
@@ -25,13 +26,17 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-ceilandia-samambaia-df", defaultMetadata);
+}
+
 export default function ComunicacaoVisualCeilandiaSamambaiaPage() {
   return (
     <PillarPageLayout
       slugPath="/comunicacao-visual-ceilandia-samambaia-df"
       categoryBadge="COMÉRCIO POPULAR, ATACADO & GRANDES REDES"
       h1Title="Comunicação Visual em Ceilândia e Samambaia (DF)"
-      subtitle="Estruturas de grande impacto visual, lonas reforçadas de alta durabilidade, fachadas em ACM e letreiros iluminados com preço direto de fábrica para Ceilândia e Samambaia."
+      subtitle="Estruturas de grande impacto visual, lonas reforçadas de alta durabilidade, fachadas em ACM e letreiros iluminados com fabricação direta para Ceilândia e Samambaia."
       primaryKeyword="Comunicação Visual em Ceilândia e Samambaia"
       descriptionText={[
         "Ceilândia é a cidade mais populosa e com um dos maiores polos econômicos independentes do Distrito Federal, abrigando milhares de empresas na Feira Central, Ceilândia Centro (CNM/CNN), Ceilândia Sul, Norte e Setor de Indústria da Ceilândia. Ao lado, Samambaia vive uma franca expansão comercial ao longo da Primeira e Segunda Avenidas.",
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualCeilandiaSamambaiaPage() {
           niche: "Alimentos & Varejo Popular",
           location: "Ceilândia Centro - DF",
           specs: "Fachada monumental de 48m de extensão em ACM vermelho e amarelo com letras bloco de 1,50m de altura iluminadas.",
-          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg"
+          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"
         },
         {
           clientName: "Rede de Óticas e Acessórios",
           niche: "Ótica & Saúde Visual",
           location: "Samambaia Sul (Primeira Avenida) - DF",
           specs: "Revestimento de testeira em ACM preto brilhante com blade sign circular dupla face para calçada.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         }
       ]}
       faqs={[

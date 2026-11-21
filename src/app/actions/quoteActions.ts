@@ -2,9 +2,13 @@
 
 import { prisma } from "@/lib/prisma";
 import { sendMetaServerEvent } from "@/lib/metaCapi";
+import { siteConfig } from "@/lib/seo";
 import { headers } from "next/headers";
 
-interface QuoteSimulationInput {
+// Sem estimativas de valor: o site apenas organiza o briefing do cliente
+// e o envia pronto para o WhatsApp comercial (orçamento é feito pela equipe).
+
+interface BriefingInput {
   serviceType: "FACHADA_ACM" | "LETRA_CAIXA" | "IMPRESSAO_UV" | "TOTEM";
   widthMeters: number;
   heightMeters: number;
@@ -16,108 +20,36 @@ interface QuoteSimulationInput {
   region?: string;
 }
 
-interface QuoteSimulationResult {
+interface BriefingResult {
   success: boolean;
   squareMeters: number;
-  estimatedMin: number;
-  estimatedMax: number;
   summary: string;
   whatsappDirectUrl: string;
 }
 
-// TABELA BASE DE ENGENHARIA (MANTIDA 100% NO SERVIDOR - NADA VAZA PARA O CLIENTE)
-const PRICING_RULES = {
-  FACHADA_ACM: {
-    baseM2: 380, // Preço base m²
-    materials: {
-      acm_3mm_polietileno: 1.0,
-      acm_3mm_pvdf: 1.25,
-      acm_4mm_mineral: 1.45,
-      acm_amadeirado: 1.35,
-    },
-    lighting: {
-      NONE: 0,
-      LED_DIRECT: 120, // por m²
-      HALO_BACKLIGHT: 160,
-    },
-  },
-  LETRA_CAIXA: {
-    baseM2: 550,
-    materials: {
-      acrilico_espelhado: 1.2,
-      inox_escovado: 1.4,
-      pvc_expandido: 0.9,
-    },
-    lighting: {
-      NONE: 0,
-      LED_DIRECT: 180,
-      HALO_BACKLIGHT: 220,
-    },
-  },
-  IMPRESSAO_UV: {
-    baseM2: 120,
-    materials: {
-      lona_frontlight: 0.8,
-      adesivo_vinil_polimerico: 1.0,
-      adesivo_jateado: 1.3,
-      chapa_ps_uv: 1.5,
-    },
-    lighting: {
-      NONE: 0,
-      LED_DIRECT: 0,
-      HALO_BACKLIGHT: 0,
-    },
-  },
-  TOTEM: {
-    baseM2: 850,
-    materials: {
-      acm_com_estrutura: 1.0,
-      dupla_face_iluminado: 1.5,
-    },
-    lighting: {
-      NONE: 0,
-      LED_DIRECT: 250,
-      HALO_BACKLIGHT: 250,
-    },
-  },
+const SERVICE_LABEL: Record<BriefingInput["serviceType"], string> = {
+  FACHADA_ACM: "Fachada em ACM",
+  LETRA_CAIXA: "Letra Caixa",
+  IMPRESSAO_UV: "Impressão UV / Adesivo",
+  TOTEM: "Totem",
 };
 
-export async function calculateQuoteSecure(
-  input: QuoteSimulationInput
-): Promise<QuoteSimulationResult> {
-  const {
-    serviceType,
-    widthMeters,
-    heightMeters,
-    materialFinish,
-    lightingType,
-    clientName,
-    clientPhone,
-    niche,
-    region,
-  } = input;
+const LIGHTING_LABEL: Record<BriefingInput["lightingType"], string> = {
+  NONE: "Sem iluminação",
+  LED_DIRECT: "LED direto",
+  HALO_BACKLIGHT: "Halo / backlight",
+};
 
-  // Sanitização e Validação Estrita de Limites Físicos
+export async function buildBriefingSecure(input: BriefingInput): Promise<BriefingResult> {
+  const { serviceType, widthMeters, heightMeters, materialFinish, lightingType, clientName, clientPhone, niche, region } = input;
+
   const width = Math.min(Math.max(Number(widthMeters) || 1, 0.2), 50);
   const height = Math.min(Math.max(Number(heightMeters) || 1, 0.2), 20);
   const squareMeters = parseFloat((width * height).toFixed(2));
+  const service = SERVICE_LABEL[serviceType] ?? SERVICE_LABEL.FACHADA_ACM;
+  const lighting = LIGHTING_LABEL[lightingType] ?? LIGHTING_LABEL.NONE;
+  const note = `Briefing: ${service} - ${squareMeters}m² (${width}x${height}m), ${materialFinish}, ${lighting}`;
 
-  const rule = PRICING_RULES[serviceType] || PRICING_RULES.FACHADA_ACM;
-  const finishMultiplier =
-    (rule.materials as Record<string, number>)[materialFinish] || 1.0;
-  const lightAddon =
-    (rule.lighting as Record<string, number>)[lightingType] || 0;
-
-  // Cálculo de Custo e Margem Comercial Protegida
-  const baseCost = squareMeters * rule.baseM2 * finishMultiplier;
-  const lightingCost = squareMeters * lightAddon;
-  const totalBase = baseCost + lightingCost;
-
-  // Faixa de segurança para orçamento preliminar (estimativa de engenharia)
-  const estimatedMin = Math.round(totalBase * 0.95);
-  const estimatedMax = Math.round(totalBase * 1.15);
-
-  // Registro do Lead no Banco de Dados se telefone foi informado
   if (clientPhone && clientPhone.length >= 10) {
     const cleanPhone = clientPhone.replace(/\D/g, "");
     const formattedPhone = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
@@ -130,7 +62,7 @@ export async function calculateQuoteSecure(
           niche: niche || "Geral",
           cityRegion: region || "Brasília - DF",
           stage: "QUOTING",
-          notes: `Simulação m²: ${serviceType} - ${squareMeters}m² (${width}x${height}m). Est: R$ ${estimatedMin} - R$ ${estimatedMax}`,
+          notes: note,
         },
         create: {
           name: clientName || "Lead do Simulador",
@@ -139,52 +71,44 @@ export async function calculateQuoteSecure(
           cityRegion: region || "Brasília - DF",
           source: "SITE_SIMULATOR",
           stage: "QUOTING",
-          notes: `Simulação m²: ${serviceType} - ${squareMeters}m² (${width}x${height}m). Est: R$ ${estimatedMin} - R$ ${estimatedMax}`,
+          notes: note,
         },
       });
 
-      // Disparo Seguro de Conversão Server-Side para Meta Ads CAPI
       const reqHeaders = await headers();
-      const clientIp = reqHeaders.get("x-forwarded-for")?.split(",")[0]?.trim();
-      const userAgent = reqHeaders.get("user-agent") || undefined;
-
       await sendMetaServerEvent({
         eventName: "Lead",
         userData: {
-          clientIpAddress: clientIp,
-          clientUserAgent: userAgent,
+          clientIpAddress: reqHeaders.get("x-forwarded-for")?.split(",")[0]?.trim(),
+          clientUserAgent: reqHeaders.get("user-agent") || undefined,
           phone: formattedPhone,
         },
-        customData: {
-          contentName: `Simulador - ${serviceType}`,
-          value: estimatedMin,
-          currency: "BRL",
-        },
+        customData: { contentName: `Simulador - ${serviceType}` },
       });
     } catch (e) {
       console.error("[Prisma/CAPI Lead Save Warning]:", e);
     }
   }
 
-  const messageText = encodeURIComponent(
-    `Olá! Fiz uma simulação técnica no site da Sinal Sign:\n` +
-      `*Serviço:* ${serviceType}\n` +
-      `*Medida:* ${width}m x ${height}m (${squareMeters} m²)\n` +
-      `*Material/Acabamento:* ${materialFinish}\n` +
-      `*Iluminação:* ${lightingType}\n` +
-      `*Estimativa:* R$ ${estimatedMin.toLocaleString("pt-BR")} a R$ ${estimatedMax.toLocaleString("pt-BR")}\n` +
-      `Gostaria de agendar a medição no local / refinar o projeto.`
-  );
+  const cleanName = clientName?.trim() || "Cliente (não informado)";
+  const cleanRegion = region?.trim() || "Brasília - DF";
+  const cleanNiche = niche?.trim() || "Comercial / Corporativo";
 
-  const whatsappDirectUrl = `https://wa.me/5561984853485?text=${messageText}`;
+  const text =
+    `Olá, equipe Sinal Sign! Preenchi este briefing técnico no site:\n\n` +
+    `*Nome / Empresa:* ${cleanName}\n` +
+    `*Região de Instalação:* ${cleanRegion}\n` +
+    `*Segmento:* ${cleanNiche}\n` +
+    `*Serviço:* ${service}\n` +
+    `*Medida aproximada:* ${width}m x ${height}m (${squareMeters} m²)\n` +
+    `*Material/Acabamento:* ${materialFinish}\n` +
+    `*Iluminação:* ${lighting}\n\n` +
+    `Gostaria de agendar a medição técnica no local e receber o orçamento.`;
 
   return {
     success: true,
     squareMeters,
-    estimatedMin,
-    estimatedMax,
-    summary: `${squareMeters} m² projetados (${width}m x ${height}m)`,
-    whatsappDirectUrl,
+    summary: `${squareMeters} m² (${width}m x ${height}m)`,
+    whatsappDirectUrl: `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`,
   };
 }
-

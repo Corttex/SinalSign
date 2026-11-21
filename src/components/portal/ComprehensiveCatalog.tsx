@@ -20,7 +20,7 @@ export function ComprehensiveCatalog() {
             <Cpu className="w-3.5 h-3.5 text-[#F7E540]" />
             CATÁLOGO INDUSTRIAL COMPLETO DE FABRICAÇÃO PRÓPRIA
           </div>
-          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight font-serif italic">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight font-heading uppercase">
             Engenharia de Materiais, Acrílicos, PS &amp; Adesivos
           </h2>
           <p className="text-sm text-neutral-400 font-sans mt-2 max-w-2xl">
@@ -65,14 +65,14 @@ export function ComprehensiveCatalog() {
 
               {/* Espessuras / Tamanhos disponíveis */}
               <div className="pt-2 border-t border-white/10 space-y-1">
-                <span className="text-[10px] font-mono text-[#85BCD7] uppercase tracking-wider block">
+                <span className="text-xs font-mono text-[#85BCD7] uppercase tracking-wider block">
                   Espessuras / Formatos:
                 </span>
                 <div className="flex flex-wrap gap-1">
                   {service.thicknessesOrSizes.slice(0, 4).map((th, idx) => (
                     <span
                       key={idx}
-                      className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-neutral-300"
+                      className="text-xs font-mono px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-neutral-300"
                     >
                       {th}
                     </span>
@@ -82,10 +82,10 @@ export function ComprehensiveCatalog() {
 
               {/* Aplicações Práticas */}
               <div className="pt-2 border-t border-white/10 space-y-1">
-                <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block">
+                <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
                   Principais Aplicações:
                 </span>
-                <ul className="text-[11px] text-neutral-300 font-sans space-y-1">
+                <ul className="text-xs text-neutral-300 font-sans space-y-1">
                   {service.applications.slice(0, 3).map((app, i) => (
                     <li key={i} className="flex items-start gap-1.5">
                       <Check className="w-3 h-3 text-[#F7E540] shrink-0 mt-0.5" />

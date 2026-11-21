@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual na Asa Norte em Brasília (DF) | Sinal Sign",
   description:
     "Comunicação visual para as CLN, W3 Norte, polo gastronômico e Setor Hospitalar Norte no DF. Fachadas em ACM, Letras Caixa LED, Totens e Placas Corporativas.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-asa-norte-brasilia", defaultMetadata);
+}
 
 export default function ComunicacaoVisualAsaNortePage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualAsaNortePage() {
           niche: "Centro Empresarial & Hoteleiro",
           location: "Setor Hoteleiro Norte - Asa Norte / DF",
           specs: "Totem monolítico de entrada e letras caixa volumétricas em aço inox escovado com iluminação retroiluminada.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.webp"
         },
         {
           clientName: "Kubitschek Plaza Hotel",
           niche: "Hotelaria & Gastronomia Nobre",
           location: "SHN - Asa Norte / DF",
           specs: "Letras bloco de grande formato em aço inox 304 com fixadores prolongadores metálicos de alta resistência.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.webp"
         }
       ]}
       faqs={[

@@ -13,7 +13,7 @@ export function ProductsBannerCatalog() {
             <Sparkles className="w-3.5 h-3.5 text-[#F7E540]" />
             SOLUÇÕES COMPLETAS DE FABRICAÇÃO PRÓPRIA NO DF
           </div>
-          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight font-serif italic">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight font-heading uppercase">
             Nossas Soluções em Comunicação Visual &amp; Sinalização
           </h2>
           <p className="text-sm text-neutral-300 font-sans mt-2 max-w-2xl">
@@ -55,7 +55,7 @@ export function ProductsBannerCatalog() {
 
               {/* Topo do Bloco: Badge da Categoria */}
               <div className="relative z-10 flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
+                <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
                   {item.categoryBadge}
                 </span>
 
@@ -75,7 +75,7 @@ export function ProductsBannerCatalog() {
                 </p>
 
                 {/* Bullets Rápidos */}
-                <div className="pt-2 border-t border-white/10 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono text-neutral-400">
+                <div className="pt-2 border-t border-white/10 flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-neutral-400">
                   {item.bullets.slice(0, 2).map((bullet, idx) => (
                     <span key={idx} className="flex items-center gap-1.5 text-neutral-300">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#85BCD7]" />

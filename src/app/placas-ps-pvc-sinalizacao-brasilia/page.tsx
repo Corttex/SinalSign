@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Placas em PS e PVC para Sinalização Predial em Brasília (DF) | Sinal Sign",
   description:
     "Placas rígidas em Poliestireno (PS) 1mm a 3mm e PVC Expandido usinado no DF. Sinalização de segurança de bombeiros, rotas de fuga fotoluminescentes, garagens e condomínios.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/placas-ps-pvc-sinalizacao-brasilia", defaultMetadata);
+}
 
 export default function PlacasPsPvcSinalizacaoPage() {
   return (

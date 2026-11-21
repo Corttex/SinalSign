@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Corte a Laser em Acrílico em Brasília (DF) | Precisão e Polimento — Sinal Sign",
   description:
     "Usinagem milimétrica e corte a laser de chapas de acrílico cristal virgem, espelhado (dourado, prata, rosé) de 2mm a 20mm no DF. Bisotê, arestas diamantadas e gravação.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/corte-laser-acrilico-brasilia", defaultMetadata);
+}
 
 export default function CorteLaserAcrilicoPage() {
   return (
@@ -77,14 +82,14 @@ export default function CorteLaserAcrilicoPage() {
           niche: "Advocacia de Luxo",
           location: "Asa Sul - DF",
           specs: "Letras e brasão cortados a laser em acrílico espelhado dourado 5mm com arestas perfeitas sobre ripado de madeira nobre.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         },
         {
           clientName: "ABDI",
           niche: "Órgão Governamental",
           location: "Setor Bancário Norte - DF",
           specs: "Tipografia institucional em acrílico cristal virgem 10mm cortada a laser com esmaltação técnica pantone.",
-          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.jpeg"
+          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.webp"
         }
       ]}
       faqs={[

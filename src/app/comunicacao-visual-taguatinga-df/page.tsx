@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual em Taguatinga (DF) | Fachadas, Letras e Lonas — Sinal Sign",
   description:
     "Comunicação visual para o maior polo comercial do DF: Taguatinga Centro, Taguatinga Sul, Norte e Pistão Sul. Fachadas em ACM, Letreiros 3D, Lonas e Totens Comerciais.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-taguatinga-df", defaultMetadata);
+}
 
 export default function ComunicacaoVisualTaguatingaPage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualTaguatingaPage() {
           niche: "Setor Automotivo",
           location: "Pistão Sul - Taguatinga / DF",
           specs: "Fachada em ACM azul royal de 34m de extensão com pórtico de entrada e letras caixa de 1,20m iluminadas.",
-          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg"
+          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"
         },
         {
           clientName: "Mega Loja de Varejo Comercial",
           niche: "Comércio e Calçados",
           location: "Taguatinga Centro - DF",
           specs: "Revestimento em ACM com testeira em balanço e painel backlight de lona translúcida de alto brilho.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         }
       ]}
       faqs={[

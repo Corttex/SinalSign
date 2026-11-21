@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual e Sinalização Industrial no SIA e SOF (DF) | Sinal Sign",
   description:
     "Comunicação visual para indústrias, distribuidoras e galpões no Setor de Indústria e Abastecimento (SIA) e SOF Sul/Norte. Fachadas robustas em ACM, totens industriais e sinalização técnica.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-sia-sof-brasilia", defaultMetadata);
+}
 
 export default function ComunicacaoVisualSiaSofPage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualSiaSofPage() {
           niche: "Logística & Farmacêutica",
           location: "SIA Trecho 3 - Brasília / DF",
           specs: "Pórtico monumental de entrada em ACM 4mm cinza e azul de 42m com identificação de 12 docas em relevo.",
-          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg"
+          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"
         },
         {
           clientName: "Concessionária de Máquinas e Caminhões",
           niche: "Veículos Pesados & Agronegócio",
           location: "SIA Trecho 1 - DF",
           specs: "Totem monolítico de solo de 7,50m de altura com iluminação LED interna e letreiros frontais tridimensionais.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.webp"
         }
       ]}
       faqs={[

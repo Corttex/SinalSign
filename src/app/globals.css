@@ -14,6 +14,16 @@
 }
 
 @layer base {
+  /* Mobile: escala geral de texto +10% para melhor legibilidade (rem-based) */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 639px) {
+    html {
+      font-size: 110%;
+    }
+  }
+
   :root {
     /* Base Obsidian Profundo */
     --bg-base: #06070a;

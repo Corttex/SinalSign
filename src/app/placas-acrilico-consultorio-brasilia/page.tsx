@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Placas em Acrílico para Consultório em Brasília (DF) | Sinal Sign",
   description:
     "Placas de identificação médica, jurídica e corporativa em acrílico cristal virgem com prolongadores em aço inox e impressão UV de alta definição no DF.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/placas-acrilico-consultorio-brasilia", defaultMetadata);
+}
 
 export default function PlacasAcrilicoConsultorioPage() {
   return (

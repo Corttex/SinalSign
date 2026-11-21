@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Impressão de Banners e Lonas em Brasília (DF) | Frontlight e Eventos — Sinal Sign",
   description:
     "Fabricação rápida e industrial de Banners em Lona 440g, Mega Lonas Frontlight/Backlight e Backdrops para Eventos e Congressos em Brasília e DF. Solda térmica reforçada e ilhós inoxidáveis.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/impressao-banners-lonas-brasilia", defaultMetadata);
+}
 
 export default function BannersLonasPage() {
   return (

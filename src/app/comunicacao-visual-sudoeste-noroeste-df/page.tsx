@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual no Sudoeste e Noroeste em Brasília (DF) | Sinal Sign",
   description:
     "Comunicação visual para os bairros mais nobres de Brasília: Sudoeste (CLSW) e Noroeste (CRNW). Fachadas elegantes em ACM, Letras Caixa Inox, Placas em Acrílico e Totens Condominiais.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-sudoeste-noroeste-df", defaultMetadata);
+}
 
 export default function ComunicacaoVisualSudoesteNoroestePage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualSudoesteNoroestePage() {
           niche: "Condomínio Residencial Nobre",
           location: "Noroeste / Park Way - DF",
           specs: "Totem monolítico de entrada em ACM amadeirado com letras vazadas retroiluminadas e balizadores de solo.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
         },
         {
           clientName: "Boutique de Estética e Dermatologia",
           niche: "Saúde & Beleza Avançada",
           location: "CLSW 300 - Sudoeste / DF",
           specs: "Letras em aço inox escovado com luz indireta quente e logo em acrílico dourado espelhado sobre ripado.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.webp"
         }
       ]}
       faqs={[

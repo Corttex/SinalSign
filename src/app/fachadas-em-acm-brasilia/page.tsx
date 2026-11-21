@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Fachadas em ACM em Brasília (DF) | Fabricação e Instalação — Sinal Sign",
   description:
     "Fabricação própria de Fachadas em ACM em Brasília e DF. Revestimento em alumínio composto 3mm e 4mm Kynar/PVDF, estrutura tubular tratada e juntas de dilatação em PU estrutural.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/fachadas-em-acm-brasilia", defaultMetadata);
+}
 
 export default function FachadasAcmPage() {
   return (
@@ -80,14 +85,14 @@ export default function FachadasAcmPage() {
           niche: "Salão de Beleza & Estética",
           location: "Águas Claras - DF",
           specs: "Fachada em ACM 3mm Grafite com cápsula moldada perimetral de 22,50m de extensão e aplicação de letras caixa iluminadas em LED IP68.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         },
         {
           clientName: "Carlton Tower",
           niche: "Centro Empresarial & Hoteleiro",
           location: "Setor Hoteleiro Norte - DF",
           specs: "Revestimento monolítico de pórtico em ACM preto acetinado estruturado sobre chassi galvanizado contra rajadas de vento.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.webp"
         }
       ]}
       faqs={[

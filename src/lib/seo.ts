@@ -1,8 +1,17 @@
 import { Metadata } from "next";
+import { getPageSeoOverride, getSeoStore } from "@/lib/seoStore";
 
 export const siteConfig = {
   name: "Sinal Sign Comunicação Visual",
-  legalName: "Sinal Sign Fachadas e Luminosos LTDA",
+  legalName: "Sinal Sign Impressão Digital LTDA",
+  cnpj: "46.927.565/0001-10",
+  email: "contato@sinalsign.com.br",
+  social: {
+    instagram: "https://www.instagram.com/sinal_sign/",
+    facebook: "https://www.facebook.com/sinalsign22/",
+    googleMaps:
+      "https://www.google.com/maps/place/Sinal+Sign+impress%C3%A3o+digital+ltda/@-15.9169475,-48.0500381,1030m/data=!3m2!1e3!4b1!4m6!3m5!1s0x935bb720fccc3591:0xc564f6cdbb62117f!8m2!3d-15.9169475!4d-48.0500381!16s%2Fg%2F1s0477r02",
+  },
   description:
     "Comunicação visual de alta engenharia em Brasília e Entorno. Fabricação própria de Fachadas em ACM, Letras Caixa em Inox e Acrílico, Impressão UV, DTF e Projetos Especiais.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://sinalsign.com.br",
@@ -10,19 +19,20 @@ export const siteConfig = {
   whatsapp: "5561984853485",
   whatsappFormatted: "(61) 98485-3485",
   address: {
-    streetAddress: "Distrito Federal e Entorno",
+    streetAddress: "Área ADE 600 (Q 601), Conjunto 7, Lote 22 - Recanto das Emas",
     addressLocality: "Brasília",
     addressRegion: "DF",
-    postalCode: "70000-000",
+    postalCode: "72640-007",
     addressCountry: "BR",
   },
   geo: {
-    latitude: -15.7942,
-    longitude: -47.8822,
+    latitude: -15.9169475,
+    longitude: -48.0500381,
   },
-  openingHours: "Mo-Fr 08:00-18:00",
+  openingHours: "Mo-Fr 08:00-17:40",
   serviceAreas: [
     "Brasília",
+    "Recanto das Emas",
     "Asa Sul",
     "Asa Norte",
     "Águas Claras",
@@ -38,6 +48,61 @@ export const siteConfig = {
   ],
 };
 
+/** Lê as configurações globais de SEO salvas no painel Admin (com fallback para siteConfig). */
+export function getDynamicSiteConfig() {
+  try {
+    const { global } = getSeoStore();
+    return {
+      name: global.siteName || siteConfig.name,
+      legalName: global.legalName || siteConfig.legalName,
+      cnpj: global.cnpj || siteConfig.cnpj,
+      email: global.email || siteConfig.email,
+      description: global.homeDescription || siteConfig.description,
+      url: global.siteUrl || siteConfig.url,
+      telephone: global.telephone || siteConfig.telephone,
+      whatsapp: global.whatsapp || siteConfig.whatsapp,
+      whatsappFormatted: global.whatsappFormatted || siteConfig.whatsappFormatted,
+      openingHoursDisplay: global.openingHoursDisplay || "Segunda a Sexta: 08:00 às 17:40",
+      opens: global.opens || "08:00",
+      closes: global.closes || "17:40",
+      ratingValue: global.ratingValue || "4.9",
+      ratingCount: global.ratingCount || "128",
+      googleSiteVerification: global.googleSiteVerification || "",
+      bingSiteVerification: global.bingSiteVerification || "",
+      social: {
+        instagram: global.instagramUrl || siteConfig.social.instagram,
+        facebook: global.facebookUrl || siteConfig.social.facebook,
+        googleMaps: global.googleMapsUrl || siteConfig.social.googleMaps,
+      },
+      address: {
+        streetAddress: global.streetAddress || siteConfig.address.streetAddress,
+        addressLocality: global.addressLocality || siteConfig.address.addressLocality,
+        addressRegion: global.addressRegion || siteConfig.address.addressRegion,
+        postalCode: global.postalCode || siteConfig.address.postalCode,
+        addressCountry: "BR",
+      },
+      geo: {
+        latitude: Number(global.latitude) || siteConfig.geo.latitude,
+        longitude: Number(global.longitude) || siteConfig.geo.longitude,
+      },
+      serviceAreas: global.serviceAreas?.length ? global.serviceAreas : siteConfig.serviceAreas,
+      defaultKeywords: global.defaultKeywords?.length ? global.defaultKeywords : [],
+    };
+  } catch {
+    return {
+      ...siteConfig,
+      openingHoursDisplay: "Segunda a Sexta: 08:00 às 17:40",
+      opens: "08:00",
+      closes: "17:40",
+      ratingValue: "4.9",
+      ratingCount: "128",
+      googleSiteVerification: "",
+      bingSiteVerification: "",
+      defaultKeywords: [],
+    };
+  }
+}
+
 export function buildMetadata({
   title,
   description,
@@ -49,30 +114,44 @@ export function buildMetadata({
   path?: string;
   keywords?: string[];
 }): Metadata {
-  const metaTitle = title
-    ? `${title} | ${siteConfig.name}`
-    : `${siteConfig.name} | Fachadas em ACM, Letra Caixa & Impressão UV em Brasília`;
+  const dyn = getDynamicSiteConfig();
+  const normalizedPath = !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  const pageOverride = getPageSeoOverride(normalizedPath);
 
-  const metaDesc = description || siteConfig.description;
-  const canonicalUrl = `${siteConfig.url}${path}`;
+  const metaTitle =
+    pageOverride?.metaTitle ||
+    (title
+      ? title.includes(dyn.name) || title.includes("Sinal Sign")
+        ? title
+        : `${title} | ${dyn.name}`
+      : `${dyn.name} | Fachadas em ACM, Letra Caixa & Impressão UV em Brasília`);
 
-  const defaultKeywords = [
-    "comunicação visual brasília",
-    "fachadas acm brasília",
-    "letra caixa águas claras",
-    "luminoso brasília",
-    "acrílico espelhado brasília",
-    "adesivação de vitrine df",
-    "totem comercial df",
-    "impressão uv df",
-    "painel ripado acm",
-  ];
+  const metaDesc = pageOverride?.metaDescription || description || dyn.description;
+  const canonicalUrl = `${dyn.url}${normalizedPath === "/" ? "" : normalizedPath}`;
+  const indexable = pageOverride ? pageOverride.indexable !== false : true;
+
+  const mergedKeywords = Array.from(
+    new Set([
+      ...(dyn.defaultKeywords || []),
+      ...(pageOverride?.keywords || []),
+      ...keywords,
+    ])
+  );
+
+  const verification: Metadata["verification"] = {};
+  if (dyn.googleSiteVerification) {
+    verification.google = dyn.googleSiteVerification;
+  }
+  if (dyn.bingSiteVerification) {
+    verification.other = { "msvalidate.01": dyn.bingSiteVerification };
+  }
 
   return {
     title: metaTitle,
     description: metaDesc,
-    keywords: Array.from(new Set([...defaultKeywords, ...keywords])),
-    metadataBase: new URL(siteConfig.url),
+    keywords: mergedKeywords,
+    metadataBase: new URL(dyn.url),
+    verification: Object.keys(verification).length > 0 ? verification : undefined,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -80,21 +159,30 @@ export function buildMetadata({
       title: metaTitle,
       description: metaDesc,
       url: canonicalUrl,
-      siteName: siteConfig.name,
+      siteName: dyn.name,
       locale: "pt_BR",
       type: "website",
+      images: [
+        {
+          url: `${dyn.url}/og-image.jpg`,
+          width: 1200,
+          height: 630,
+          alt: metaTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: metaTitle,
       description: metaDesc,
+      images: [`${dyn.url}/og-image.jpg`],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: indexable,
+      follow: indexable,
       googleBot: {
-        index: true,
-        follow: true,
+        index: indexable,
+        follow: indexable,
         "max-video-preview": -1,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -103,53 +191,99 @@ export function buildMetadata({
   };
 }
 
-// JSON-LD estruturado LocalBusiness + AggregateRating + Service para SEO Técnico Local no DF
+/** Merge dinâmico de Metadata para qualquer página pilar editada no Admin. */
+export function applyDynamicPageMetadata(slugPath: string, staticMeta: Metadata): Metadata {
+  const override = getPageSeoOverride(slugPath);
+  const dyn = getDynamicSiteConfig();
+  const canonicalUrl = `${dyn.url}${slugPath === "/" ? "" : slugPath}`;
+
+  if (!override) {
+    return {
+      ...staticMeta,
+      alternates: { canonical: canonicalUrl },
+    };
+  }
+
+  const indexable = override.indexable !== false;
+  return {
+    ...staticMeta,
+    title: override.metaTitle || staticMeta.title,
+    description: override.metaDescription || staticMeta.description,
+    keywords: override.keywords?.length ? override.keywords : staticMeta.keywords,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      ...(staticMeta.openGraph || {}),
+      title: override.metaTitle || (staticMeta.openGraph?.title as string),
+      description: override.metaDescription || (staticMeta.openGraph?.description as string),
+      url: canonicalUrl,
+      siteName: dyn.name,
+      locale: "pt_BR",
+      type: "website",
+      images: [`${dyn.url}/og-image.jpg`],
+    },
+    robots: {
+      index: indexable,
+      follow: indexable,
+      googleBot: {
+        index: indexable,
+        follow: indexable,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+  };
+}
+
+// JSON-LD estruturado LocalBusiness + AggregateRating + Service lido dinamicamente do SEO Store
 export function getLocalBusinessSchema() {
+  const dyn = getDynamicSiteConfig();
+
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": `${siteConfig.url}/#business`,
-    name: siteConfig.name,
-    legalName: siteConfig.legalName,
-    url: siteConfig.url,
-    telephone: siteConfig.telephone,
+    "@id": `${dyn.url}/#business`,
+    name: dyn.name,
+    legalName: dyn.legalName,
+    taxID: dyn.cnpj,
+    email: dyn.email,
+    url: dyn.url,
+    sameAs: [dyn.social.instagram, dyn.social.facebook, dyn.social.googleMaps].filter(Boolean),
+    hasMap: dyn.social.googleMaps,
+    telephone: dyn.telephone,
     priceRange: "$$",
-    image: `${siteConfig.url}/og-image.jpg`,
+    image: `${dyn.url}/og-image.jpg`,
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
+      ratingValue: dyn.ratingValue,
       bestRating: "5",
       worstRating: "1",
-      ratingCount: "128",
+      ratingCount: dyn.ratingCount,
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: siteConfig.address.streetAddress,
-      addressLocality: siteConfig.address.addressLocality,
-      addressRegion: siteConfig.address.addressRegion,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: siteConfig.address.addressCountry,
+      streetAddress: dyn.address.streetAddress,
+      addressLocality: dyn.address.addressLocality,
+      addressRegion: dyn.address.addressRegion,
+      postalCode: dyn.address.postalCode,
+      addressCountry: dyn.address.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: siteConfig.geo.latitude,
-      longitude: siteConfig.geo.longitude,
+      latitude: dyn.geo.latitude,
+      longitude: dyn.geo.longitude,
     },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-        ],
-        opens: "08:00",
-        closes: "18:00",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: dyn.opens,
+        closes: dyn.closes,
       },
     ],
-    areaServed: siteConfig.serviceAreas.map((area) => ({
+    areaServed: dyn.serviceAreas.map((area) => ({
       "@type": "AdministrativeArea",
       name: area,
     })),
@@ -162,8 +296,9 @@ export function getLocalBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: "Fachadas em ACM de Alta Resistência",
-            description: "Revestimento em chapas de alumínio composto 3mm e 4mm com dobra tupia e estrutura galvanizada tratada.",
-            url: `${siteConfig.url}/fachadas-em-acm-brasilia`,
+            description:
+              "Revestimento em chapas de alumínio composto 3mm e 4mm com dobra tupia e estrutura galvanizada tratada.",
+            url: `${dyn.url}/fachadas-em-acm-brasilia`,
           },
         },
         {
@@ -171,8 +306,9 @@ export function getLocalBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: "Letras Caixa 3D em Aço Inox e Acrílico",
-            description: "Corte computadorizado a laser de precisão com acabamento polido, escovado e retroiluminação LED.",
-            url: `${siteConfig.url}/letras-caixa-brasilia`,
+            description:
+              "Corte computadorizado a laser de precisão com acabamento polido, escovado e retroiluminação LED.",
+            url: `${dyn.url}/letras-caixa-brasilia`,
           },
         },
         {
@@ -180,8 +316,9 @@ export function getLocalBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: "Letreiros Luminosos e Totens de Solo",
-            description: "Monolitos de entrada para condomínios e fachadas backlight com módulos LED IP68 High Lumen.",
-            url: `${siteConfig.url}/letreiros-luminosos-totens-brasilia`,
+            description:
+              "Monolitos de entrada para condomínios e fachadas backlight com módulos LED IP68 High Lumen.",
+            url: `${dyn.url}/letreiros-luminosos-totens-brasilia`,
           },
         },
         {
@@ -189,8 +326,9 @@ export function getLocalBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: "Impressão Digital UV e Tecnologia DTF",
-            description: "Impressão direta de alta definição e cura ultravioleta sobre acrílico, vidro, PS e adesivos UV DTF.",
-            url: `${siteConfig.url}/impressao-digital-uv-dtf-brasilia`,
+            description:
+              "Impressão direta de alta definição e cura ultravioleta sobre acrílico, vidro, PS e adesivos UV DTF.",
+            url: `${dyn.url}/impressao-digital-uv-dtf-brasilia`,
           },
         },
         {
@@ -198,8 +336,9 @@ export function getLocalBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: "Adesivos Personalizados e Plotagem de Veículos",
-            description: "Envelopamento de frotas comerciais, adesivo jateado com recorte para escritórios e vitrines no DF.",
-            url: `${siteConfig.url}/adesivos-plotagem-veiculos-brasilia`,
+            description:
+              "Envelopamento de frotas comerciais, adesivo jateado com recorte para escritórios e vitrines no DF.",
+            url: `${dyn.url}/adesivos-plotagem-veiculos-brasilia`,
           },
         },
         {
@@ -207,8 +346,9 @@ export function getLocalBusinessSchema() {
           itemOffered: {
             "@type": "Service",
             name: "Impressão de Banners e Lonas Reforçadas",
-            description: "Lonas frontlight e backlight 440g com solda eletrônica e ilhós inoxidável para eventos e comércio.",
-            url: `${siteConfig.url}/impressao-banners-lonas-brasilia`,
+            description:
+              "Lonas frontlight e backlight 440g com solda eletrônica e ilhós inoxidável para eventos e comércio.",
+            url: `${dyn.url}/impressao-banners-lonas-brasilia`,
           },
         },
       ],

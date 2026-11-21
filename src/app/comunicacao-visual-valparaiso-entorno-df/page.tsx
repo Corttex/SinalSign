@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual em Valparaíso de Goiás e Entorno do DF | Sinal Sign",
   description:
     "Comunicação visual para o Entorno do DF: Valparaíso de Goiás (BR-040, Cidade Jardins), Luziânia, Novo Gama e Águas Lindas. Fachadas em ACM, Letreiros 3D e Totens de Rodovia.",
@@ -17,13 +18,17 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Comunicação Visual em Valparaíso de Goiás e Entorno do DF | Sinal Sign",
-    description: "Projetos de grande impacto e alta resistência com preço de fábrica para o Entorno do DF.",
+    description: "Projetos de grande impacto e alta resistência com fabricação própria para o Entorno do DF.",
     url: "https://sinalsign.com.br/comunicacao-visual-valparaiso-entorno-df",
     siteName: "Sinal Sign Comunicação Visual",
     locale: "pt_BR",
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-valparaiso-entorno-df", defaultMetadata);
+}
 
 export default function ComunicacaoVisualValparaisoEntornoPage() {
   return (
@@ -35,7 +40,7 @@ export default function ComunicacaoVisualValparaisoEntornoPage() {
       primaryKeyword="Comunicação Visual em Valparaíso e Entorno"
       descriptionText={[
         "A Região Metropolitana do Entorno do Distrito Federal, encabeçada por Valparaíso de Goiás, Luziânia, Cidade Ocidental, Novo Gama e Águas Lindas, reúne mais de 1,5 milhão de habitantes e um dos comércios de rua e atacado que mais cresce na região Centro-Oeste. O fluxo intenso da rodovia BR-040 exige estruturas de grande visibilidade e resistência climática superior.",
-        "A Sinal Sign atende o Entorno do DF com parque industrial próprio localizado no Distrito Federal, garantindo logística rápida, assistência técnica permanente e preço direto de fabricante sem atravessadores.",
+        "A Sinal Sign atende o Entorno do DF com parque industrial próprio localizado no Distrito Federal, garantindo logística rápida, assistência técnica permanente e fabricação direta sem atravessadores.",
         "Desenvolvemos projetos de alta visibilidade: letreiros de grande porte para atacarejos e concessionárias, fachadas em ACM para franquias nos shoppings locais (Shopping Sul de Valparaíso) e totens de solo monumentais para condomínios horizontais fechados da região."
       ]}
       technicalSpecs={[
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualValparaisoEntornoPage() {
           niche: "Atacado & Varejo",
           location: "Marginal da BR-040 - Valparaíso de Goiás",
           specs: "Fachada monumental de 52m em ACM amarelo e azul com letras caixa de 1,60m de altura iluminadas em LED.",
-          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg"
+          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"
         },
         {
           clientName: "Condomínio Residencial Fechado",
           niche: "Condomínio Horizontal",
           location: "Cidade Jardins - Valparaíso de Goiás",
           specs: "Totem monolítico de entrada de 4,50m de altura em ACM preto com iluminação balizada de acesso.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
         }
       ]}
       faqs={[

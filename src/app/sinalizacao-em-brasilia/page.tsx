@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Sinalização em Brasília (DF) | Fábrica de Placas, Totens e Sinalização — Sinal Sign",
   description:
     "Fábrica própria de Sinalização em Brasília: Placas comerciais, prediais, industriais (CBMDF/ABNT) e viárias. Corte a laser de acrílico, placas em PS, chapas em ACM e pintura refletiva no DF.",
@@ -27,6 +28,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/sinalizacao-em-brasilia", defaultMetadata);
+}
 
 export default function SinalizacaoEmBrasiliaPage() {
   return (
@@ -81,21 +86,21 @@ export default function SinalizacaoEmBrasiliaPage() {
           niche: "Centro Empresarial & Hoteleiro",
           location: "Setor Hoteleiro Norte - Brasília / DF",
           specs: "Sinalização completa de garagens subterrâneas, placas direcionais em vidro e acrílico, e totens verticais de acesso.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.webp"
         },
         {
           clientName: "ABDI",
           niche: "Órgão Governamental",
           location: "Setor Bancário Norte - DF",
           specs: "Identificação de andares, salas executivas e placas em acrílico virgem cortado a laser com fidelidade cromática.",
-          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.jpeg"
+          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.webp"
         },
         {
           clientName: "Cartório Colorado",
           niche: "Serviços Notariais",
           location: "Grande Colorado / Sobradinho - DF",
           specs: "Monumento de sinalização frontal com letras bloco iluminadas visíveis em longa distância na rodovia.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp"
         }
       ]}
       faqs={[

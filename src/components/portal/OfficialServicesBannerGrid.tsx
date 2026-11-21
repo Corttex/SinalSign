@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { OFFICIAL_SERVICES_18, OfficialServiceCategory } from "@/lib/officialServicesData";
-import { ArrowUpRight, PhoneCall, Sparkles, Images, X, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { OFFICIAL_SERVICES_18, OfficialServiceCategory, SERVICE_PILLAR_LINKS } from "@/lib/officialServicesData";
+import { ArrowUpRight, PhoneCall, Sparkles, Images, X, ChevronLeft, ChevronRight, CheckCircle2, FileText } from "lucide-react";
 
 export function OfficialServicesBannerGrid() {
   const [selectedService, setSelectedService] = useState<OfficialServiceCategory | null>(null);
@@ -33,14 +34,14 @@ export function OfficialServicesBannerGrid() {
       {/* Topo da Seção de Serviços */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-3 sm:pb-4 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-[11px] sm:text-xs text-[#85BCD7] font-heading font-semibold mb-2 border border-[#85BCD7]/30">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold mb-2 border border-[#85BCD7]/30">
             <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
             <span>CATÁLOGO &amp; PORTFÓLIO REAL • 18 CATEGORIAS E 146 OBRAS NO DF</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight uppercase font-heading">
             Nossas Categorias de Serviços
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-300 font-sans mt-2 max-w-2xl font-normal leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-300 font-sans mt-2 max-w-2xl font-normal leading-relaxed">
             Fabricação própria com usinagem a laser, CNC Router, corte eletrônico e impressão UV direta. Clique em qualquer serviço para visualizar as fotos reais das obras executadas pela Sinal Sign.
           </p>
         </div>
@@ -62,19 +63,21 @@ export function OfficialServicesBannerGrid() {
           const waUrl = `https://wa.me/5561984853485?text=${encodeURIComponent(
             `Olá Sinal Sign! Gostaria de solicitar um orçamento para o serviço de: ${item.name}.`
           )}`;
+          const pillarHref = item.pillarHref || SERVICE_PILLAR_LINKS[item.id] || "/comunicacao-visual-brasilia";
 
           return (
             <div
               key={item.id}
-              className="group relative min-h-[310px] sm:min-h-[360px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#06070A] flex flex-col justify-between p-5 sm:p-7 transition-all duration-500 hover:border-[#85BCD7]/70 shadow-xl shadow-black/70"
+              className="group relative min-h-[330px] sm:min-h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#06070A] flex flex-col justify-between p-5 sm:p-7 transition-all duration-500 hover:border-[#85BCD7]/70 shadow-xl shadow-black/70"
             >
               {/* Imagem Fotográfica Real de Fundo com Alta Nitidez e Zoom Suave */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.imageUrl}
-                alt={`Serviço de ${item.name} em Brasília - Sinal Sign`}
+                alt={`Serviço de ${item.name} fabricado e instalado em Brasília DF pela Sinal Sign`}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0 opacity-70 group-hover:opacity-85 brightness-95"
                 loading="lazy"
+                decoding="async"
               />
 
               {/* Película de Vidro Líquido Gradual Escurecida na Base para Legibilidade Perfeita */}
@@ -82,7 +85,7 @@ export function OfficialServicesBannerGrid() {
 
               {/* Topo do Bloco: Badge da Especialidade + Contador de Fotos Reais */}
               <div className="relative z-10 flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
+                <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
                   {item.badge}
                 </span>
 
@@ -90,7 +93,7 @@ export function OfficialServicesBannerGrid() {
                   type="button"
                   onClick={() => openGallery(item)}
                   title="Ver fotos reais deste serviço"
-                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#303590] border border-white/15 hover:border-[#85BCD7]/50 flex items-center gap-1.5 text-[11px] font-medium text-white transition-all cursor-pointer backdrop-blur-md group-hover:scale-105"
+                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#303590] border border-white/15 hover:border-[#85BCD7]/50 flex items-center gap-1.5 text-xs font-medium text-white transition-all cursor-pointer backdrop-blur-md group-hover:scale-105"
                 >
                   <Images className="w-3.5 h-3.5 text-[#F7E540]" />
                   <span>{item.photosCount} {item.photosCount === 1 ? "foto" : "fotos"}</span>
@@ -100,23 +103,36 @@ export function OfficialServicesBannerGrid() {
               {/* Base do Bloco: Título, Síntese e Botões de Ação */}
               <div className="relative z-10 space-y-3">
                 <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-[#85BCD7] transition-colors leading-snug font-heading">
-                  {item.name}
+                  <Link href={pillarHref} className="hover:underline">
+                    {item.name}
+                  </Link>
                 </h3>
 
-                <p className="text-xs text-neutral-300 font-sans leading-relaxed line-clamp-2">
+                <p className="text-sm text-neutral-300 font-sans leading-relaxed line-clamp-2">
                   {item.description}
                 </p>
 
                 <div className="pt-2 flex flex-col gap-2">
-                  {/* Botão Ver Obras Reais */}
-                  <button
-                    type="button"
-                    onClick={() => openGallery(item)}
-                    className="w-full py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-neutral-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer backdrop-blur-md"
-                  >
-                    <Images className="w-3.5 h-3.5 text-[#85BCD7]" />
-                    Ver {item.photosCount} {item.photosCount === 1 ? "Obra Real" : "Obras Reais"}
-                  </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    {/* Botão Ver Obras Reais */}
+                    <button
+                      type="button"
+                      onClick={() => openGallery(item)}
+                      className="w-full py-2 px-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-neutral-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer backdrop-blur-md"
+                    >
+                      <Images className="w-3.5 h-3.5 text-[#85BCD7] shrink-0" />
+                      <span>Ver {item.photosCount} {item.photosCount === 1 ? "Obra" : "Obras"}</span>
+                    </button>
+
+                    {/* Link Interno SEO para a Página Pilar do Serviço */}
+                    <Link
+                      href={pillarHref}
+                      className="w-full py-2 px-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-[#85BCD7] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all backdrop-blur-md"
+                    >
+                      <FileText className="w-3.5 h-3.5 shrink-0" />
+                      <span>Ficha Técnica</span>
+                    </Link>
+                  </div>
 
                   {/* Botão Orçamento Direto WhatsApp */}
                   <a
@@ -172,7 +188,7 @@ export function OfficialServicesBannerGrid() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedService.realPhotos[currentPhotoIdx]}
-                    alt={`${selectedService.name} - Referência ${currentPhotoIdx + 1}`}
+                    alt={`Obra real de ${selectedService.name} fabricada e instalada em Brasília DF pela Sinal Sign — Foto ${currentPhotoIdx + 1}`}
                     className="max-h-[60vh] max-w-full object-contain rounded-xl shadow-2xl transition-all duration-300"
                   />
 
@@ -225,8 +241,9 @@ export function OfficialServicesBannerGrid() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photo}
-                      alt={`Miniatura ${idx + 1}`}
+                      alt={`Miniatura da obra de ${selectedService.name} em Brasília — Foto ${idx + 1}`}
                       className="w-full h-full object-cover"
+                      loading="lazy"
                     />
                   </button>
                 ))}

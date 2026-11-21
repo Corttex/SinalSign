@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual no Gama e Santa Maria (DF) | Sinal Sign",
   description:
     "Comunicação visual para empresas no Gama e Santa Maria DF: Fachadas em ACM para lojas e concessionárias, Letras Caixa LED, Lonas e Totens de grande porte na Saída Sul.",
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-gama-santa-maria-df", defaultMetadata);
+}
+
 export default function ComunicacaoVisualGamaSantaMariaPage() {
   return (
     <PillarPageLayout
@@ -44,7 +49,7 @@ export default function ComunicacaoVisualGamaSantaMariaPage() {
         { label: "Durabilidade Estimada", value: "Acima de 10 a 15 anos com chapas de pintura automotiva" },
         { label: "Visita Técnica", value: "Agendamento de consultoria e medição técnica no local" },
         { label: "Equipe de Montagem", value: "Montadores próprios treinados com ferramentas de precisão" },
-        { label: "Condições Comerciais", value: "Parcelamento para empresas e preço justo sem intermediários" },
+        { label: "Condições Comerciais", value: "Parcelamento para empresas e atendimento direto da fábrica sem intermediários" },
       ]}
       materialsUsed={[
         "Chapas de Alumínio Composto ACM 3mm e 4mm",
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualGamaSantaMariaPage() {
           niche: "Saúde & Medicina",
           location: "Setor Central - Gama / DF",
           specs: "Fachada em ACM branco e azul royal com letras bloco iluminadas e placas internas de consultório.",
-          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg"
+          imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"
         },
         {
           clientName: "Concessionária de Motos e Serviços",
           niche: "Comércio Automotivo",
           location: "Avenida Alagados - Santa Maria / DF",
           specs: "Fachada com pórtico em ACM vermelho de 28m e testeira com módulos LED de alta luminosidade.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         }
       ]}
       faqs={[

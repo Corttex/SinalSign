@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Backdrops para Eventos e Congressos em Brasília (DF) | Sinal Sign",
   description:
     "Painéis de fundo de palco (backdrops), paredes fotográficas para coletivas de imprensa, premiações e estandes no Centro de Convenções Ulysses Guimarães e hotéis do DF.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/backdrops-eventos-congressos-brasilia", defaultMetadata);
+}
 
 export default function BackdropsEventosPage() {
   return (

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 // Cache em memória para Rate Limiting leve (janela deslizante por IP)
 const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
@@ -23,11 +24,27 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     request.headers.get("x-real-ip") ||
     "127.0.0.1";
+
+  // Proteção do painel administrativo (exige sessão assinada válida)
+  const path = request.nextUrl.pathname;
+  const isAdminArea = path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/admin");
+  if (isAdminArea && path !== "/admin/login") {
+    const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+    if (!session) {
+      if (path.startsWith("/api/")) {
+        return new NextResponse(JSON.stringify({ error: "Não autorizado" }), {
+          status: 401,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
+  }
 
   // Rate Limiting para APIs e rotas sensíveis
   if (request.nextUrl.pathname.startsWith("/api/")) {

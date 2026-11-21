@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
 interface ChatMessage {
   role: "user" | "assistant" | "system";
@@ -39,9 +40,9 @@ A fabricação é 100% própria aqui no DF (com corte a laser, CNC Router e acab
       lowerMessage.includes("quanto custa") ||
       lowerMessage.includes("orçamento")
     ) {
-      reply = `Perfeito! Como somos fábrica própria sem revendedores, o metro quadrado das nossas Fachadas em ACM varia entre R$ 380 e R$ 580/m² (já com estrutura galvanizada e pintura PVDF resistente ao sol do DF). As Letras Caixa 3D e Acrílicos nobres são orçados de acordo com a altura e acabamento (Inox, Acrílico espelhado ou PVC com LED).
+      reply = `Ótima pergunta! Cada projeto é orçado individualmente pela nossa equipe, porque o valor depende do material (ACM, inox, acrílico, PVC), das medidas, da iluminação LED e da instalação no local. Por isso não passamos valores genéricos aqui.
 
-Para eu já gerar um cálculo exato e passar para o nosso especialista humano finalizar com as condições de fábrica, qual seria a largura aproximada da sua fachada ou parede? E qual a sua cidade/região aqui no DF (Águas Claras, Asa Sul, Taguatinga...)?`;
+Para o especialista já te enviar a proposta, me conta: qual o serviço (fachada, letra caixa, totem, adesivo...), as medidas aproximadas e a sua cidade/região no DF (Águas Claras, Asa Sul, Taguatinga...)? Se preferir, a medição técnica no local é sem compromisso.`;
     } else if (
       lowerMessage.includes("medida") ||
       lowerMessage.includes("metro") ||
@@ -65,6 +66,34 @@ Você pode clicar no botão verde abaixo para continuar diretamente com o nosso 
       reply = `Entendi perfeitamente! Esse detalhe é fundamental na comunicação visual para garantir que a iluminação e a fixação fiquem impecáveis.
 
 Você tem alguma preferência de acabamento específico (por exemplo: acrílico espelhado dourado, inox escovado, acabamento amadeirado ou LED backlight indireto)? Se quiser, também podemos transferir agora para o WhatsApp com nossa equipe técnica de prontidão!`;
+    }
+
+    // Persistência para a Caixa de Mensagens do admin (falha silenciosa: nunca derruba o chat)
+    const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
+    if (/^[A-Za-z0-9-]{16,64}$/.test(sessionId)) {
+      try {
+        const isFirst = messages.length <= 1;
+        const conversation = await prisma.conversation.upsert({
+          where: { sessionId },
+          update: isFirst ? {} : { unreadCount: { increment: 1 } },
+          create: {
+            sessionId,
+            clientName: contextData?.name ? String(contextData.name).slice(0, 120) : null,
+            niche: contextData?.nicheName ? String(contextData.nicheName).slice(0, 120) : null,
+            region: contextData?.region ? String(contextData.region).slice(0, 120) : null,
+            context: contextData ?? undefined,
+            unreadCount: isFirst ? 0 : 1,
+          },
+        });
+        const data: { conversationId: string; role: string; content: string }[] = [];
+        if (!isFirst && userMessage) {
+          data.push({ conversationId: conversation.id, role: "user", content: String(userMessage).slice(0, 2000) });
+        }
+        data.push({ conversationId: conversation.id, role: "assistant", content: reply });
+        await prisma.chatMessage.createMany({ data });
+      } catch (dbErr) {
+        console.error("[Chat Persist Warning]:", dbErr);
+      }
     }
 
     return NextResponse.json({

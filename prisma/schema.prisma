@@ -58,12 +58,39 @@ enum ProposalStatus {
 
 model User {
   id           String    @id @default(cuid())
+  username     String?   @unique // Login (minúsculo). Senha NUNCA em texto: apenas hash bcrypt
   name         String
-  email        String    @unique
+  email        String?   @unique
   passwordHash String
   role         Role      @default(OPERATOR)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
+}
+
+model Conversation {
+  id          String        @id @default(cuid())
+  sessionId   String        @unique // UUID gerado no navegador do visitante
+  clientName  String?
+  niche       String?
+  region      String?
+  context     Json?
+  unreadCount Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  messages    ChatMessage[]
+
+  @@index([updatedAt])
+}
+
+model ChatMessage {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String       // "user" | "assistant"
+  content        String       @db.Text
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
 }
 
 model Client {

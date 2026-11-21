@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Adesivos Personalizados e Plotagem de Veículos no DF | Sinal Sign",
   description:
     "Especialistas em Adesivos Personalizados, Envelopamento de Frotas Comerciais e Adesivação de Vitrines em Brasília e DF. Vinis poliméricos de alta durabilidade, películas jateadas e recorte eletrônico sem fundo.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/adesivos-plotagem-veiculos-brasilia", defaultMetadata);
+}
 
 export default function AdesivosPlotagemPage() {
   return (

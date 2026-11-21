@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Adesivos Jateados para Vidros e Divisórias em Brasília (DF) | Sinal Sign",
   description:
     "Instalação profissional de Películas e Adesivos Jateados para vidros de clínicas, salas de reunião e consultórios no DF. Faixas de segurança normatizadas e recorte de logomarca.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/adesivos-jateados-vidros-divisorias-df", defaultMetadata);
+}
 
 export default function AdesivosJateadosPage() {
   return (

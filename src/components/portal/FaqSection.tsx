@@ -32,7 +32,7 @@ export function FaqSection() {
   return (
     <section className="space-y-6 sm:space-y-8 max-w-4xl mx-auto w-full">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-[11px] sm:text-xs text-[#85BCD7] font-heading font-semibold">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold">
           <HelpCircle className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
           <span>GUIA TÉCNICO &amp; PERGUNTAS FREQUENTES</span>
         </div>
@@ -53,7 +53,7 @@ export function FaqSection() {
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer"
               >
-                <span className="font-semibold text-sm md:text-base text-white tracking-tight font-heading">
+                <span className="font-bold text-base md:text-lg text-white tracking-tight font-heading">
                   {item.q}
                 </span>
                 <ChevronDown
@@ -64,7 +64,7 @@ export function FaqSection() {
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 text-xs md:text-sm text-neutral-300 font-sans leading-relaxed border-t border-white/5 pt-3 animate-in fade-in duration-300">
+                <div className="px-5 pb-5 text-sm md:text-base text-neutral-300 font-sans leading-relaxed border-t border-white/5 pt-3 animate-in fade-in duration-300">
                   {item.a}
                 </div>
               )}

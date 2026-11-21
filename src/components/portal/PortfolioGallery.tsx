@@ -27,14 +27,14 @@ export function PortfolioGallery() {
     <section id="portfolio" className="space-y-6 sm:space-y-8">
       {/* Cabeçalho da Seção */}
       <div className="space-y-3 sm:space-y-4">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-[11px] sm:text-xs text-[#85BCD7] font-heading font-semibold border border-[#85BCD7]/30">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold border border-[#85BCD7]/30">
           <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
           <span>GALERIA EXECUTIVA DE CLIENTES</span>
         </div>
         <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight uppercase font-heading">
           Obras Reais Instaladas em Brasília &amp; Entorno
         </h2>
-        <p className="text-xs sm:text-sm text-neutral-300 font-sans max-w-3xl font-normal leading-relaxed">
+        <p className="text-sm sm:text-base text-neutral-300 font-sans max-w-3xl font-normal leading-relaxed">
           Projetos reais de empresas, condomínios nobres, clínicas e escritórios que confiam na engenharia e fabricação própria da Sinal Sign.
         </p>
 
@@ -44,9 +44,9 @@ export function PortfolioGallery() {
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono transition-all cursor-pointer ${
+              className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all cursor-pointer ${
                 selectedCategory === cat.id
-                  ? "bg-[#303590] text-white font-semibold shadow-md shadow-[#303590]/50 border border-[#85BCD7]/40"
+                  ? "bg-[#303590] text-white shadow-md shadow-[#303590]/50 border border-[#85BCD7]/40"
                   : "liquid-pill text-neutral-300 hover:text-white"
               }`}
             >
@@ -71,10 +71,11 @@ export function PortfolioGallery() {
               {/* Imagem Fotográfica Real de Fundo com Alta Nitidez e Zoom Suave */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={caseItem.imageUrl || "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg"}
-                alt={`Obra de ${caseItem.clientName} em ${caseItem.cityRegion} - Sinal Sign`}
+                src={caseItem.imageUrl || "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"}
+                alt={`Obra de ${caseItem.projectType} (${caseItem.highlights}) instalada para ${caseItem.clientName} em ${caseItem.cityRegion} — Sinal Sign Brasília`}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0 opacity-70 group-hover:opacity-85 brightness-95"
                 loading="lazy"
+                decoding="async"
               />
 
               {/* Película de Vidro Líquido Gradual Escurecida na Base para Legibilidade Perfeita */}
@@ -82,11 +83,11 @@ export function PortfolioGallery() {
 
               {/* Topo do Bloco: Badge da Especialidade + Localização/Nicho (Idêntico ao Card de Serviços) */}
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
+                <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
                   {caseItem.cityRegion}
                 </span>
 
-                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white backdrop-blur-md">
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white backdrop-blur-md">
                   {caseItem.niche}
                 </span>
               </div>
@@ -97,7 +98,7 @@ export function PortfolioGallery() {
                   {caseItem.clientName}
                 </h3>
 
-                <p className="text-xs text-neutral-300 font-sans leading-relaxed line-clamp-2">
+                <p className="text-sm text-neutral-300 font-sans leading-relaxed line-clamp-2">
                   {caseItem.highlights}
                 </p>
 

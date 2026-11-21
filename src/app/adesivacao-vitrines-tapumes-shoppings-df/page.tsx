@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Adesivação de Vitrines e Tapumes em Shoppings no DF | Sinal Sign",
   description:
     "Comunicação visual para inauguração, liquidação e tapumes de obras em shoppings de Brasília (ParkShopping, Iguatemi, Conjunto Nacional, Águas Claras, Taguatinga e JK Shopping).",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/adesivacao-vitrines-tapumes-shoppings-df", defaultMetadata);
+}
 
 export default function AdesivacaoVitrinesTapumesPage() {
   return (
@@ -77,7 +82,7 @@ export default function AdesivacaoVitrinesTapumesPage() {
           niche: "Moda Feminina & Alto Varejo",
           location: "ParkShopping - Brasília / DF",
           specs: "Adesivação de vitrine minimalista com letras metálicas recortadas a laser e adesivos de campanha sazonal.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.webp"
         },
         {
           clientName: "Rede de Franquias de Cosméticos",

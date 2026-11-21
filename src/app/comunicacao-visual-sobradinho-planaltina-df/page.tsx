@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual em Sobradinho e Planaltina (DF) | Sinal Sign",
   description:
     "Comunicação visual para Sobradinho I e II, Grande Colorado e Planaltina DF: Fachadas em ACM, Letreiros 3D em Inox, Totens de Entrada de Condomínio e Lonas.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-sobradinho-planaltina-df", defaultMetadata);
+}
 
 export default function ComunicacaoVisualSobradinhoPlanaltinaPage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualSobradinhoPlanaltinaPage() {
           niche: "Serviços Notariais & Registrais",
           location: "Grande Colorado / Sobradinho - DF",
           specs: "Letras monolíticas em bloco com símbolo tridimensional iluminado em módulos LED de alta intensidade.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp"
         },
         {
           clientName: "Condomínio Solar da Serra",
           niche: "Condomínio Residencial Fechado",
           location: "Sobradinho - DF",
           specs: "Totem monolítico de portaria em ACM amadeirado e preto fosco com identificação de visitantes.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
         }
       ]}
       faqs={[

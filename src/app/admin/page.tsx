@@ -1,7 +1,13 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminSession";
+import { logoutAction } from "@/app/admin/login/actions";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
+  MessageSquare,
+  LogOut,
+  Megaphone,
+  Globe,
   Users,
   FileSpreadsheet,
   Layers,
@@ -150,7 +156,8 @@ async function DashboardContent() {
   );
 }
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  await requireAdmin();
   return (
     <div className="w-full min-h-screen p-6 md:p-10 max-w-7xl mx-auto flex flex-col gap-8">
       {/* Topo do Painel */}
@@ -160,12 +167,40 @@ export default function AdminDashboardPage() {
             <Sparkles className="w-3.5 h-3.5" />
             PAINEL INTERNO DE ENGENHARIA &amp; VENDAS
           </div>
-          <h1 className="text-3xl font-light text-white tracking-tight font-serif italic">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-heading">
             Sinal Sign OS — Controle Operacional
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/admin/integracoes"
+            className="px-4 py-2 rounded-xl bg-[#D4AF37] text-neutral-950 font-heading font-bold text-xs flex items-center gap-2 shadow-lg shadow-[#D4AF37]/20 hover:bg-[#F7E540] transition-colors"
+          >
+            <Sparkles className="w-4 h-4 text-neutral-950" />
+            Integrações &amp; Passo a Passo
+          </Link>
+          <Link
+            href="/admin/seo"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#1C205C] via-[#303590] to-[#1C205C] border border-[#F7E540]/50 text-white font-heading font-bold text-xs flex items-center gap-2 shadow-lg shadow-[#303590]/40 hover:opacity-95"
+          >
+            <Globe className="w-4 h-4 text-[#F7E540]" />
+            Estrutura de SEO &amp; IA
+          </Link>
+          <Link
+            href="/admin/patrocinados"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/50 text-white font-heading font-bold text-xs flex items-center gap-2 shadow-lg shadow-[#303590]/40 hover:opacity-95"
+          >
+            <Megaphone className="w-4 h-4 text-[#F7E540]" />
+            Patrocinados (Meta &amp; Google Ads)
+          </Link>
+          <Link
+            href="/admin/mensagens"
+            className="liquid-pill px-4 py-2 rounded-xl text-xs font-mono text-white hover:text-[#D4AF37] flex items-center gap-2"
+          >
+            <MessageSquare className="w-4 h-4 text-[#D4AF37]" />
+            Mensagens
+          </Link>
           <Link
             href="/admin/scraper"
             className="liquid-pill px-4 py-2 rounded-xl text-xs font-mono text-white hover:text-[#D4AF37] flex items-center gap-2"
@@ -179,6 +214,12 @@ export default function AdminDashboardPage() {
           >
             + Nova Proposta
           </Link>
+          <form action={logoutAction}>
+            <button className="liquid-pill px-4 py-2 rounded-xl text-xs font-mono text-neutral-300 flex items-center gap-2">
+              <LogOut className="w-4 h-4" />
+              Sair
+            </button>
+          </form>
         </div>
       </div>
 

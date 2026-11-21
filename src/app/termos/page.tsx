@@ -13,14 +13,14 @@ export default function TermosPage() {
       </Link>
 
       <div className="space-y-3 border-b border-white/10 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#85BCD7] font-mono">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#85BCD7] font-heading font-semibold">
           <FileText className="w-3.5 h-3.5 text-[#F7E540]" />
           DOCUMENTO JURÍDICO &amp; GARANTIA TÉCNICA
         </div>
-        <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight font-serif italic">
+        <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight font-heading uppercase">
           Termos de Uso &amp; Garantia de Fabricação
         </h1>
-        <p className="text-xs text-neutral-400 font-mono">
+        <p className="text-xs sm:text-sm text-neutral-400 font-sans">
           Última atualização: Novembro de 2026 • {siteConfig.legalName}
         </p>
       </div>
@@ -36,7 +36,7 @@ export default function TermosPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-white">2. Orçamentos e Medições Técnicas</h2>
           <p>
-            As simulações geradas pelo simulador digital do portal representam estimativas preliminares com base nas metragens ($m^2$) e acabamentos fornecidos. O orçamento definitivo e vinculante está sujeito à visita técnica in-loco para validação estrutural de alvenaria, pontos de ancoragem e cabeamento elétrico.
+            As simulações geradas pelo simulador digital do portal representam estimativas preliminares com base nas metragens (m²) e acabamentos fornecidos. O orçamento definitivo e vinculante está sujeito à visita técnica in-loco para validação estrutural de alvenaria, pontos de ancoragem e cabeamento elétrico.
           </p>
         </section>
 

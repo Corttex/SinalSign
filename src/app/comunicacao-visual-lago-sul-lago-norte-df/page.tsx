@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual no Lago Sul e Lago Norte (DF) | Sinal Sign",
   description:
     "Comunicação visual de alto luxo e arquitetura contemporânea para mansões, centros de compras (Gilberto Salomão, Deck Brasil, Iguatemi) e condomínios do Lago Sul e Lago Norte no DF.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-lago-sul-lago-norte-df", defaultMetadata);
+}
 
 export default function ComunicacaoVisualLagosPage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualLagosPage() {
           niche: "Moda de Luxo",
           location: "Brasília / DF",
           specs: "Letras caixa ultrafinas com acabamento escovado premium e fixação invisível sobre mármore nobre.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.webp"
         },
         {
           clientName: "Clínica de Estética e Cirurgia Plástica",
           niche: "Medicina de Alto Padrão",
           location: "Centro Comercial Gilberto Salomão - Lago Sul / DF",
           specs: "Logomarca em acrílico cristal 15mm bisotado com sobreposição dourada e retroiluminação indireta.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         }
       ]}
       faqs={[

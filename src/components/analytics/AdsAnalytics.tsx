@@ -1,40 +1,86 @@
 "use client";
 
+import { useEffect } from "react";
 import Script from "next/script";
 
-// Declaração de tipos para window.gtag e window.fbq
 declare global {
   interface Window {
     gtag?: (...args: any[]) => void;
     dataLayer?: any[];
     fbq?: (...args: any[]) => void;
     _fbq?: any;
+    __ssConversionTarget?: string;
   }
 }
 
-export function AdsAnalytics() {
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-  const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+export interface PublicTrackingConfig {
+  metaPixelId?: string;
+  googleAdsId?: string;
+  googleAdsConversionLabel?: string;
+  ga4MeasurementId?: string;
+  gtmId?: string;
+}
+
+export function AdsAnalytics({ config }: { config?: PublicTrackingConfig }) {
+  const gtmId = config?.gtmId || process.env.NEXT_PUBLIC_GTM_ID || "";
+  const googleAdsId = config?.googleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
+  const googleAdsConversionLabel = config?.googleAdsConversionLabel || "";
+  const ga4Id = config?.ga4MeasurementId || "";
+  const metaPixelId = config?.metaPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
+  const primaryGtagId = ga4Id || googleAdsId;
+
+  useEffect(() => {
+    if (googleAdsId && googleAdsConversionLabel) {
+      window.__ssConversionTarget = `${googleAdsId}/${googleAdsConversionLabel}`;
+    }
+
+    // Rastreamento global automático de todos os cliques para WhatsApp (wa.me) em todas as páginas
+    const handleDocumentClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest?.("a");
+      if (!target) return;
+      const href = target.getAttribute("href") || "";
+      if (href.includes("wa.me/")) {
+        const label =
+          (target.textContent || "").trim().slice(0, 80) ||
+          target.getAttribute("aria-label") ||
+          "Clique WhatsApp";
+        trackEvent.whatsappClick(label);
+      }
+    };
+
+    document.addEventListener("click", handleDocumentClick, { capture: true });
+    return () => document.removeEventListener("click", handleDocumentClick, { capture: true });
+  }, [googleAdsId, googleAdsConversionLabel]);
 
   return (
     <>
-      {/* Google Tag (gtag.js) & Google Ads */}
-      {googleAdsId && (
+      {/* Google Tag Manager (GTM) */}
+      {gtmId && (
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${gtmId}');
+          `}
+        </Script>
+      )}
+
+      {/* Google Tag (gtag.js) unificado para GA4 + Google Ads */}
+      {primaryGtagId && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
             strategy="afterInteractive"
           />
-          <Script id="google-ads-init" strategy="afterInteractive">
+          <Script id="google-gtag-init" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${googleAdsId}', {
-                page_path: window.location.pathname,
-                send_page_view: true
-              });
+              ${ga4Id ? `gtag('config', '${ga4Id}', { send_page_view: true });` : ""}
+              ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
             `}
           </Script>
         </>
@@ -61,9 +107,7 @@ export function AdsAnalytics() {
   );
 }
 
-// Funções utilitárias seguras para disparo de eventos de conversão no Cliente
 export const trackEvent = {
-  // Clique para WhatsApp
   whatsappClick: (label: string = "Contato Geral") => {
     if (typeof window !== "undefined") {
       if (window.gtag) {
@@ -71,40 +115,73 @@ export const trackEvent = {
           event_category: "Engagement",
           event_label: `WhatsApp - ${label}`,
         });
+        if (window.__ssConversionTarget) {
+          window.gtag("event", "conversion", {
+            send_to: window.__ssConversionTarget,
+          });
+        }
       }
       if (window.fbq) {
         window.fbq("track", "Contact", { content_name: label });
       }
+      fetch("/api/analytics/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "WHATSAPP_CLICK",
+          label,
+          pagePath: window.location.pathname,
+        }),
+        keepalive: true,
+      }).catch(() => {});
     }
   },
 
-  // Simulação de Orçamento Concluída
-  simulatorComplete: (serviceName: string, estimatedValue: number) => {
+  simulatorComplete: (serviceName: string) => {
     if (typeof window !== "undefined") {
       if (window.gtag) {
         window.gtag("event", "qualify_lead", {
           service: serviceName,
-          value: estimatedValue,
-          currency: "BRL",
         });
+        if (window.__ssConversionTarget) {
+          window.gtag("event", "conversion", {
+            send_to: window.__ssConversionTarget,
+          });
+        }
       }
       if (window.fbq) {
         window.fbq("track", "Lead", {
           content_name: serviceName,
-          value: estimatedValue,
-          currency: "BRL",
         });
       }
+      fetch("/api/analytics/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "SIMULATOR_COMPLETE",
+          label: serviceName,
+          pagePath: window.location.pathname,
+        }),
+        keepalive: true,
+      }).catch(() => {});
     }
   },
 
-  // Visualização de Proposta
   proposalView: (proposalTitle: string) => {
     if (typeof window !== "undefined") {
       if (window.fbq) {
         window.fbq("track", "ViewContent", { content_name: proposalTitle });
       }
+      fetch("/api/analytics/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "PROPOSAL_VIEW",
+          label: proposalTitle,
+          pagePath: window.location.pathname,
+        }),
+        keepalive: true,
+      }).catch(() => {});
     }
   },
 };
-

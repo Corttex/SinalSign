@@ -3,7 +3,9 @@ import { Plus_Jakarta_Sans, Montserrat, JetBrains_Mono } from "next/font/google"
 import "./globals.css";
 import { buildMetadata, getLocalBusinessSchema } from "@/lib/seo";
 import { AdsAnalytics } from "@/components/analytics/AdsAnalytics";
+import { getPublicTrackingIds } from "@/lib/marketingStore";
 import { SitePreloader } from "@/components/portal/SitePreloader";
+import { MobileBottomNav } from "@/components/portal/MobileBottomNav";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -24,16 +26,16 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-export const metadata: Metadata = {
-  ...buildMetadata({}),
-  icons: {
-    icon: [
-      { url: "/brand/Icon.svg", type: "image/svg+xml" },
-    ],
-    shortcut: "/brand/Icon.svg",
-    apple: "/brand/Icon.svg",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...buildMetadata({ path: "/" }),
+    icons: {
+      icon: [{ url: "/brand/Icon.svg", type: "image/svg+xml" }],
+      shortcut: "/brand/Icon.svg",
+      apple: "/brand/Icon.svg",
+    },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -41,6 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const schemaJson = JSON.stringify(getLocalBusinessSchema());
+  const trackingConfig = getPublicTrackingIds();
 
   return (
     <html lang="pt-BR" className="dark scroll-smooth">
@@ -96,13 +99,16 @@ export default function RootLayout({
           <rect width="100%" height="100%" filter="url(#noiseFilter)" />
         </svg>
 
-        {/* Gerenciador Unificado de Meta Ads e Google Ads */}
-        <AdsAnalytics />
+        {/* Gerenciador Unificado de Meta Ads, GA4, GTM e Google Ads */}
+        <AdsAnalytics config={trackingConfig} />
 
         {/* Conteúdo Principal */}
-        <div className="relative z-10 flex min-h-screen flex-col">
+        <div className="relative z-10 flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] xl:pb-0">
           {children}
         </div>
+
+        {/* Menu inferior em ícones (mobile/tablet) */}
+        <MobileBottomNav />
       </body>
     </html>
   );

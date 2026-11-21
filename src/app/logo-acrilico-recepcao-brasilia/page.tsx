@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Logo em Acrílico para Recepção em Brasília (DF) | Sinal Sign",
   description:
     "Logomarcas corporativas tridimensionais em acrílico espelhado e cristal virgem para recepções, consultórios e salas de reunião no DF. Aplicação sobre alvenaria e painel ripado.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/logo-acrilico-recepcao-brasilia", defaultMetadata);
+}
 
 export default function LogoAcrilicoRecepcaoPage() {
   return (
@@ -77,7 +82,7 @@ export default function LogoAcrilicoRecepcaoPage() {
           niche: "Escritório de Advocacia",
           location: "Asa Sul - DF",
           specs: "Logomarca em acrílico dourado espelhado 5mm instalada sobre painel ripado de madeira nobre com alinhamento milimétrico.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         },
         {
           clientName: "Clínica Integrada de Especialidades",

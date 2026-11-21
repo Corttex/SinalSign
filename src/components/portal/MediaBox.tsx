@@ -52,14 +52,14 @@ export function MediaBox({
       {/* Indicador no Topo */}
       <div className="flex items-center justify-between z-10">
         {badge ? (
-          <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-[#85BCD7] backdrop-blur-md">
+          <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-[#85BCD7] backdrop-blur-md">
             {badge}
           </span>
         ) : (
           <div />
         )}
 
-        <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-widest bg-black/50 px-2 py-0.5 rounded border border-white/10 backdrop-blur-md">
+        <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest bg-black/50 px-2 py-0.5 rounded border border-white/10 backdrop-blur-md">
           {id}
         </span>
       </div>
@@ -70,10 +70,10 @@ export function MediaBox({
           <div className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#85BCD7] group-hover:scale-110 transition-transform duration-500 shadow-inner">
             <ImageIcon className="w-6 h-6 stroke-[1.5]" />
           </div>
-          <span className="text-[11px] font-mono text-neutral-400 mt-3 group-hover:text-white transition-colors">
+          <span className="text-xs font-mono text-neutral-400 mt-3 group-hover:text-white transition-colors">
             Bloco de Imagem do Projeto
           </span>
-          <span className="text-[9px] font-mono text-neutral-600 mt-0.5">
+          <span className="text-xs font-mono text-neutral-600 mt-0.5">
             (Upload via CMS / Painel de Mídia)
           </span>
         </div>

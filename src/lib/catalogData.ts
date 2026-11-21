@@ -30,7 +30,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Acrílico Cristal Puro", "Acrílico Espelhado Dourado/Prata/Rosé", "Acrílico Preto Black Piano", "Acrílico Branco Leitoso Difusor"],
     imagePlaceholderId: "img-acrilicos-laser",
-    imageUrl: "/images/products/sinal-sign-comunicacao-acrilicos-de-precisao-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-acrilicos-de-precisao-01.webp",
     recommendedNiches: ["Advocacia", "Clínicas Médicas", "Recepções Corporativas", "Eventos"]
   },
 
@@ -51,7 +51,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Poliestireno de Alto Impacto (PSAI)", "PVC Expandido Maciço", "Polionda / Alveolar"],
     imagePlaceholderId: "img-placas-ps-sinalizacao",
-    imageUrl: "/images/products/sinal-sign-comunicacao-placas-em-ps-e-pvc-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-placas-em-ps-e-pvc-01.webp",
     recommendedNiches: ["Indústrias", "Condomínios", "Comércio", "Supermercados"]
   },
 
@@ -73,7 +73,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Vinil Polimérico Premium", "Vinil Monomérico Promocional", "Película Jateada", "Vinil Blackout"],
     imagePlaceholderId: "img-adesivos-vitrine-frota",
-    imageUrl: "/images/products/sinal-sign-comunicacao-adesivos-de-vitrine-e-frotas-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-adesivos-de-vitrine-e-frotas-01.webp",
     recommendedNiches: ["Lojas de Shopping", "Clínicas Odontológicas", "Empresas com Frota", "Escritórios"]
   },
 
@@ -93,7 +93,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Alumínio Composto (ACM)", "Estrutura Tubular Galvanizada (Metalon)", "Selante Estrutural PU 40"],
     imagePlaceholderId: "img-case-send-beauty",
-    imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp",
     recommendedNiches: ["Concessionárias", "Franquias", "Salões Nobres", "Clínicas"]
   },
 
@@ -114,7 +114,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Aço Inox 304 Escovado/Polido", "Acrílico Cristal e Difusor", "Galvanizado Pintado PU", "Módulos LED IP68 Samsung/Osram"],
     imagePlaceholderId: "img-case-resende-advocacia",
-    imageUrl: "/images/products/sinal-sign-comunicacao-letras-caixa-3d-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-letras-caixa-3d-01.webp",
     recommendedNiches: ["Boutiques", "Consultórios", "Hotéis", "Restaurantes"]
   },
 
@@ -134,7 +134,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Tintas UV com Cura LED", "Verniz de Proteção Gloss", "Filme DTF"],
     imagePlaceholderId: "img-impressao-uv-direta",
-    imageUrl: "/images/products/sinal-sign-comunicacao-impressao-uv-e-dtf-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-impressao-uv-e-dtf-01.webp",
     recommendedNiches: ["Comunicação Visual Premium", "Arquitetos de Interiores", "Brindes Corporativos"]
   },
 
@@ -155,7 +155,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Lona Trama 500x500", "Ilhós com Proteção Anticorrosiva", "Solda Térmica de Frequência"],
     imagePlaceholderId: "img-lonas-mega-banners",
-    imageUrl: "/images/products/sinal-sign-comunicacao-lonas-e-banners-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-lonas-e-banners-01.webp",
     recommendedNiches: ["Congressos no Centro de Convenções", "Concessionárias", "Imobiliárias", "Comércio"]
   },
 
@@ -176,7 +176,7 @@ export const COMPREHENSIVE_SERVICES: ServiceCatalogItem[] = [
     ],
     materials: ["Aço Estrutural Viga U/I", "Revestimento em ACM", "Iluminação LED de Balizamento"],
     imagePlaceholderId: "img-case-carlton-tower",
-    imageUrl: "/images/products/sinal-sign-comunicacao-totens-monumentais-01.jpg",
+    imageUrl: "/images/products/sinal-sign-comunicacao-totens-monumentais-01.webp",
     recommendedNiches: ["Condomínios Residenciais", "Centros Clínicos", "Edifícios Comerciais", "Shoppings"]
   }
 ];
@@ -205,7 +205,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "Extensão frontal com logo caixa de 1.80m",
     highlights: "Tipografia monumental iluminada e símbolo geométrico tridimensional instalados sobre estrutura tubular de fechamento em vidro.",
     imagePlaceholderId: "img-portfolio-cartorio-colorado",
-    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.jpeg"
+    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp"
   },
   {
     id: "send-beauty",
@@ -217,7 +217,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "22.50m x 1.60m (36.0 m²)",
     highlights: "Fachada com cápsula moldada, iluminação uniforme noturna e acabamento de alto padrão visível de longa distância.",
     imagePlaceholderId: "img-portfolio-send-beauty",
-    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
   },
   {
     id: "resende-advocacia",
@@ -229,7 +229,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "2.40m x 0.90m",
     highlights: "Corte a laser de altíssima precisão com arestas cristalinas sem distorção reflexiva, instalado em painel de madeira nobre.",
     imagePlaceholderId: "img-portfolio-resende-advocacia",
-    imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+    imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
   },
   {
     id: "carlton-tower",
@@ -241,7 +241,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "3.80m de altura x 1.40m de largura",
     highlights: "Totem monolítico com base estruturada e tipografia executiva retroiluminada para identificação predial nobre.",
     imagePlaceholderId: "img-portfolio-carlton-tower",
-    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.jpeg"
+    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-19.webp"
   },
   {
     id: "kubitschek-plaza",
@@ -253,7 +253,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "Identificação de fachada e portaria principal",
     highlights: "Padrão hoteleiro 5 estrelas em aço inoxidável com resistência total à oxidação e acabamento escovado refinado.",
     imagePlaceholderId: "img-portfolio-kubitschek-plaza",
-    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.jpeg"
+    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.webp"
   },
   {
     id: "st-paul-plaza",
@@ -265,7 +265,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "4.20m de altura x 1.60m de largura",
     highlights: "Totem vertical monumental com alta visibilidade viária no Setor Hoteleiro e letreiros em relevo.",
     imagePlaceholderId: "img-portfolio-st-paul",
-    imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.jpeg"
+    imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.webp"
   },
   {
     id: "abdi",
@@ -277,7 +277,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "Painel institucional com 3.20m de extensão",
     highlights: "Fidelidade cromática rigorosa do padrão governamental com corte a laser sem arestas e fixação oculta.",
     imagePlaceholderId: "img-portfolio-abdi",
-    imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.jpeg"
+    imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.webp"
   },
   {
     id: "cris-barros",
@@ -289,7 +289,7 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "Tipografia minimalista com 25cm de altura",
     highlights: "Acabamento requintado para loja de alto luxo, combinando discrição, requinte metálico e sombra projetada natural.",
     imagePlaceholderId: "img-portfolio-cris-barros",
-    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.jpeg"
+    imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-10.webp"
   },
   {
     id: "vila-das-flores",
@@ -301,6 +301,6 @@ export const CLIENT_PORTFOLIO_CASES: ClientPortfolioCase[] = [
     dimensions: "3.20m x 1.20m",
     highlights: "Totem monumental de condomínio integrado ao paisagismo, proporcionando sofisticação e localização imediata aos visitantes.",
     imagePlaceholderId: "img-portfolio-vila-flores",
-    imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+    imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
   }
 ];

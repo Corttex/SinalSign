@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Sinalização Viária e de Estacionamento no DF | Sinal Sign",
   description:
     "Fabricação e implantação de placas de trânsito regulamentares, prismas de solo, tachões refletivos, pintura de faixas e sinalização horizontal e vertical de condomínios e vias no DF.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/sinalizacao-viaria-estacionamentos-df", defaultMetadata);
+}
 
 export default function SinalizacaoViariaPage() {
   return (
@@ -78,14 +83,14 @@ export default function SinalizacaoViariaPage() {
           niche: "Edifício Corporativo",
           location: "Setor de Autarquias Sul - DF",
           specs: "Demarcação de 180 vagas de garagem com pintura refletiva e 45 placas viárias refletivas em tubos galvanizados.",
-          imageUrl: "/images/products/sinal-sign-comunicacao-sinalizacao-viaria-01.jpg"
+          imageUrl: "/images/products/sinal-sign-comunicacao-sinalizacao-viaria-01.webp"
         },
         {
           clientName: "Condomínio Horizontal Vila das Flores",
           niche: "Condomínio Residencial Fechado",
           location: "Park Way - DF",
           specs: "Implantação de placas de limite de velocidade 20 km/h, tachões redutores e faixas de pedestres normatizadas.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
         }
       ]}
       faqs={[

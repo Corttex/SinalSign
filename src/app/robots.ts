@@ -52,6 +52,7 @@ export default function robots(): MetadataRoute.Robots {
           "/comunicacao-visual-guara-vicente-pires-df",
           "/comunicacao-visual-lago-sul-lago-norte-df",
           "/comunicacao-visual-ceilandia-samambaia-df",
+          "/comunicacao-visual-recanto-das-emas-df",
           "/comunicacao-visual-sobradinho-planaltina-df",
           "/comunicacao-visual-gama-santa-maria-df",
           "/comunicacao-visual-valparaiso-entorno-df",

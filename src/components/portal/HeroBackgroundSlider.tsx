@@ -11,43 +11,43 @@ interface HeroImage {
 
 const HERO_SLIDES: HeroImage[] = [
   {
-    url: "/images/servicos-reais/fachada-acm/sinal-sign-comunicacao-fachada-em-acm-01.jpeg",
+    url: "/images/servicos-reais/fachada-acm/sinal-sign-comunicacao-fachada-em-acm-01.webp",
     alt: "SinalSign Comunicação - Fachadas em ACM e Letreiros em Brasília",
     clientName: "Espaço Odonto & Estética",
     projectType: "Fachada em ACM & Tipografia Caixa Alta",
   },
   {
-    url: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.jpeg",
+    url: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp",
     alt: "SinalSign Comunicação - Letras Caixa Iluminadas Cartório Colorado",
     clientName: "Cartório Colorado",
     projectType: "Letras Caixa 3D & Símbolo Iluminado em LED",
   },
   {
-    url: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg",
+    url: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp",
     alt: "SinalSign Comunicação - Fachada Send Beauty Cosméticos",
     clientName: "Send Beauty Cosméticos",
     projectType: "Fachada Arquitetônica ACM & Blade Sign",
   },
   {
-    url: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.jpeg",
+    url: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.webp",
     alt: "SinalSign Comunicação - Totem Monumental St. Paul Plaza Hotel",
     clientName: "St. Paul Plaza Hotel",
     projectType: "Totem Monumental de Solo em Aço & ACM",
   },
   {
-    url: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.jpeg",
+    url: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.webp",
     alt: "SinalSign Comunicação - Kubitschek Plaza Hotel Letras Inox",
     clientName: "Kubitschek Plaza Hotel",
     projectType: "Letras em Aço Inox Escovado 304",
   },
   {
-    url: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg",
+    url: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp",
     alt: "SinalSign Comunicação - Resende Advocacia Acrílico Espelhado",
     clientName: "Resende Advocacia e Consultoria",
     projectType: "Logo em Acrílico Dourado Espelhado Laser",
   },
   {
-    url: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg",
+    url: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp",
     alt: "SinalSign Comunicação - Residencial Vila das Flores Totem",
     clientName: "Residencial Vila das Flores",
     projectType: "Totem Estruturado com Iluminação LED",
@@ -83,6 +83,9 @@ export function HeroBackgroundSlider() {
             <img
               src={slide.url}
               alt={slide.alt}
+              loading={idx === 0 ? "eager" : "lazy"}
+              fetchPriority={idx === 0 ? "high" : "low"}
+              decoding="async"
               className={`w-full h-full object-cover object-center filter contrast-105 brightness-95 transition-transform duration-[6000ms] ease-out ${
                 isActive ? "scale-105" : "scale-100"
               }`}
@@ -99,9 +102,9 @@ export function HeroBackgroundSlider() {
       {/* Badge Flutuante no Canto Inferior Direito Identificando o Cliente Atual */}
       <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 z-10 hidden sm:flex items-center gap-3 px-4 py-2 rounded-full liquid-glass border border-white/15 backdrop-blur-xl shadow-xl shadow-black/80">
         <span className="w-2 h-2 rounded-full bg-[#85BCD7] animate-pulse" />
-        <div className="text-left font-mono text-[11px] leading-tight">
+        <div className="text-left font-mono text-xs leading-tight">
           <span className="text-white font-bold block">{currentSlide.clientName}</span>
-          <span className="text-neutral-400 text-[10px]">{currentSlide.projectType}</span>
+          <span className="text-neutral-400 text-xs">{currentSlide.projectType}</span>
         </div>
       </div>
     </div>

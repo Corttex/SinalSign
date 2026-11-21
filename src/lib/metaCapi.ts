@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { getDecryptedIntegrations } from "@/lib/marketingStore";
 
 interface ServerConversionPayload {
   eventName: "Lead" | "Contact" | "ViewContent" | "Purchase";
@@ -23,8 +24,9 @@ function sha256(value: string): string {
 }
 
 export async function sendMetaServerEvent(payload: ServerConversionPayload) {
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
+  const stored = getDecryptedIntegrations();
+  const pixelId = stored.metaPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const accessToken = stored.metaCapiToken || process.env.META_CAPI_ACCESS_TOKEN;
 
   if (!pixelId || !accessToken) {
     // Modo silencioso caso as chaves ainda não estejam configuradas em produção

@@ -97,7 +97,7 @@ async function ProposalContent({ params }: ProposalPageProps) {
             <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider">
               PROPOSTA Nº SS-{proposal.id.slice(-6).toUpperCase()}
             </span>
-            <h2 className="text-3xl font-light text-white tracking-tight mt-1 font-serif italic">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-heading">
               {proposal.title}
             </h2>
             <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-neutral-300 font-mono">

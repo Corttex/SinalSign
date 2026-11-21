@@ -16,7 +16,7 @@ export function FinalCtaConversationSection() {
 
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
         <div className="space-y-3 sm:space-y-4 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-[11px] sm:text-xs text-[#85BCD7] font-heading font-semibold border border-[#85BCD7]/30">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold border border-[#85BCD7]/30">
             <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
             <span>TRANSFORME SEU ESPAÇO COM ENGENHARIA VISUAL</span>
           </div>
@@ -25,7 +25,7 @@ export function FinalCtaConversationSection() {
             Tem uma ideia e quer colocar em prática?
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-neutral-300 font-sans leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-300 font-sans leading-relaxed">
             Seja uma fachada imponente em ACM, letras caixa iluminadas, placas em acrílico ou sinalização predial completa: nossa equipe de engenharia e fabricação própria está pronta para tirar seu projeto do papel em Brasília e Entorno.
           </p>
         </div>

@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Letreiros Luminosos e Totens no DF | Fachadas e Monumentos — Sinal Sign",
   description:
     "Fabricação própria de Letreiros Luminosos, Caixas Backlight, Frontlight e Totens Monumentais de Solo em Brasília e DF. Chassi de aço galvanizado, revestimento em ACM e LED IP68.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/letreiros-luminosos-totens-brasilia", defaultMetadata);
+}
 
 export default function LuminososTotensPage() {
   return (
@@ -80,21 +85,21 @@ export default function LuminososTotensPage() {
           niche: "Serviços Notariais",
           location: "Sobradinho / Grande Colorado - DF",
           specs: "Letras monolíticas com iluminação interna LED de alta intensidade instaladas sobre fechamento de vidro e pórtico comercial.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp"
         },
         {
           clientName: "St. Paul Plaza Hotel",
           niche: "Hotelaria & Gastronomia Corporativa",
           location: "Setor Hoteleiro Sul - DF",
           specs: "Totem vertical monumental de 4,20m de altura com estrutura galvanizada, acabamento em ACM naval e iluminação frontal balizada.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.webp"
         },
         {
           clientName: "Residencial Vila das Flores",
           niche: "Condomínio Residencial Nobre",
           location: "Park Way / Noroeste - DF",
           specs: "Totem arquitetônico de entrada combinando ACM amadeirado, letras vazadas retroiluminadas e iluminação balizada de paisagismo.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-06.webp"
         }
       ]}
       faqs={[

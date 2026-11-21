@@ -1,24 +1,12 @@
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
   console.log("🌱 Semeando dados iniciais da Sinal Sign...");
 
-  // 1. Criar Usuário Admin inicial
-  const adminPasswordHash = await bcrypt.hash("SinalSign2026@DF", 10);
-  const admin = await prisma.user.upsert({
-    where: { email: "contato@sinalsign.com.br" },
-    update: {},
-    create: {
-      name: "Diretoria Sinal Sign",
-      email: "contato@sinalsign.com.br",
-      passwordHash: adminPasswordHash,
-      role: "ADMIN",
-    },
-  });
-  console.log("✓ Admin criado:", admin.email);
+  // 1. Usuários admin NÃO são criados aqui (sem senha em arquivo).
+  //    Use: ADMIN_USERNAME/ADMIN_PASSWORD no ambiente + node scripts/create-user.mjs
 
   // 2. Criar Cliente e Proposta de Demonstração (Send Beauty)
   const clientSendBeauty = await prisma.client.upsert({

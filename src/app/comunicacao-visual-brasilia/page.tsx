@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual em Brasília (DF) | Fábrica de Fachadas e Letras — Sinal Sign",
   description:
     "Empresa líder em Comunicação Visual no Distrito Federal. Parque fabril próprio: Fachadas em ACM, Letras Caixa 3D, Corte a Laser de Acrílico, Impressão UV e Totens com instalação técnica em todo o DF.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-brasilia", defaultMetadata);
+}
 
 export default function ComunicacaoVisualBrasiliaPillarPage() {
   return (
@@ -80,21 +85,21 @@ export default function ComunicacaoVisualBrasiliaPillarPage() {
           niche: "Salão de Beleza & Estética Nobre",
           location: "Águas Claras - DF",
           specs: "Fachada completa em ACM com iluminação LED perimetral e letras caixa tridimensionais com acabamento premium.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         },
         {
           clientName: "ABDI (Governo & Indústria)",
           niche: "Órgão Governamental",
           location: "Setor Bancário Norte - DF",
           specs: "Identidade institucional em relevo usinada a laser com padrão de cores rigorosamente certificado.",
-          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.jpeg"
+          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.webp"
         },
         {
           clientName: "Cartório Colorado",
           niche: "Serviços Notariais",
           location: "Grande Colorado / Sobradinho - DF",
           specs: "Monumento frontal iluminado com módulos LED de alta eficiência energética e visibilidade na rodovia.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp"
         }
       ]}
       faqs={[
@@ -104,7 +109,7 @@ export default function ComunicacaoVisualBrasiliaPillarPage() {
         },
         {
           question: "A Sinal Sign terceiriza a fabricação ou a montagem?",
-          answer: "Não! Temos parque fabril próprio e frota equipada de instalação com montadores treinados, o que assegura prazos rígidos de entrega, controle absoluto de qualidade e preços justos de fábrica."
+          answer: "Não! Temos parque fabril próprio e frota equipada de instalação com montadores treinados, o que assegura prazos rígidos de entrega, controle absoluto de qualidade e fabricação direta sem intermediários."
         },
         {
           question: "Vocês atendem condomínios e órgãos públicos no DF?",

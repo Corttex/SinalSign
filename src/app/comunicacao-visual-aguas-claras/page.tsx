@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual em Águas Claras (DF) | Fachadas e Letras — Sinal Sign",
   description:
     "Empresa líder em Comunicação Visual em Águas Claras DF: Fachadas em ACM para lojas de rua e shoppings, Letras Caixa em Inox, Logomarcas em Acrílico para Consultórios e Totens.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-aguas-claras", defaultMetadata);
+}
 
 export default function ComunicacaoVisualAguasClarasPage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualAguasClarasPage() {
           niche: "Salão de Beleza & Estética",
           location: "Águas Claras - DF",
           specs: "Fachada completa em ACM 3mm grafite com 22,50m de extensão, letras caixa iluminadas e blade sign lateral.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         },
         {
           clientName: "Consultório Odontológico Integrado",
           niche: "Odontologia Especializada",
           location: "Edifício E-Business Águas Claras - DF",
           specs: "Logo em acrílico dourado sobre painel ripado na recepção e películas jateadas nas divisórias de vidro.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         }
       ]}
       faqs={[

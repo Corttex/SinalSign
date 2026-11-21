@@ -13,14 +13,14 @@ export default function PrivacidadePage() {
       </Link>
 
       <div className="space-y-3 border-b border-white/10 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#E06196] font-mono">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#E06196] font-heading font-semibold">
           <Lock className="w-3.5 h-3.5" />
           PRIVACIDADE DE DADOS • LGPD (LEI Nº 13.709/2018)
         </div>
-        <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight font-serif italic">
+        <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight font-heading uppercase">
           Políticas de Privacidade &amp; Proteção de Dados
         </h1>
-        <p className="text-xs text-neutral-400 font-mono">
+        <p className="text-xs sm:text-sm text-neutral-400 font-sans">
           Compromisso de transparência e segurança de dados da {siteConfig.legalName}
         </p>
       </div>

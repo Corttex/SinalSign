@@ -125,7 +125,7 @@ export function SitePreloader() {
               className="w-1.5 h-1.5 rounded-full"
               style={{ backgroundColor: progress > 85 ? "#F7E540" : "#555" }}
             />
-            <span className="text-[10px] font-mono tracking-widest text-[#85BCD7] uppercase ml-1">
+            <span className="text-xs font-mono tracking-widest text-[#85BCD7] uppercase ml-1">
               BRASÍLIA • DF
             </span>
           </div>
@@ -140,7 +140,7 @@ export function SitePreloader() {
         </div>
 
         {/* Indicador Numérico Monospaçado */}
-        <div className="mt-3 text-[11px] font-mono text-neutral-400 tracking-wider">
+        <div className="mt-3 text-xs font-mono text-neutral-400 tracking-wider">
           CARREGANDO ENGENHARIA VISUAL • {progress}%
         </div>
       </div>

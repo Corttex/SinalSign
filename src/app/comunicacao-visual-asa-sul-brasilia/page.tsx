@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Comunicação Visual na Asa Sul em Brasília (DF) | Sinal Sign",
   description:
     "Comunicação visual refinada para comércios das CLS, W3 Sul e centros clínicos da Asa Sul no DF. Fachadas em ACM, Letras Caixa Inox, Placas em Acrílico e Totens.",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/comunicacao-visual-asa-sul-brasilia", defaultMetadata);
+}
 
 export default function ComunicacaoVisualAsaSulPage() {
   return (
@@ -77,14 +82,14 @@ export default function ComunicacaoVisualAsaSulPage() {
           niche: "Escritório de Advocacia",
           location: "Asa Sul - DF",
           specs: "Logomarca em acrílico dourado espelhado 5mm instalada sobre painel de madeira nobre na recepção.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         },
         {
           clientName: "St. Paul Plaza Hotel",
           niche: "Setor Hoteleiro Sul",
           location: "SHS - Asa Sul / DF",
           specs: "Totem monumental vertical em ACM e aço galvanizado com iluminação balizada de acesso.",
-          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.jpeg"
+          imageUrl: "/images/servicos-reais/totem/sinal-sign-comunicacao-totem-12.webp"
         }
       ]}
       faqs={[

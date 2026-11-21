@@ -44,6 +44,8 @@ export function QuoteSimulator() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [inputMessage, setInputMessage] = useState<string>("");
   const [isAiThinking, setIsAiThinking] = useState<boolean>(false);
+  // Identificador anônimo da conversa (agrupa as mensagens na Caixa do admin)
+  const [sessionId] = useState<string>(() => crypto.randomUUID());
 
   // Toggle de itens sugeridos
   const handleToggleItem = (title: string) => {
@@ -52,19 +54,28 @@ export function QuoteSimulator() {
     );
   };
 
-  // Monta o resumo formatado do briefing
+  // Monta o resumo formatado do briefing com Nome e Região do Cliente em destaque
   const getBriefingSummary = () => {
+    const cleanName = clientName.trim() || "Cliente (não informado)";
     const nicheTitle = selectedNiche?.name || "Projeto de Comunicação Visual";
     const itemsText =
-      selectedItems.length > 0 ? selectedItems.join(", ") : "Soluções recomendadas";
+      selectedItems.length > 0
+        ? selectedItems.map((item) => `• ${item}`).join("\n")
+        : "• Soluções recomendadas para o segmento";
     const demandText = customDemand.trim()
-      ? `\nObservação específica do que procuro: "${customDemand.trim()}"`
+      ? `\n\n*Detalhes / Medidas do projeto:*\n"${customDemand.trim()}"`
       : "";
 
-    return `Olá! Meu nome é ${clientName.trim() || "Cliente"}. Tenho um negócio no segmento: ${nicheTitle}.
-Tenho interesse em: ${itemsText}.${demandText}
-Região de instalação: ${clientRegion} (DF/Entorno).
-Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
+    return `Olá, equipe Sinal Sign! Montei meu briefing no simulador do site:
+
+*Nome / Empresa:* ${cleanName}
+*Região de Instalação:* ${clientRegion} (DF e Entorno)
+*Segmento:* ${nicheTitle}
+
+*Itens selecionados:*
+${itemsText}${demandText}
+
+Gostaria de falar com o atendimento técnico para receber o orçamento e agendar a medição no local!`;
   };
 
   // Iniciar Atendimento via Chat Online Inteligente com IA
@@ -87,6 +98,7 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          sessionId,
           messages: [{ role: "user", content: "Início do atendimento pelo simulador." }],
           contextData: initialContext,
         }),
@@ -133,6 +145,7 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          sessionId,
           messages: updatedMessages,
           contextData: {
             nicheName: selectedNiche?.name,
@@ -189,7 +202,7 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-neutral-300 font-mono bg-white/[0.05] border border-white/10 px-3.5 py-2 rounded-xl shrink-0">
+          <div className="flex items-center gap-2 text-xs text-neutral-300 font-heading font-semibold bg-white/[0.05] border border-white/10 px-3.5 py-2 rounded-xl shrink-0">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             Atendimento com IA + Engenharia Humana
           </div>
@@ -197,8 +210,8 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
 
         {/* PASSO 1: QUAL O SEU TIPO DE NEGÓCIO? */}
         <div className="mt-8 space-y-4">
-          <label className="text-xs font-mono uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-[10px] font-bold">
+          <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
+            <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-xs font-bold">
               1
             </span>
             Qual é o seu tipo de negócio ou segmento?
@@ -238,16 +251,16 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
                         <Layers className="w-5 h-5 text-[#85BCD7]" />
                       )}
                     </div>
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-black/40 text-[#85BCD7] border border-white/10">
+                    <span className="text-xs font-heading font-semibold uppercase px-2 py-0.5 rounded bg-black/40 text-[#85BCD7] border border-white/10">
                       {niche.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-bold text-white font-heading">
+                    <h4 className="text-base font-bold text-white font-heading">
                       {niche.name}
                     </h4>
-                    <p className="text-xs text-neutral-400 font-sans mt-1 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-neutral-300 font-sans mt-1 line-clamp-2">
                       {niche.description}
                     </p>
                   </div>
@@ -261,13 +274,13 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
         {selectedNiche && (
           <div className="mt-8 space-y-4 pt-6 border-t border-white/10 animate-in fade-in duration-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <label className="text-xs font-mono uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-[10px] font-bold">
+              <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-xs font-bold">
                   2
                 </span>
                 Soluções recomendadas para {selectedNiche.name}:
               </label>
-              <span className="text-[11px] font-mono text-neutral-400">
+              <span className="text-xs font-sans text-neutral-400">
                 (Clique para marcar ou desmarcar o que precisa)
               </span>
             </div>
@@ -297,14 +310,14 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
 
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-white font-heading">
+                        <span className="text-sm font-bold text-white font-heading">
                           {item.title}
                         </span>
-                        <span className="text-[9px] font-mono text-neutral-400 bg-white/[0.05] px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-sans font-medium text-neutral-400 bg-white/[0.05] px-1.5 py-0.5 rounded">
                           {item.category}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-300 font-sans mt-1">
+                      <p className="text-xs sm:text-sm text-neutral-300 font-sans mt-1">
                         {item.desc}
                       </p>
                     </div>
@@ -318,8 +331,8 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
         {/* PASSO 3: O QUE PROCURA NÃO É ISSO? OU TEM ALGUM DETALHE ESPECÍFICO? */}
         {selectedNiche && (
           <div className="mt-8 space-y-4 pt-6 border-t border-white/10 animate-in fade-in duration-300">
-            <label className="text-xs font-mono uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-[10px] font-bold">
+            <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-xs font-bold">
                 3
               </span>
               O que você procura não está acima? Descreva aqui:
@@ -336,7 +349,7 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
             {/* Dados Complementares Rápidos */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label className="text-[11px] font-mono text-neutral-400 uppercase block mb-1">
+                <label className="text-xs font-heading font-semibold text-neutral-300 uppercase block mb-1">
                   Seu Nome ou Nome da Empresa (Opcional):
                 </label>
                 <input
@@ -349,7 +362,7 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
               </div>
 
               <div>
-                <label className="text-[11px] font-mono text-neutral-400 uppercase block mb-1">
+                <label className="text-xs font-heading font-semibold text-neutral-300 uppercase block mb-1">
                   Região do DF / Entorno para Instalação:
                 </label>
                 <select
@@ -386,17 +399,17 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
         {selectedNiche && (
           <div className="mt-8 pt-6 border-t border-white/10 space-y-4 animate-in fade-in duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase text-[#F7E540] flex items-center gap-2">
+              <span className="text-xs sm:text-sm font-heading font-bold uppercase text-[#F7E540] flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 Briefing Pronto para Iniciar Atendimento:
               </span>
-              <span className="text-[10px] font-mono text-neutral-400">
+              <span className="text-xs font-sans text-neutral-400">
                 Texto formatado em tempo real
               </span>
             </div>
 
             {/* Caixa com o texto gerado */}
-            <div className="p-4 rounded-2xl bg-black/50 border border-white/15 text-xs text-neutral-200 font-mono whitespace-pre-line leading-relaxed">
+            <div className="p-4 rounded-2xl bg-black/50 border border-white/15 text-sm text-neutral-200 font-sans whitespace-pre-line leading-relaxed">
               {getBriefingSummary()}
             </div>
 
@@ -440,11 +453,11 @@ Gostaria de falar com o atendimento técnico para orçamento e detalhes!`;
                   <div>
                     <h4 className="text-sm font-bold text-white font-heading flex items-center gap-2">
                       Assistente Técnica Sinal Sign
-                      <span className="text-[10px] font-mono bg-white/20 px-2 py-0.5 rounded-full text-[#F7E540]">
+                      <span className="text-xs font-mono bg-white/20 px-2 py-0.5 rounded-full text-[#F7E540]">
                         IA Ativa
                       </span>
                     </h4>
-                    <p className="text-[11px] text-neutral-300 font-sans">
+                    <p className="text-xs text-neutral-300 font-sans">
                       Atendimento humanizado para triagem e pré-orçamento no DF
                     </p>
                   </div>

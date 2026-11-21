@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Impressão Digital UV e DTF em Brasília (DF) | Rígidos e Flexíveis — Sinal Sign",
   description:
     "Serviços especializados de Impressão Digital UV de alta resolução e Tecnologia UV DTF em Brasília e DF. Impressão direta em acrílico, vidro, PS, MDF, alumínio e adesivos sem fundo com verniz localizado.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/impressao-digital-uv-dtf-brasilia", defaultMetadata);
+}
 
 export default function ImpressaoUvDtfPage() {
   return (

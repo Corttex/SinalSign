@@ -29,7 +29,7 @@ export function FloatingNavbar({ whatsappUrl }: FloatingNavbarProps) {
   return (
     <header className="fixed top-2.5 sm:top-3 md:top-4 left-0 right-0 z-50 px-2.5 sm:px-4 md:px-8 pointer-events-none transition-all duration-500">
       <div
-        className={`max-w-7xl mx-auto w-full rounded-2xl md:rounded-full px-3.5 sm:px-5 md:px-7 py-2 sm:py-2.5 md:py-3 flex items-center justify-between border pointer-events-auto transition-all duration-500 ${
+        className={`max-w-7xl mx-auto w-full gap-4 rounded-2xl md:rounded-full px-3.5 sm:px-5 md:px-8 py-2 sm:py-2.5 md:py-3 flex items-center justify-between border pointer-events-auto transition-all duration-500 ${
           isScrolled
             ? "bg-[#06070a]/92 backdrop-blur-2xl border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.9)]"
             : "liquid-glass border-white/15 shadow-2xl shadow-black/70"
@@ -40,33 +40,33 @@ export function FloatingNavbar({ whatsappUrl }: FloatingNavbarProps) {
         </a>
 
         {/* Menu com Fonte Montserrat Geométrica Encorpada */}
-        <nav className="hidden lg:flex items-center gap-7 font-heading text-[13px] font-semibold tracking-wide text-neutral-300">
+        <nav className="hidden xl:flex flex-1 justify-center items-center gap-8 2xl:gap-10 mx-8 2xl:mx-14 font-heading text-sm font-semibold tracking-wide text-neutral-300">
           <a
-            href="#solucoes"
+            href="/#solucoes"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
             Categorias de Serviços
           </a>
           <a
-            href="#institucional"
+            href="/#institucional"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
             Engenharia &amp; Obras
           </a>
           <a
-            href="#portfolio"
+            href="/#portfolio"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
             Galeria de Clientes
           </a>
           <a
-            href="#simulador"
+            href="/#simulador"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
             Simulador Inteligente
           </a>
           <a
-            href="#faq"
+            href="/#faq"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
             FAQ Técnico
@@ -77,7 +77,7 @@ export function FloatingNavbar({ whatsappUrl }: FloatingNavbarProps) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="liquid-pill px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-heading font-semibold text-neutral-200 hover:text-white flex items-center gap-1.5 sm:gap-2.5 border border-white/20 backdrop-blur-lg whitespace-nowrap shrink-0"
+          className="liquid-pill px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-xs font-heading font-semibold text-neutral-200 hover:text-white flex items-center gap-1.5 sm:gap-2.5 border border-white/20 backdrop-blur-lg whitespace-nowrap shrink-0"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
           <span className="hidden sm:inline">Fábrica no DF • </span>

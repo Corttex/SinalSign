@@ -1,7 +1,8 @@
 import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Letras Caixa e Letreiros 3D em Brasília (DF) | Inox, Acrílico e LED — Sinal Sign",
   description:
     "Fabricação própria de Letras Caixa 3D em Brasília e DF. Letras em aço inox escovado/polido, acrílico nobre com corte a laser, PVC expandido com pintura automotiva e iluminação LED frontal ou backlight.",
@@ -26,6 +27,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/letras-caixa-brasilia", defaultMetadata);
+}
 
 export default function LetrasCaixaPage() {
   return (
@@ -80,21 +85,21 @@ export default function LetrasCaixaPage() {
           niche: "Escritório de Advocacia",
           location: "Asa Sul - DF",
           specs: "Logomarca em acrílico dourado espelhado 5mm cortada a laser e aplicada com alinhamento milimétrico sobre painel ripado de madeira nobre.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         },
         {
           clientName: "Kubitschek Plaza Hotel",
           niche: "Hotelaria 5 Estrelas",
           location: "Setor Hoteleiro Norte - DF",
           specs: "Letras caixa em aço inox 304 escovado de grande porte com fixadores prolongadores metálicos resistentes ao tempo.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-24.webp"
         },
         {
           clientName: "ABDI",
           niche: "Agência Brasileira de Desenvolvimento Industrial",
           location: "Setor Bancário Norte - DF",
           specs: "Tipografia institucional e símbolo em relevo com acabamento esmaltado fosco rigorosamente alinhado ao manual de marca.",
-          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.jpeg"
+          imageUrl: "/images/servicos-reais/letras-acrilico/sinal-sign-comunicacao-letras-em-acrilico-08.webp"
         }
       ]}
       faqs={[

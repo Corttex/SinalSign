@@ -15,7 +15,7 @@ export default function ScraperAdminPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             Voltar ao Dashboard
           </Link>
-          <h1 className="text-3xl font-light text-white tracking-tight font-serif italic">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-heading">
             Lead Hunter B2B — Prospecção por Temas no DF
           </h1>
         </div>

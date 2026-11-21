@@ -1,10 +1,11 @@
-import { Metadata } from "next";
+﻿import { Metadata } from "next";
+import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
-export const metadata: Metadata = {
-  title: "Guia de Orçamento e Preço por m² de Fachadas no DF | Sinal Sign",
+const defaultMetadata: Metadata = {
+  title: "Quanto Custa uma Fachada em ACM em Brasília? Como Pedir Orçamento | Sinal Sign",
   description:
-    "Descubra quanto custa uma Fachada em ACM, Letra Caixa Inox e Luminoso em Brasília. Fatores de precificação por m², normas da Administração Regional e simulador online.",
+    "Entenda o que define o valor de uma Fachada em ACM, Letra Caixa e Luminoso em Brasília e envie seu briefing pronto pelo WhatsApp para receber o orçamento da fábrica.",
   alternates: {
     canonical: "https://sinalsign.com.br/quanto-custa-fachada-acm-preco-m2-brasilia",
   },
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
     "calculadora m2 fachada df",
   ],
   openGraph: {
-    title: "Guia de Orçamento e Preço por m² de Fachadas no DF | Sinal Sign",
-    description: "Tabela comparativa, especificações de engenharia e faixas de preço para fachadas comerciais em Brasília.",
+    title: "Quanto Custa uma Fachada em ACM em Brasília? Como Pedir Orçamento | Sinal Sign",
+    description: "Fatores que definem o orçamento de fachadas comerciais em Brasília e como enviar seu briefing.",
     url: "https://sinalsign.com.br/quanto-custa-fachada-acm-preco-m2-brasilia",
     siteName: "Sinal Sign Comunicação Visual",
     locale: "pt_BR",
@@ -25,25 +26,29 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  return applyDynamicPageMetadata("/quanto-custa-fachada-acm-preco-m2-brasilia", defaultMetadata);
+}
+
 export default function QuantoCustaFachadaAcmPage() {
   return (
     <PillarPageLayout
       slugPath="/quanto-custa-fachada-acm-preco-m2-brasilia"
       categoryBadge="GUIA DE INVESTIMENTO & TRANSPARÊNCIA TÉCNICA"
-      h1Title="Quanto Custa uma Fachada em ACM em Brasília? Guia de Preço por m²"
-      subtitle="Entenda com transparência técnica como é calculado o valor por metro quadrado de fachadas comerciais, letreiros 3D e painéis no Distrito Federal, evitando armadilhas e retrabalhos."
-      primaryKeyword="Preço por m² de Fachadas no DF"
+      h1Title="Quanto Custa uma Fachada em ACM em Brasília? Como Pedir seu Orçamento"
+      subtitle="Cada fachada é orçada sob medida pela nossa equipe. Veja o que influencia o valor e envie as informações do seu projeto já prontas pelo WhatsApp."
+      primaryKeyword="Orçamento de Fachadas no DF"
       descriptionText={[
-        "Ao planejar a identidade visual de uma empresa em Brasília, a dúvida mais comum dos empresários e arquitetos é: 'Qual o valor do m² de uma fachada em ACM?'. No entanto, o preço de uma fachada comercial não depende apenas da chapa de alumínio, mas de um conjunto completo de engenharia estrutural, método de fixação e sistemas de iluminação.",
-        "Em Brasília, o investimento médio por metro quadrado de uma fachada em ACM instalada com chassi galvanizado varia conforme o tipo de núcleo da chapa (Polietileno PE vs Núcleo Mineral Anti-chama), o tipo de pintura (Poliéster simples vs Kynar/PVDF resistente ao sol do cerrado) e a complexidade de curvas e bandejas.",
-        "Neste guia transparente, a Sinal Sign detalha os componentes reais de custo que formam um orçamento profissional, as exigências de licenciamento da Administração Regional do DF e disponibiliza nossa ferramenta de simulação online com visita técnica in loco gratuita."
+        "Ao planejar a identidade visual de uma empresa em Brasília, a dúvida mais comum dos empresários e arquitetos é: 'Quanto custa uma fachada em ACM?'. A resposta é que o valor de uma fachada comercial não depende apenas da chapa de alumínio, mas de um conjunto completo de engenharia estrutural, método de fixação e sistemas de iluminação.",
+        "Em Brasília, o orçamento de uma fachada em ACM instalada com chassi galvanizado varia conforme o tipo de núcleo da chapa (Polietileno PE vs Núcleo Mineral Anti-chama), o tipo de pintura (Poliéster simples vs Kynar/PVDF resistente ao sol do cerrado) e a complexidade de curvas e bandejas.",
+        "Neste guia, a Sinal Sign detalha os componentes que formam um orçamento profissional e as exigências de licenciamento da Administração Regional do DF. Use o simulador do site para montar seu briefing e enviá-lo pronto ao nosso WhatsApp, com visita técnica in loco gratuita."
       ]}
       technicalSpecs={[
-        { label: "Faixa Típica ACM Standard", value: "R$ 480 a R$ 680 / m² instalado com chassi" },
-        { label: "Faixa Típica ACM Kynar/PVDF", value: "R$ 650 a R$ 950 / m² instalado de alta durabilidade" },
-        { label: "Letras Caixa em PVC Expandido", value: "A partir de R$ 35 a R$ 90 por caractere em relevo" },
-        { label: "Letras Caixa em Aço Inox 304", value: "A partir de R$ 95 a R$ 220 por caractere usinado" },
-        { label: "Iluminação LED IP68 Módulos", value: "R$ 150 a R$ 350 / metro linear com fonte blindada" },
+        { label: "Tipo de Chapa ACM", value: "Núcleo PE ou mineral anti-chama, 3mm ou 4mm" },
+        { label: "Pintura", value: "Poliéster ou Kynar/PVDF (maior durabilidade ao sol)" },
+        { label: "Letras Caixa", value: "PVC expandido, acrílico ou aço inox 304" },
+        { label: "Dimensões", value: "Largura x altura da testeira e altura das letras" },
+        { label: "Iluminação e Instalação", value: "LED IP68, halo/backlight e instalação em altura" },
         { label: "Visita Técnica e Medição", value: "Gratuita em todo o DF sem compromisso" },
       ]}
       materialsUsed={[
@@ -77,14 +82,14 @@ export default function QuantoCustaFachadaAcmPage() {
           niche: "Salão de Beleza",
           location: "Águas Claras - DF",
           specs: "Fachada de 36m² em ACM Kynar com cápsula moldada, letras em relevo iluminadas e blade sign lateral.",
-          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.jpeg"
+          imageUrl: "/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-22.webp"
         },
         {
           clientName: "Resende Advocacia e Consultoria",
           niche: "Escritório de Advocacia",
           location: "Asa Sul - DF",
           specs: "Projeto interno em acrílico dourado espelhado com acabamento de alta joalheria sobre madeira.",
-          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.jpeg"
+          imageUrl: "/images/servicos-reais/logo-acrilico/sinal-sign-comunicacao-logo-em-acrilico-21.webp"
         }
       ]}
       faqs={[
