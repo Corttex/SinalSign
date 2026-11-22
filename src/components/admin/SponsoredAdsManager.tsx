@@ -109,6 +109,43 @@ const LANDING_PAGES = [
   { label: "Home Principal com Simulador (/)", url: "https://sinalsign.com.br/" },
 ];
 
+export type CreativeStyleId =
+  | "ENGENHARIA_ROYAL"
+  | "NEON_GLASS_CYAN"
+  | "IMPACTO_DOURADO"
+  | "MINIMAL_ARQUITETURA"
+  | "TECH_BLUEPRINT"
+  | "VITRINE_LUXO"
+  | "BOLD_INDUSTRIAL"
+  | "EDITORIAL_REVISTA"
+  | "STORY_NATIVO_REELS"
+  | "SPLIT_CATALOGO";
+
+export const CREATIVE_STYLE_TEMPLATES: {
+  id: CreativeStyleId;
+  name: string;
+  tag: string;
+  accent: string;
+}[] = [
+  { id: "ENGENHARIA_ROYAL", name: "1. Engenharia Royal", tag: "Clássico Sinal Sign", accent: "#303590" },
+  { id: "NEON_GLASS_CYAN", name: "2. Glass & Neon LED", tag: "Moderno / Noturno", accent: "#85BCD7" },
+  { id: "IMPACTO_DOURADO", name: "3. Impacto Dourado", tag: "Alta Conversão B2B", accent: "#F7E540" },
+  { id: "MINIMAL_ARQUITETURA", name: "4. Minimal Arquitetura", tag: "Clínicas & Escritórios", accent: "#FFFFFF" },
+  { id: "TECH_BLUEPRINT", name: "5. Blueprint CNC/Laser", tag: "Precisão Industrial", accent: "#38BDF8" },
+  { id: "VITRINE_LUXO", name: "6. Vitrine Luxo Gold", tag: "Acrílico & Inox", accent: "#EAB308" },
+  { id: "BOLD_INDUSTRIAL", name: "7. Bold Fábrica DF", tag: "Obras & Totens", accent: "#FACC15" },
+  { id: "EDITORIAL_REVISTA", name: "8. Editorial Showcase", tag: "Portfólio Limpo", accent: "#E06196" },
+  { id: "STORY_NATIVO_REELS", name: "9. Reels/Story Nativo", tag: "Orgânico & Rápido", accent: "#25D366" },
+  { id: "SPLIT_CATALOGO", name: "10. Catálogo Executivo", tag: "Ficha Técnica", accent: "#85BCD7" },
+];
+
+export interface SubtitleCueItem {
+  id: number;
+  start: number;
+  end: number;
+  text: string;
+}
+
 export function SponsoredAdsManager({
   initialData,
 }: {
@@ -154,6 +191,24 @@ export function SponsoredAdsManager({
     firstMeta?.creativeBadge || "FÁBRICA PRÓPRIA NO DF • NR-35"
   );
   const [creativeFormatRatio, setCreativeFormatRatio] = useState<"9:16" | "1:1" | "4:5">("9:16");
+  const [creativeStyle, setCreativeStyle] = useState<CreativeStyleId>("ENGENHARIA_ROYAL");
+  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<string>("ALL");
+
+  // Estado do Gerador de Legendas para Vídeo com Áudio (Reels / TikTok / Status)
+  const [uploadedVideoUrl, setUploadedVideoUrl] = useState<string | null>(null);
+  const [uploadedVideoName, setUploadedVideoName] = useState<string>("");
+  const [isTranscribingVideo, setIsTranscribingVideo] = useState<boolean>(false);
+  const [subtitleStyle, setSubtitleStyle] = useState<"HORMOZI_YELLOW" | "GLASS_CYAN" | "NETFLIX_CLEAN" | "ROYAL_BADGE">("HORMOZI_YELLOW");
+  const [currentVideoTime, setCurrentVideoTime] = useState<number>(0);
+  const [subtitleCues, setSubtitleCues] = useState<SubtitleCueItem[]>([
+    { id: 1, start: 0, end: 3.5, text: "Sua empresa em Brasília precisa de uma fachada imponente?" },
+    { id: 2, start: 3.5, end: 7.5, text: "Na Sinal Sign fabricamos Fachadas em ACM e Letras 3D na nossa própria indústria no DF!" },
+    { id: 3, start: 7.5, end: 11.5, text: "Corte a laser milimétrico, usinagem CNC Router e pintura PVDF resistente ao sol." },
+    { id: 4, start: 11.5, end: 15.5, text: "Instalação limpa com equipe própria certificada em NR-35 em todo o Distrito Federal." },
+    { id: 5, start: 15.5, end: 20.0, text: "Toque no botão do WhatsApp (61) 98485-3485 e agende sua medição técnica gratuita!" },
+  ]);
+  const videoPreviewRef = useRef<HTMLVideoElement | null>(null);
+
   const [primaryTexts, setPrimaryTexts] = useState<string[]>(firstMeta?.primaryTexts || [""]);
   const [adHeadline, setAdHeadline] = useState(firstMeta?.adHeadline || "");
   const [adDescription, setAdDescription] = useState(firstMeta?.adDescription || "");
@@ -177,7 +232,7 @@ export function SponsoredAdsManager({
     }
   }, [metaPlacement]);
 
-  // Renderiza a peça patrocinada no Canvas sempre que texto/foto/formato mudam
+  // Renderiza a peça patrocinada no Canvas com os 10 Modelos Diferentes de Estilo de Arte
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -194,115 +249,634 @@ export function SponsoredAdsManager({
     img.crossOrigin = "anonymous";
     img.src = creativeImageUrl;
 
-    const drawScene = (loadedImg?: HTMLImageElement) => {
-      if (cancelled) return;
-      ctx.fillStyle = "#06070A";
-      ctx.fillRect(0, 0, W, H);
+    const wrapLines = (text: string, maxWidth: number, maxLines: number) => {
+      const words = text.split(" ");
+      const lines: string[] = [];
+      let current = "";
+      for (const w of words) {
+        const test = current ? `${current} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth) {
+          if (current) lines.push(current);
+          current = w;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.slice(0, maxLines);
+    };
 
+    const drawCoverImage = (loadedImg?: HTMLImageElement, targetY = 0, targetH = H) => {
       if (loadedImg && loadedImg.naturalWidth > 0) {
-        const scale = Math.max(W / loadedImg.naturalWidth, H / loadedImg.naturalHeight);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, targetY, W, targetH);
+        ctx.clip();
+        const scale = Math.max(W / loadedImg.naturalWidth, targetH / loadedImg.naturalHeight);
         const sw = loadedImg.naturalWidth * scale;
         const sh = loadedImg.naturalHeight * scale;
         const sx = (W - sw) / 2;
-        const sy = (H - sh) / 2;
+        const sy = targetY + (targetH - sh) / 2;
         ctx.drawImage(loadedImg, sx, sy, sw, sh);
+        ctx.restore();
       }
+    };
 
-      // Vinheta e degradê de engenharia para leitura perfeita
-      const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, "rgba(6, 7, 10, 0.72)");
-      grad.addColorStop(0.38, "rgba(6, 7, 10, 0.22)");
-      grad.addColorStop(0.68, "rgba(6, 7, 10, 0.78)");
-      grad.addColorStop(1, "rgba(6, 7, 10, 0.97)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Barra superior institucional + Badge
-      ctx.fillStyle = "rgba(48, 53, 144, 0.85)";
-      ctx.beginPath();
-      ctx.roundRect(64, 68, W - 128, 86, 22);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(133, 188, 215, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "900 32px Montserrat, Arial, sans-serif";
-      ctx.fillText("SINAL SIGN", 96, 122);
-
-      ctx.fillStyle = "#F7E540";
-      ctx.font = "700 22px Montserrat, Arial, sans-serif";
-      const badgeText = (creativeBadge || "FÁBRICA PRÓPRIA DF").slice(0, 34);
-      const badgeW = ctx.measureText(badgeText).width;
-      ctx.fillText(badgeText, W - 96 - badgeW, 120);
-
-      // Bloco inferior com Headline, Subheadline e CTA WhatsApp
-      const bottomBase = H - 170;
-
-      // Headline quebrada em linhas
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "900 62px Montserrat, Arial, sans-serif";
-      const words = (creativeHeadline || "FACHADAS EM ACM EM BRASÍLIA").toUpperCase().split(" ");
-      const lines: string[] = [];
-      let currentLine = "";
-      for (const w of words) {
-        const test = currentLine ? `${currentLine} ${w}` : w;
-        if (ctx.measureText(test).width > W - 140) {
-          if (currentLine) lines.push(currentLine);
-          currentLine = w;
-        } else {
-          currentLine = test;
-        }
-      }
-      if (currentLine) lines.push(currentLine);
-      const displayLines = lines.slice(0, 3);
-
-      const headlineStartY = bottomBase - 220 - displayLines.length * 72;
-      displayLines.forEach((line, idx) => {
-        ctx.fillStyle = idx === displayLines.length - 1 ? "#85BCD7" : "#FFFFFF";
-        ctx.fillText(line, 70, headlineStartY + idx * 72);
-      });
-
-      // Subtítulo em até 2 linhas
-      ctx.fillStyle = "#E5E7EB";
-      ctx.font = "600 30px Arial, sans-serif";
-      const subWords = (creativeSubheadline || "").split(" ");
-      const subLines: string[] = [];
-      let subCurr = "";
-      for (const w of subWords) {
-        const test = subCurr ? `${subCurr} ${w}` : w;
-        if (ctx.measureText(test).width > W - 140) {
-          if (subCurr) subLines.push(subCurr);
-          subCurr = w;
-        } else {
-          subCurr = test;
-        }
-      }
-      if (subCurr) subLines.push(subCurr);
-      subLines.slice(0, 2).forEach((l, i) => {
-        ctx.fillText(l, 70, bottomBase - 140 + i * 42);
-      });
-
-      // Botão CTA WhatsApp na peça
-      ctx.fillStyle = "#25D366";
-      ctx.beginPath();
-      ctx.roundRect(70, bottomBase - 45, W - 140, 104, 26);
-      ctx.fill();
-
-      ctx.fillStyle = "#06070A";
-      ctx.font = "900 33px Montserrat, Arial, sans-serif";
-      const ctaText = "ORÇAMENTO & MEDIÇÃO: (61) 98485-3485";
-      const ctaWidth = ctx.measureText(ctaText).width;
-      ctx.fillText(ctaText, (W - ctaWidth) / 2, bottomBase + 18);
-
-      // Faixa CMYK inferior oficial da marca
+    const drawCmykStrip = (yPos: number, height = 14) => {
       const barGrad = ctx.createLinearGradient(0, 0, W, 0);
       barGrad.addColorStop(0, "#303590");
       barGrad.addColorStop(0.35, "#85BCD7");
       barGrad.addColorStop(0.7, "#E06196");
       barGrad.addColorStop(1, "#F7E540");
       ctx.fillStyle = barGrad;
-      ctx.fillRect(0, H - 14, W, 14);
+      ctx.fillRect(0, yPos, W, height);
+    };
+
+    const drawScene = (loadedImg?: HTMLImageElement) => {
+      if (cancelled) return;
+      ctx.fillStyle = "#06070A";
+      ctx.fillRect(0, 0, W, H);
+
+      const badgeText = (creativeBadge || "FÁBRICA PRÓPRIA DF").toUpperCase().slice(0, 36);
+      const rawHeadline = (creativeHeadline || "FACHADAS EM ACM EM BRASÍLIA").toUpperCase();
+      const rawSub = creativeSubheadline || "Fabricação 100% própria • Corte Laser & CNC • Medição técnica in loco no DF";
+      const ctaText = "ORÇAMENTO & MEDIÇÃO: (61) 98485-3485";
+
+      // =======================================================================
+      // ESTILO 1: ENGENHARIA ROYAL (Clássico Sinal Sign)
+      // =======================================================================
+      if (creativeStyle === "ENGENHARIA_ROYAL") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(6, 7, 10, 0.72)");
+        grad.addColorStop(0.38, "rgba(6, 7, 10, 0.20)");
+        grad.addColorStop(0.68, "rgba(6, 7, 10, 0.80)");
+        grad.addColorStop(1, "rgba(6, 7, 10, 0.97)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "rgba(48, 53, 144, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(64, 68, W - 128, 86, 22);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(133, 188, 215, 0.6)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 32px Montserrat, Arial, sans-serif";
+        ctx.fillText("SINAL SIGN", 96, 122);
+
+        ctx.fillStyle = "#F7E540";
+        ctx.font = "700 22px Montserrat, Arial, sans-serif";
+        const bw = ctx.measureText(badgeText).width;
+        ctx.fillText(badgeText, W - 96 - bw, 120);
+
+        const bottomBase = H - 170;
+        ctx.font = "900 62px Montserrat, Arial, sans-serif";
+        const displayLines = wrapLines(rawHeadline, W - 140, 3);
+        const headlineStartY = bottomBase - 220 - displayLines.length * 72;
+        displayLines.forEach((line, idx) => {
+          ctx.fillStyle = idx === displayLines.length - 1 ? "#85BCD7" : "#FFFFFF";
+          ctx.fillText(line, 70, headlineStartY + idx * 72);
+        });
+
+        ctx.fillStyle = "#E5E7EB";
+        ctx.font = "600 30px Arial, sans-serif";
+        const subLines = wrapLines(rawSub, W - 140, 2);
+        subLines.forEach((l, i) => ctx.fillText(l, 70, bottomBase - 140 + i * 42));
+
+        ctx.fillStyle = "#25D366";
+        ctx.beginPath();
+        ctx.roundRect(70, bottomBase - 45, W - 140, 104, 26);
+        ctx.fill();
+
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 33px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, bottomBase + 18);
+        drawCmykStrip(H - 14, 14);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 2: NEON GLASS CYAN (Card Flutuante Translúcido + Brilho LED)
+      // =======================================================================
+      if (creativeStyle === "NEON_GLASS_CYAN") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(6, 12, 24, 0.55)");
+        grad.addColorStop(0.5, "rgba(6, 12, 24, 0.15)");
+        grad.addColorStop(1, "rgba(6, 12, 24, 0.92)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Moldura Neon perimetral
+        ctx.strokeStyle = "rgba(133, 188, 215, 0.55)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(36, 36, W - 72, H - 72, 36);
+        ctx.stroke();
+
+        // Pill superior centralizada
+        ctx.fillStyle = "rgba(6, 7, 10, 0.82)";
+        ctx.beginPath();
+        ctx.roundRect(120, 74, W - 240, 76, 38);
+        ctx.fill();
+        ctx.strokeStyle = "#85BCD7";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#85BCD7";
+        ctx.font = "800 24px Montserrat, Arial, sans-serif";
+        const topLabel = `✦ SINAL SIGN • ${badgeText}`;
+        const tw = ctx.measureText(topLabel).width;
+        ctx.fillText(topLabel, (W - tw) / 2, 121);
+
+        // Caixa Glass Inferior
+        const cardH = 520;
+        const cardY = H - cardH - 64;
+        ctx.fillStyle = "rgba(8, 11, 18, 0.84)";
+        ctx.beginPath();
+        ctx.roundRect(64, cardY, W - 128, cardH, 34);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(133, 188, 215, 0.7)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.font = "900 56px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 210, 3);
+        hLines.forEach((line, idx) => {
+          ctx.fillStyle = idx === 0 ? "#FFFFFF" : "#85BCD7";
+          ctx.fillText(line, 104, cardY + 95 + idx * 66);
+        });
+
+        ctx.fillStyle = "#D1D5DB";
+        ctx.font = "500 28px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 210, 2);
+        sLines.forEach((l, i) => ctx.fillText(l, 104, cardY + 305 + i * 38));
+
+        ctx.fillStyle = "#85BCD7";
+        ctx.beginPath();
+        ctx.roundRect(104, cardY + cardH - 128, W - 208, 94, 24);
+        ctx.fill();
+
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 31px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, cardY + cardH - 70);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 3: IMPACTO DOURADO (Alta Conversão B2B • Faixas Amarelo/Preto)
+      // =======================================================================
+      if (creativeStyle === "IMPACTO_DOURADO") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(0,0,0,0.75)");
+        grad.addColorStop(0.4, "rgba(0,0,0,0.18)");
+        grad.addColorStop(0.7, "rgba(0,0,0,0.85)");
+        grad.addColorStop(1, "rgba(0,0,0,0.98)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Faixa topo Amarelo Ouro
+        ctx.fillStyle = "#F7E540";
+        ctx.fillRect(0, 0, W, 110);
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 30px Montserrat, Arial, sans-serif";
+        const headStrip = `SINAL SIGN BRASÍLIA  •  ${badgeText}`;
+        const hsw = ctx.measureText(headStrip).width;
+        ctx.fillText(headStrip, (W - hsw) / 2, 68);
+
+        const bottomBase = H - 165;
+        ctx.font = "900 64px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 140, 3);
+        const startY = bottomBase - 230 - hLines.length * 78;
+
+        hLines.forEach((line, idx) => {
+          const lw = ctx.measureText(line).width;
+          if (idx === hLines.length - 1) {
+            ctx.fillStyle = "#F7E540";
+            ctx.fillRect(64, startY + idx * 78 - 58, lw + 32, 74);
+            ctx.fillStyle = "#06070A";
+            ctx.fillText(line, 80, startY + idx * 78);
+          } else {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(line, 70, startY + idx * 78);
+          }
+        });
+
+        ctx.fillStyle = "#F3F4F6";
+        ctx.font = "600 30px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 140, 2);
+        sLines.forEach((l, i) => ctx.fillText(l, 70, bottomBase - 135 + i * 42));
+
+        ctx.fillStyle = "#25D366";
+        ctx.beginPath();
+        ctx.roundRect(70, bottomBase - 40, W - 140, 106, 20);
+        ctx.fill();
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 33px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, bottomBase + 24);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 4: MINIMAL ARQUITETURA (Clean Editorial p/ Arquitetos e Clínicas)
+      // =======================================================================
+      if (creativeStyle === "MINIMAL_ARQUITETURA") {
+        ctx.fillStyle = "#0B0D13";
+        ctx.fillRect(0, 0, W, H);
+
+        // Imagem emoldurada com respiro elegante
+        const imgMargin = 56;
+        const imgH = H - 520;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(imgMargin, imgMargin, W - imgMargin * 2, imgH, 28);
+        ctx.clip();
+        drawCoverImage(loadedImg, imgMargin, imgH);
+        ctx.restore();
+
+        // Tag sobre a foto
+        ctx.fillStyle = "rgba(11, 13, 19, 0.85)";
+        ctx.beginPath();
+        ctx.roundRect(92, 92, 480, 64, 16);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 22px Montserrat, Arial, sans-serif";
+        ctx.fillText("SINAL SIGN • ARQUITETURA VISUAL", 116, 132);
+
+        const textTop = imgMargin + imgH + 68;
+        ctx.fillStyle = "#85BCD7";
+        ctx.font = "700 22px Montserrat, Arial, sans-serif";
+        ctx.fillText(badgeText, 64, textTop);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 50px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 128, 2);
+        hLines.forEach((l, i) => ctx.fillText(l, 64, textTop + 62 + i * 58));
+
+        ctx.fillStyle = "#9CA3AF";
+        ctx.font = "500 27px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 128, 2);
+        sLines.forEach((l, i) => ctx.fillText(l, 64, textTop + 185 + i * 38));
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(64, H - 140, W - 128, 88, 18);
+        ctx.fill();
+        ctx.fillStyle = "#0B0D13";
+        ctx.font = "900 30px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, H - 85);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 5: TECH BLUEPRINT (Grade de Engenharia CNC / Laser)
+      // =======================================================================
+      if (creativeStyle === "TECH_BLUEPRINT") {
+        drawCoverImage(loadedImg, 0, H);
+        ctx.fillStyle = "rgba(9, 18, 38, 0.72)";
+        ctx.fillRect(0, 0, W, H);
+
+        // Linhas técnicas de mira / cotas de engenharia
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.lineWidth = 1;
+        for (let x = 60; x < W; x += 120) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        for (let y = 60; y < H; y += 120) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        // Cantoneiras de precisão CAD
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 5;
+        const c = 48;
+        const len = 60;
+        // Top-left
+        ctx.beginPath(); ctx.moveTo(c, c + len); ctx.lineTo(c, c); ctx.lineTo(c + len, c); ctx.stroke();
+        // Top-right
+        ctx.beginPath(); ctx.moveTo(W - c - len, c); ctx.lineTo(W - c, c); ctx.lineTo(W - c, c + len); ctx.stroke();
+        // Bottom-left
+        ctx.beginPath(); ctx.moveTo(c, H - c - len); ctx.lineTo(c, H - c); ctx.lineTo(c + len, H - c); ctx.stroke();
+        // Bottom-right
+        ctx.beginPath(); ctx.moveTo(W - c - len, H - c); ctx.lineTo(W - c, H - c); ctx.lineTo(W - c, H - c - len); ctx.stroke();
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+        ctx.fillRect(84, 84, W - 168, 74);
+        ctx.strokeStyle = "#38BDF8";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(84, 84, W - 168, 74);
+
+        ctx.fillStyle = "#38BDF8";
+        ctx.font = "800 24px monospace";
+        ctx.fillText(`CAD/CNC SPEC // SINAL SIGN DF // ${badgeText}`, 110, 130);
+
+        const boxY = H - 560;
+        ctx.fillStyle = "rgba(6, 11, 25, 0.92)";
+        ctx.fillRect(84, boxY, W - 168, 450);
+        ctx.strokeStyle = "#38BDF8";
+        ctx.strokeRect(84, boxY, W - 168, 450);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 54px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 230, 3);
+        hLines.forEach((l, i) => ctx.fillText(l, 116, boxY + 86 + i * 64));
+
+        ctx.fillStyle = "#93C5FD";
+        ctx.font = "500 27px monospace";
+        const sLines = wrapLines(rawSub, W - 230, 2);
+        sLines.forEach((l, i) => ctx.fillText(l, 116, boxY + 275 + i * 38));
+
+        ctx.fillStyle = "#38BDF8";
+        ctx.fillRect(116, boxY + 340, W - 232, 82);
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 30px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, boxY + 392);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 6: VITRINE LUXO GOLD (Acrílico Espelhado, Inox & Recepção)
+      // =======================================================================
+      if (creativeStyle === "VITRINE_LUXO") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(10, 8, 4, 0.78)");
+        grad.addColorStop(0.4, "rgba(10, 8, 4, 0.20)");
+        grad.addColorStop(1, "rgba(10, 8, 4, 0.96)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Moldura Dupla Dourada
+        ctx.strokeStyle = "rgba(247, 229, 64, 0.65)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(46, 46, W - 92, H - 92);
+        ctx.strokeStyle = "rgba(247, 229, 64, 0.25)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(58, 58, W - 116, H - 116);
+
+        ctx.fillStyle = "#F7E540";
+        ctx.font = "800 26px Montserrat, Arial, sans-serif";
+        const topTitle = "★  SINAL SIGN • LINHA PREMIUM & CORPORATIVA  ★";
+        const ttw = ctx.measureText(topTitle).width;
+        ctx.fillText(topTitle, (W - ttw) / 2, 115);
+
+        const bottomBase = H - 180;
+        ctx.font = "900 58px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 180, 3);
+        const startY = bottomBase - 210 - hLines.length * 68;
+        hLines.forEach((line, idx) => {
+          ctx.fillStyle = idx === 0 ? "#F7E540" : "#FFFFFF";
+          const lw = ctx.measureText(line).width;
+          ctx.fillText(line, (W - lw) / 2, startY + idx * 68);
+        });
+
+        ctx.fillStyle = "#E5E7EB";
+        ctx.font = "500 28px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 180, 2);
+        sLines.forEach((l, i) => {
+          const lw = ctx.measureText(l).width;
+          ctx.fillText(l, (W - lw) / 2, bottomBase - 135 + i * 40);
+        });
+
+        ctx.fillStyle = "#F7E540";
+        ctx.beginPath();
+        ctx.roundRect(96, bottomBase - 36, W - 192, 96, 48);
+        ctx.fill();
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 31px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, bottomBase + 22);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 7: BOLD INDUSTRIAL DF (Barra Lateral Vertical + Foco Fábrica)
+      // =======================================================================
+      if (creativeStyle === "BOLD_INDUSTRIAL") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "rgba(6, 7, 10, 0.92)");
+        grad.addColorStop(0.55, "rgba(6, 7, 10, 0.55)");
+        grad.addColorStop(1, "rgba(6, 7, 10, 0.95)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Barra Lateral Esquerda Ciano/Royal
+        ctx.fillStyle = "#303590";
+        ctx.fillRect(0, 0, 34, H);
+        ctx.fillStyle = "#F7E540";
+        ctx.fillRect(34, 0, 10, H);
+
+        ctx.fillStyle = "#F7E540";
+        ctx.font = "900 26px Montserrat, Arial, sans-serif";
+        ctx.fillText(`INDÚSTRIA PRÓPRIA NO DF  //  ${badgeText}`, 90, 110);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 44px Montserrat, Arial, sans-serif";
+        ctx.fillText("SINAL SIGN COMUNICAÇÃO VISUAL", 90, 165);
+
+        const bottomBase = H - 175;
+        ctx.font = "900 66px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 160, 3);
+        const startY = bottomBase - 220 - hLines.length * 76;
+        hLines.forEach((l, i) => {
+          ctx.fillStyle = i % 2 === 1 ? "#F7E540" : "#FFFFFF";
+          ctx.fillText(l, 90, startY + i * 76);
+        });
+
+        ctx.fillStyle = "#D1D5DB";
+        ctx.font = "600 30px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 160, 2);
+        sLines.forEach((l, i) => ctx.fillText(l, 90, bottomBase - 140 + i * 42));
+
+        ctx.fillStyle = "#25D366";
+        ctx.beginPath();
+        ctx.roundRect(90, bottomBase - 42, W - 160, 104, 18);
+        ctx.fill();
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 32px Montserrat, Arial, sans-serif";
+        ctx.fillText(`📲 ${ctaText}`, 130, bottomBase + 22);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 8: EDITORIAL REVISTA (Portfólio Showcase com Destaque Magenta)
+      // =======================================================================
+      if (creativeStyle === "EDITORIAL_REVISTA") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(6, 7, 10, 0.85)");
+        grad.addColorStop(0.32, "rgba(6, 7, 10, 0.05)");
+        grad.addColorStop(0.68, "rgba(6, 7, 10, 0.70)");
+        grad.addColorStop(1, "rgba(6, 7, 10, 0.96)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Cabeçalho estilo capa de revista de arquitetura
+        ctx.fillStyle = "#E06196";
+        ctx.beginPath();
+        ctx.roundRect(70, 68, 290, 54, 12);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 22px Montserrat, Arial, sans-serif";
+        ctx.fillText("PORTFÓLIO REAL DF", 94, 103);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 34px Montserrat, Arial, sans-serif";
+        const brandR = "SINAL SIGN";
+        const brw = ctx.measureText(brandR).width;
+        ctx.fillText(brandR, W - 70 - brw, 106);
+
+        const bottomBase = H - 170;
+        ctx.font = "900 60px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 140, 3);
+        const startY = bottomBase - 220 - hLines.length * 70;
+        hLines.forEach((l, i) => {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(l, 70, startY + i * 70);
+        });
+
+        // Linha divisória CMYK
+        drawCmykStrip(bottomBase - 185, 8);
+
+        ctx.fillStyle = "#F3F4F6";
+        ctx.font = "600 29px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 140, 2);
+        sLines.forEach((l, i) => ctx.fillText(l, 70, bottomBase - 135 + i * 40));
+
+        ctx.fillStyle = "#E06196";
+        ctx.beginPath();
+        ctx.roundRect(70, bottomBase - 42, W - 140, 100, 24);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 32px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, bottomBase + 19);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 9: STORY / REELS NATIVO (Caixas estilo Sticker Nativo Instagram)
+      // =======================================================================
+      if (creativeStyle === "STORY_NATIVO_REELS") {
+        drawCoverImage(loadedImg, 0, H);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(0,0,0,0.45)");
+        grad.addColorStop(0.5, "rgba(0,0,0,0.10)");
+        grad.addColorStop(1, "rgba(0,0,0,0.85)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sticker Superior Estilo Location/Mention do Instagram
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(74, 86, W - 148, 84, 24);
+        ctx.fill();
+
+        ctx.fillStyle = "#303590";
+        ctx.font = "900 27px Montserrat, Arial, sans-serif";
+        const stText = `📍 BRASÍLIA - DF  •  @SINAL_SIGN`;
+        const stw = ctx.measureText(stText).width;
+        ctx.fillText(stText, (W - stw) / 2, 138);
+
+        // Caixas de texto estilo legenda nativa Reels centralizadas
+        const bottomBase = H - 200;
+        ctx.font = "900 54px Montserrat, Arial, sans-serif";
+        const hLines = wrapLines(rawHeadline, W - 180, 3);
+        const startY = bottomBase - 230 - hLines.length * 76;
+
+        hLines.forEach((line, idx) => {
+          const lw = ctx.measureText(line).width;
+          ctx.fillStyle = idx === hLines.length - 1 ? "#303590" : "rgba(6, 7, 10, 0.88)";
+          ctx.beginPath();
+          ctx.roundRect((W - lw) / 2 - 28, startY + idx * 76 - 54, lw + 56, 70, 16);
+          ctx.fill();
+
+          ctx.fillStyle = idx === hLines.length - 1 ? "#F7E540" : "#FFFFFF";
+          ctx.fillText(line, (W - lw) / 2, startY + idx * 76);
+        });
+
+        // Subheadline pill
+        ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+        ctx.beginPath();
+        ctx.roundRect(74, bottomBase - 160, W - 148, 102, 20);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "600 27px Arial, sans-serif";
+        const sLines = wrapLines(rawSub, W - 190, 2);
+        sLines.forEach((l, i) => {
+          const lw = ctx.measureText(l).width;
+          ctx.fillText(l, (W - lw) / 2, bottomBase - 115 + i * 36);
+        });
+
+        // Sticker CTA Verde WhatsApp
+        ctx.fillStyle = "#25D366";
+        ctx.beginPath();
+        ctx.roundRect(74, bottomBase - 32, W - 148, 104, 52);
+        ctx.fill();
+        ctx.fillStyle = "#06070A";
+        ctx.font = "900 32px Montserrat, Arial, sans-serif";
+        const cw = ctx.measureText(ctaText).width;
+        ctx.fillText(ctaText, (W - cw) / 2, bottomBase + 31);
+        return;
+      }
+
+      // =======================================================================
+      // ESTILO 10: SPLIT CATÁLOGO EXECUTIVO (Foto 62% Topo + Painel Técnico 38%)
+      // =======================================================================
+      const splitY = Math.round(H * 0.58);
+      drawCoverImage(loadedImg, 0, splitY);
+
+      // Badge flutuante no topo da foto
+      ctx.fillStyle = "rgba(6, 7, 10, 0.86)";
+      ctx.beginPath();
+      ctx.roundRect(56, 56, W - 112, 76, 18);
+      ctx.fill();
+      ctx.fillStyle = "#F7E540";
+      ctx.font = "900 25px Montserrat, Arial, sans-serif";
+      ctx.fillText(`SINAL SIGN  •  ${badgeText}`, 84, 103);
+
+      // Painel Técnico Inferior Azul/Grafite
+      const panelGrad = ctx.createLinearGradient(0, splitY, 0, H);
+      panelGrad.addColorStop(0, "#0E1326");
+      panelGrad.addColorStop(1, "#06070A");
+      ctx.fillStyle = panelGrad;
+      ctx.fillRect(0, splitY, W, H - splitY);
+      drawCmykStrip(splitY - 6, 12);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 54px Montserrat, Arial, sans-serif";
+      const hLines = wrapLines(rawHeadline, W - 140, 2);
+      hLines.forEach((l, i) => ctx.fillText(l, 70, splitY + 86 + i * 62));
+
+      ctx.fillStyle = "#85BCD7";
+      ctx.font = "600 28px Arial, sans-serif";
+      const sLines = wrapLines(rawSub, W - 140, 2);
+      sLines.forEach((l, i) => ctx.fillText(l, 70, splitY + 215 + i * 40));
+
+      ctx.fillStyle = "#25D366";
+      ctx.beginPath();
+      ctx.roundRect(70, H - 145, W - 140, 96, 22);
+      ctx.fill();
+      ctx.fillStyle = "#06070A";
+      ctx.font = "900 32px Montserrat, Arial, sans-serif";
+      const cw = ctx.measureText(ctaText).width;
+      ctx.fillText(ctaText, (W - cw) / 2, H - 86);
     };
 
     img.onload = () => drawScene(img);
@@ -311,7 +885,14 @@ export function SponsoredAdsManager({
     return () => {
       cancelled = true;
     };
-  }, [creativeImageUrl, creativeHeadline, creativeSubheadline, creativeBadge, creativeFormatRatio]);
+  }, [
+    creativeImageUrl,
+    creativeHeadline,
+    creativeSubheadline,
+    creativeBadge,
+    creativeFormatRatio,
+    creativeStyle,
+  ]);
 
   // =========================================================================
   // ESTADO: CRIADOR DE CAMPANHA GOOGLE ADS (Rede de Pesquisa)
@@ -446,6 +1027,115 @@ export function SponsoredAdsManager({
     };
     reader.readAsDataURL(file);
   };
+
+  // Upload de Vídeo com Áudio + Transcrição Automática (Groq Whisper / IA)
+  const handleVideoFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const localUrl = URL.createObjectURL(file);
+    setUploadedVideoUrl(localUrl);
+    setUploadedVideoName(file.name);
+    setIsTranscribingVideo(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("serviceFocus", metaService);
+      formData.append("regionFocus", metaRegion);
+      formData.append("durationSec", "24");
+
+      const res = await fetch("/api/admin/patrocinados/transcribe", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.cues)) {
+        setSubtitleCues(data.cues);
+        showToast(
+          data.note ||
+            `Áudio do vídeo transcrito e legendas sincronizadas geradas (${data.cues.length} blocos)!`
+        );
+      } else {
+        showToast(data.error || "Não foi possível transcrever o áudio automaticamente.");
+      }
+    } catch {
+      showToast("Vídeo carregado! Use o botão 'Gerar Legendas IA' ou edite os blocos abaixo.");
+    } finally {
+      setIsTranscribingVideo(false);
+    }
+  };
+
+  const handleGenerateAiSubtitlesFromScript = async () => {
+    setIsTranscribingVideo(true);
+    try {
+      const res = await fetch("/api/admin/patrocinados/transcribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          serviceFocus: metaService,
+          regionFocus: metaRegion,
+          durationSec: 24,
+          customScript: videoScript.join("\n"),
+        }),
+      });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.cues)) {
+        setSubtitleCues(data.cues);
+        showToast("Legendas dinâmicas geradas e sincronizadas com o serviço selecionado!");
+      }
+    } finally {
+      setIsTranscribingVideo(false);
+    }
+  };
+
+  const handleDownloadSrtFile = () => {
+    const pad = (n: number, z = 2) => String(n).padStart(z, "0");
+    const fmt = (sec: number) => {
+      const hrs = Math.floor(sec / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = Math.floor(sec % 60);
+      const ms = Math.round((sec - Math.floor(sec)) * 1000);
+      return `${pad(hrs)}:${pad(mins)}:${pad(secs)},${pad(ms, 3)}`;
+    };
+    const srtContent = subtitleCues
+      .map((c, i) => `${i + 1}\n${fmt(c.start)} --> ${fmt(c.end)}\n${c.text}\n`)
+      .join("\n");
+    const blob = new Blob([srtContent], { type: "text/plain;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `legendas-sinal-sign-${metaService.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.srt`;
+    link.click();
+    showToast("Arquivo de legenda .SRT baixado (pronto para Instagram, Meta Ads ou CapCut)!");
+  };
+
+  // Lista completa de fotos reais do próprio site filtradas pela categoria escolhida
+  const siteRealPortfolioPhotos = (() => {
+    if (selectedGalleryCategory === "ALL") {
+      const all: { url: string; label: string; categoryName: string }[] = [];
+      for (const srv of OFFICIAL_SERVICES_18) {
+        if (srv.imageUrl) {
+          all.push({ url: srv.imageUrl, label: `${srv.name} (Capa)`, categoryName: srv.name });
+        }
+        for (const p of (srv.realPhotos || []).slice(0, 4)) {
+          if (p !== srv.imageUrl) {
+            all.push({ url: p, label: srv.name, categoryName: srv.name });
+          }
+        }
+      }
+      return all;
+    }
+    const found = OFFICIAL_SERVICES_18.find((s) => s.id === selectedGalleryCategory);
+    if (!found) return [];
+    const list = (found.realPhotos?.length ? found.realPhotos : [found.imageUrl]).map((url, idx) => ({
+      url,
+      label: `${found.name} #${idx + 1}`,
+      categoryName: found.name,
+    }));
+    return list;
+  })();
+
+  const activeSubtitleCue =
+    subtitleCues.find((c) => currentVideoTime >= c.start && currentVideoTime <= c.end) ||
+    subtitleCues[0];
 
   const handleGenerateMetaWithAi = async () => {
     setIsGeneratingAi(true);
@@ -1150,6 +1840,59 @@ export function SponsoredAdsManager({
                 Personalizar Arte da Peça &amp; Roteiro de Gravação (Reels / Vídeo / Status)
               </h3>
 
+              {/* Seletor de 10 Modelos Diferentes de Estilo de Arte */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-heading font-bold uppercase text-[#F7E540] flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5" />
+                    Escolher Estilo Visual da Arte (10 Modelos Exclusivos p/ Intercalar):
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const currIdx = CREATIVE_STYLE_TEMPLATES.findIndex((t) => t.id === creativeStyle);
+                      const nextIdx = (currIdx + 1) % CREATIVE_STYLE_TEMPLATES.length;
+                      setCreativeStyle(CREATIVE_STYLE_TEMPLATES[nextIdx].id);
+                    }}
+                    className="text-xs font-heading font-bold text-[#85BCD7] hover:text-white flex items-center gap-1 cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Alternar Próximo Estilo →
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {CREATIVE_STYLE_TEMPLATES.map((tpl) => {
+                    const active = creativeStyle === tpl.id;
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        onClick={() => setCreativeStyle(tpl.id)}
+                        className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
+                          active
+                            ? "bg-[#303590]/60 border-[#F7E540] shadow-lg scale-[1.02]"
+                            : "bg-white/[0.03] border-white/10 hover:border-white/30"
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{ backgroundColor: tpl.accent }}
+                          />
+                          <span className="text-xs font-heading font-bold text-white truncate">
+                            {tpl.name}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-neutral-400 mt-1 truncate block">
+                          {tpl.tag}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
@@ -1188,26 +1931,58 @@ export function SponsoredAdsManager({
                 />
               </div>
 
-              {/* Galeria Rápida de Fotos Reais das Obras para a Peça + Gerador de Imagem IA */}
+              {/* Galeria Completa de Fotos Reais do Próprio Site (146+ Obras .WebP) + Gerador IA */}
               <div className="space-y-3">
-                <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
-                  1. Escolher Foto Real do Portfólio Sinal Sign (.WebP):
-                </span>
-                <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
-                  {OFFICIAL_SERVICES_18.slice(0, 12).map((srv) => (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
+                    1. Usar Fotos Reais do Próprio Site Sinal Sign ({siteRealPortfolioPhotos.length} fotos na categoria):
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={selectedGalleryCategory}
+                      onChange={(e) => setSelectedGalleryCategory(e.target.value)}
+                      className="bg-black/60 border border-white/20 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#F7E540]"
+                    >
+                      <option value="ALL">Todas as 18 Categorias do Site (Destaques)</option>
+                      {OFFICIAL_SERVICES_18.map((srv) => (
+                        <option key={srv.id} value={srv.id}>
+                          {srv.name} ({srv.photosCount} fotos reais)
+                        </option>
+                      ))}
+                    </select>
                     <button
-                      key={srv.id}
                       type="button"
-                      onClick={() => setCreativeImageUrl(srv.imageUrl)}
-                      className={`relative w-20 h-14 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${
-                        creativeImageUrl === srv.imageUrl
-                          ? "border-[#F7E540] scale-105"
-                          : "border-white/15 opacity-70 hover:opacity-100"
+                      onClick={() => {
+                        if (!siteRealPortfolioPhotos.length) return;
+                        const currIdx = siteRealPortfolioPhotos.findIndex((p) => p.url === creativeImageUrl);
+                        const nextIdx = (currIdx + 1) % siteRealPortfolioPhotos.length;
+                        setCreativeImageUrl(siteRealPortfolioPhotos[nextIdx].url);
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-heading font-bold text-[#F7E540] cursor-pointer shrink-0"
+                    >
+                      Sortear Outra Foto ↻
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 max-h-44 overflow-y-auto p-2 rounded-xl bg-black/30 border border-white/10">
+                  {siteRealPortfolioPhotos.map((photo, pIdx) => (
+                    <button
+                      key={`${photo.url}-${pIdx}`}
+                      type="button"
+                      onClick={() => setCreativeImageUrl(photo.url)}
+                      className={`relative aspect-[4/3] rounded-lg overflow-hidden border-2 cursor-pointer transition-all group ${
+                        creativeImageUrl === photo.url
+                          ? "border-[#F7E540] ring-2 ring-[#F7E540]/40 scale-[1.03]"
+                          : "border-white/15 opacity-75 hover:opacity-100"
                       }`}
-                      title={srv.name}
+                      title={photo.label}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={srv.imageUrl} alt={srv.name} className="w-full h-full object-cover" />
+                      <img src={photo.url} alt={photo.label} className="w-full h-full object-cover" />
+                      <span className="absolute inset-x-0 bottom-0 bg-black/75 text-[9px] text-white px-1 py-0.5 truncate">
+                        {photo.categoryName}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -1269,6 +2044,286 @@ export function SponsoredAdsManager({
                       {scene}
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bloco 2.5 NOVO: Estúdio de Vídeo com Áudio & Gerador Automático de Legendas Sincronizadas (Intercalar Fotos & Vídeos) */}
+          <div className="liquid-glass p-6 sm:p-8 space-y-6 border border-[#85BCD7]/30">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E06196]/20 border border-[#E06196]/40 text-xs font-heading font-bold text-[#F7E540] mb-2">
+                  <Video className="w-3.5 h-3.5" />
+                  INTERCALAR ARTES ESTÁTICAS COM VÍDEOS LEGENDADOS (REELS / STORIES / TIKTOK)
+                </div>
+                <h3 className="text-lg sm:text-xl font-black text-white font-heading uppercase">
+                  Estúdio de Legendas Automáticas para Vídeo com Áudio
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-300 mt-1">
+                  Suba um vídeo gravado na fábrica ou na obra com áudio (a IA transcreve a fala automaticamente via Groq Whisper) ou gere legendas sincronizadas a partir do roteiro para intercalar seus anúncios entre Foto e Vídeo.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="px-4 py-2.5 rounded-xl bg-[#303590] hover:bg-[#3f46b5] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer shadow-lg">
+                  {isTranscribingVideo ? (
+                    <Loader2 className="w-4 h-4 animate-spin text-[#F7E540]" />
+                  ) : (
+                    <Upload className="w-4 h-4 text-[#F7E540]" />
+                  )}
+                  Subir Vídeo / Áudio (MP4, MOV, MP3)
+                  <input
+                    type="file"
+                    accept="video/*,audio/*"
+                    onChange={handleVideoFileUpload}
+                    className="hidden"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={handleGenerateAiSubtitlesFromScript}
+                  disabled={isTranscribingVideo}
+                  className="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold text-[#F7E540] border border-[#F7E540]/40 flex items-center gap-2 cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Gerar Legendas Sincronizadas c/ IA
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadSrtFile}
+                  className="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  Baixar Legenda (.SRT)
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Preview do Vídeo Vertical 9:16 com Legenda Dinâmica Sobreposta */}
+              <div className="lg:col-span-5 flex flex-col items-center space-y-3">
+                <div className="w-full flex items-center justify-between">
+                  <span className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                    Preview com Legenda Dinâmica:
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {(
+                      [
+                        { id: "HORMOZI_YELLOW", label: "Impacto Amarelo" },
+                        { id: "GLASS_CYAN", label: "Glass Ciano" },
+                        { id: "NETFLIX_CLEAN", label: "Cinema Clean" },
+                        { id: "ROYAL_BADGE", label: "Sinal Sign Royal" },
+                      ] as const
+                    ).map((st) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => setSubtitleStyle(st.id)}
+                        className={`px-2 py-1 rounded-lg text-[10px] font-heading font-bold cursor-pointer ${
+                          subtitleStyle === st.id
+                            ? "bg-[#F7E540] text-black"
+                            : "bg-white/10 text-neutral-300 hover:text-white"
+                        }`}
+                      >
+                        {st.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative w-full max-w-[280px] aspect-[9/16] rounded-2xl overflow-hidden bg-black border-2 border-white/15 shadow-2xl flex items-center justify-center">
+                  {uploadedVideoUrl ? (
+                    <video
+                      ref={videoPreviewRef}
+                      src={uploadedVideoUrl}
+                      controls
+                      onTimeUpdate={(e) => setCurrentVideoTime(e.currentTarget.currentTime)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="relative w-full h-full">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={creativeImageUrl}
+                        alt="Fundo simulado do vídeo"
+                        className="w-full h-full object-cover opacity-65"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 flex flex-col items-center justify-center p-4 text-center">
+                        <span className="px-3 py-1 rounded-full bg-black/70 border border-white/20 text-[11px] text-neutral-300">
+                          Simulação de Reels • Suba um vídeo MP4 acima para testar com seu áudio real
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Topo Identidade Sinal Sign no Vídeo */}
+                  <div className="absolute top-3 inset-x-3 flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#303590]/85 border border-[#85BCD7]/40 pointer-events-none">
+                    <span className="text-[11px] font-heading font-black text-white">SINAL SIGN</span>
+                    <span className="text-[10px] font-heading font-bold text-[#F7E540]">
+                      (61) 98485-3485
+                    </span>
+                  </div>
+
+                  {/* Legenda Dinâmica Sincronizada Sobreposta ao Vídeo */}
+                  {activeSubtitleCue && (
+                    <div className="absolute bottom-14 inset-x-3 flex justify-center pointer-events-none">
+                      <div
+                        className={`px-3.5 py-2.5 rounded-xl text-center transition-all shadow-2xl ${
+                          subtitleStyle === "HORMOZI_YELLOW"
+                            ? "bg-black/90 border-2 border-[#F7E540] text-[#F7E540] font-heading font-black uppercase text-sm tracking-wide"
+                            : subtitleStyle === "GLASS_CYAN"
+                            ? "bg-[#06070A]/85 backdrop-blur-md border border-[#85BCD7] text-white font-heading font-bold text-sm"
+                            : subtitleStyle === "ROYAL_BADGE"
+                            ? "bg-[#303590]/95 border border-[#F7E540] text-white font-heading font-extrabold text-sm"
+                            : "bg-black/75 text-white font-sans font-semibold text-sm"
+                        }`}
+                      >
+                        {activeSubtitleCue.text}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {uploadedVideoName && (
+                  <span className="text-xs text-emerald-400 font-mono">
+                    Vídeo carregado: {uploadedVideoName}
+                  </span>
+                )}
+              </div>
+
+              {/* Editor de Blocos de Legenda com Timestamps (Start / End / Texto) */}
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                    Blocos de Legenda Sincronizados ({subtitleCues.length} cenas — clique para editar ou testar no vídeo):
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyText(
+                          "allSubtitles",
+                          subtitleCues.map((c) => `[${c.start}s - ${c.end}s] ${c.text}`).join("\n")
+                        )
+                      }
+                      className="text-xs text-[#85BCD7] hover:text-white flex items-center gap-1 cursor-pointer"
+                    >
+                      {copiedKey === "allSubtitles" ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      Copiar Texto Completo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const last = subtitleCues[subtitleCues.length - 1];
+                        const nextStart = last ? Number(last.end.toFixed(1)) : 0;
+                        setSubtitleCues([
+                          ...subtitleCues,
+                          {
+                            id: subtitleCues.length + 1,
+                            start: nextStart,
+                            end: Number((nextStart + 3.5).toFixed(1)),
+                            text: "Nova legenda sincronizada — edite o texto aqui.",
+                          },
+                        ]);
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-heading font-bold text-white flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Adicionar Bloco
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                  {subtitleCues.map((cue, idx) => {
+                    const isCurrent = activeSubtitleCue?.id === cue.id;
+                    return (
+                      <div
+                        key={cue.id}
+                        onClick={() => {
+                          setCurrentVideoTime(cue.start + 0.1);
+                          if (videoPreviewRef.current) {
+                            videoPreviewRef.current.currentTime = cue.start;
+                          }
+                        }}
+                        className={`p-3 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center gap-2.5 cursor-pointer ${
+                          isCurrent
+                            ? "bg-[#303590]/35 border-[#F7E540]"
+                            : "bg-white/[0.03] border-white/10 hover:border-white/25"
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-xs font-mono font-bold text-[#F7E540] w-6">
+                            #{idx + 1}
+                          </span>
+                          <input
+                            type="number"
+                            step="0.5"
+                            value={cue.start}
+                            onChange={(e) => {
+                              const next = [...subtitleCues];
+                              next[idx] = { ...cue, start: Number(e.target.value) || 0 };
+                              setSubtitleCues(next);
+                            }}
+                            className="w-16 bg-black/50 border border-white/15 rounded-lg px-2 py-1 text-xs font-mono text-[#85BCD7]"
+                            title="Início (segundos)"
+                          />
+                          <span className="text-xs text-neutral-500">→</span>
+                          <input
+                            type="number"
+                            step="0.5"
+                            value={cue.end}
+                            onChange={(e) => {
+                              const next = [...subtitleCues];
+                              next[idx] = { ...cue, end: Number(e.target.value) || 0 };
+                              setSubtitleCues(next);
+                            }}
+                            className="w-16 bg-black/50 border border-white/15 rounded-lg px-2 py-1 text-xs font-mono text-[#85BCD7]"
+                            title="Fim (segundos)"
+                          />
+                          <span className="text-[11px] text-neutral-400 font-mono">s</span>
+                        </div>
+
+                        <input
+                          type="text"
+                          value={cue.text}
+                          onChange={(e) => {
+                            const next = [...subtitleCues];
+                            next[idx] = { ...cue, text: e.target.value };
+                            setSubtitleCues(next);
+                          }}
+                          className="flex-1 bg-black/40 border border-white/15 rounded-lg px-3 py-1.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#F7E540]"
+                        />
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSubtitleCues(subtitleCues.filter((_, i) => i !== idx));
+                          }}
+                          className="text-neutral-500 hover:text-rose-400 p-1 cursor-pointer"
+                          title="Remover bloco"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[#303590]/20 border border-[#85BCD7]/30 text-xs text-neutral-200 space-y-1">
+                  <strong className="text-[#F7E540] block font-heading">
+                    💡 Estratégia Recomendada para Intercalar Anúncios da Sinal Sign:
+                  </strong>
+                  <p>
+                    Alterne no mesmo conjunto de anúncios da Meta: <strong>2 Artes Estáticas</strong> (usando as fotos reais das obras do site e variando entre os 10 modelos de estilo acima, ex: <em>Engenharia Royal</em> + <em>Impacto Dourado</em>) + <strong>1 Vídeo de 20s a 30s da obra/fábrica</strong> com o arquivo de legenda <code>.SRT</code> exportado acima. Isso evita fadiga de anúncio e reduz o custo por conversa no WhatsApp.
+                  </p>
                 </div>
               </div>
             </div>
