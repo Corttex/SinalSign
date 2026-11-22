@@ -14,7 +14,13 @@ export const siteConfig = {
   },
   description:
     "Comunicação visual de alta engenharia em Brasília e Entorno. Fabricação própria de Fachadas em ACM, Letras Caixa em Inox e Acrílico, Impressão UV, DTF e Projetos Especiais.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sinalsign.com.br",
+  url: (() => {
+    const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    if (envUrl && !envUrl.includes("localhost") && !envUrl.startsWith("http://127.0.0.1")) {
+      return envUrl;
+    }
+    return "https://sinalsign.com.br";
+  })(),
   telephone: "+55-61-98485-3485",
   whatsapp: "5561984853485",
   whatsappFormatted: "(61) 98485-3485",

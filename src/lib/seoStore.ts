@@ -70,7 +70,13 @@ export const DEFAULT_GLOBAL_SEO: GlobalSeoSettings = {
   siteName: "Sinal Sign Comunicação Visual",
   legalName: "Sinal Sign Impressão Digital LTDA",
   cnpj: "46.927.565/0001-10",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sinalsign.com.br",
+  siteUrl: (() => {
+    const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    if (envUrl && !envUrl.includes("localhost") && !envUrl.startsWith("http://127.0.0.1")) {
+      return envUrl;
+    }
+    return "https://sinalsign.com.br";
+  })(),
   homeTitle:
     "Sinal Sign Comunicação Visual | Fachadas em ACM, Letra Caixa & Impressão UV em Brasília",
   homeDescription:

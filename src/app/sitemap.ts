@@ -3,7 +3,11 @@ import { getSeoStore } from "@/lib/seoStore";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const store = getSeoStore();
-  const baseUrl = (store.global.siteUrl || "https://sinalsign.com.br").replace(/\/$/, "");
+  let rawUrl = (store.global.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "https://sinalsign.com.br").trim();
+  if (!rawUrl || rawUrl.includes("localhost") || rawUrl.startsWith("http://127.0.0.1")) {
+    rawUrl = "https://sinalsign.com.br";
+  }
+  const baseUrl = rawUrl.replace(/\/$/, "");
   const now = new Date();
 
   const entries: MetadataRoute.Sitemap = Object.values(store.pages)
