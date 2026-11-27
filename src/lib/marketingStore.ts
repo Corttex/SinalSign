@@ -450,7 +450,7 @@ export function getPublicTrackingIds() {
     metaPixelId: store.integrations.metaPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
     googleAdsId: store.integrations.googleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
     googleAdsConversionLabel: store.integrations.googleAdsConversionLabel || "",
-    ga4MeasurementId: store.integrations.ga4MeasurementId || "",
+    ga4MeasurementId: store.integrations.ga4MeasurementId || process.env.NEXT_PUBLIC_GA4_ID || "",
     gtmId: store.integrations.gtmId || process.env.NEXT_PUBLIC_GTM_ID || "",
   };
 }

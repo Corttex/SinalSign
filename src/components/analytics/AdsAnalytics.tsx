@@ -25,7 +25,7 @@ export function AdsAnalytics({ config }: { config?: PublicTrackingConfig }) {
   const gtmId = config?.gtmId || process.env.NEXT_PUBLIC_GTM_ID || "";
   const googleAdsId = config?.googleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
   const googleAdsConversionLabel = config?.googleAdsConversionLabel || "";
-  const ga4Id = config?.ga4MeasurementId || "";
+  const ga4Id = config?.ga4MeasurementId || process.env.NEXT_PUBLIC_GA4_ID || "";
   const metaPixelId = config?.metaPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
   const primaryGtagId = ga4Id || googleAdsId;
 
