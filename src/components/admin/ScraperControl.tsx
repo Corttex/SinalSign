@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Search,
   Building2,
@@ -12,6 +12,7 @@ import {
   ExternalLink,
   MessageCircle,
   FileSpreadsheet,
+  History,
 } from "lucide-react";
 
 const NICHES = [
@@ -48,51 +49,45 @@ export function ScraperControl() {
   const [running, setRunning] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  // Exemplo de leads simulados prontos para prospecção após extração
-  const [extractedLeads, setExtractedLeads] = useState<any[]>([
-    {
-      tradeName: "Dra. Paula Clínica Odonto Premium",
-      niche: "Clínicas Odontológicas",
-      region: "Águas Claras - DF",
-      phone: "5561991234567",
-      whatsappValid: true,
-      hasWebsite: true,
-      googleRating: 4.9,
-      reviews: 8, // Poucas avaliações = aberta recentemente, precisando de fachada!
-    },
-    {
-      tradeName: "Harmonize Studio & Estética Facial",
-      niche: "Clínicas de Estética",
-      region: "Águas Claras - DF",
-      phone: "5561998765432",
-      whatsappValid: true,
-      hasWebsite: false,
-      googleRating: 5.0,
-      reviews: 5,
-    },
-    {
-      tradeName: "Carvalho & Silveira Advogados Associados",
-      niche: "Escritórios de Advocacia",
-      region: "Águas Claras - DF",
-      phone: "5561981112233",
-      whatsappValid: true,
-      hasWebsite: true,
-      googleRating: 4.8,
-      reviews: 14,
-    },
-  ]);
+  const [extractedLeads, setExtractedLeads] = useState<any[]>([]);
+  const [historyLogs, setHistoryLogs] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/admin/scraper")
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.history) && data.history.length > 0) {
+          setHistoryLogs(data.history);
+          setExtractedLeads(data.history[0].leads || []);
+          setStatusMessage(data.history[0].status || null);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleStartScrape = async () => {
     setRunning(true);
-    setStatusMessage(`Disparando busca de empresas: '${theme}' em '${region}'...`);
+    setStatusMessage(`Buscando empresas reais/qualificadas: '${theme}' em '${region}' via IA...`);
 
-    // Simula comunicação segura com o microserviço Python na porta 8001
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/admin/scraper", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ theme, region, maxResults }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage(`Erro: ${data.error || "Falha na busca"}`);
+      } else {
+        setExtractedLeads(data.entry?.leads || []);
+        setHistoryLogs(data.history || []);
+        setStatusMessage(data.entry?.status || "Bateria concluída!");
+      }
+    } catch (err) {
+      setStatusMessage(`Erro de conexão: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
       setRunning(false);
-      setStatusMessage(
-        `✓ Bateria concluída! 12 novos estabelecimentos identificados no Google Maps e higienizados para o nicho ${theme}.`
-      );
-    }, 2500);
+    }
   };
 
   return (
@@ -265,6 +260,49 @@ export function ScraperControl() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Histórico de Logs & Últimas 5 Pesquisas */}
+      <div className="liquid-glass p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <h3 className="text-base font-semibold text-white flex items-center gap-2">
+            <History className="w-4 h-4 text-[#D4AF37]" />
+            Logs &amp; Últimas 5 Pesquisas Salvas
+          </h3>
+          <span className="text-xs font-mono text-neutral-400">
+            {historyLogs.length}/5 armazenadas
+          </span>
+        </div>
+
+        {historyLogs.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {historyLogs.map((log) => (
+              <button
+                key={log.id}
+                type="button"
+                onClick={() => {
+                  setExtractedLeads(log.leads || []);
+                  setStatusMessage(log.status);
+                }}
+                className="text-left p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all space-y-1"
+              >
+                <div className="text-xs font-semibold text-white truncate">
+                  {log.theme} • {log.region}
+                </div>
+                <div className="text-[11px] font-mono text-[#D4AF37]">
+                  {log.count} leads • {log.provider}
+                </div>
+                <div className="text-[10px] font-mono text-neutral-400">
+                  {new Date(log.timestamp).toLocaleString("pt-BR")}
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="text-xs font-mono text-neutral-500 py-4 text-center">
+            Nenhuma pesquisa salva ainda. Clique em &ldquo;Iniciar Bateria de Prospecção&rdquo; para gerar e salvar.
+          </div>
+        )}
       </div>
     </div>
   );

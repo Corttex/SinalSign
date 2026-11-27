@@ -6,6 +6,7 @@ import {
   getMarketingStoreForAdmin,
 } from "@/lib/marketingStore";
 import { SponsoredAdsManager } from "@/components/admin/SponsoredAdsManager";
+import { MetaAdsLiveCenter } from "@/components/admin/MetaAdsLiveCenter";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,8 @@ export default async function AdminSponsoredAdsPage() {
           Abrir Estrutura de SEO &amp; Sugestor IA →
         </Link>
       </div>
+
+      <MetaAdsLiveCenter />
 
       <SponsoredAdsManager
         initialData={{

@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/adminSession";
 import { calculatePageSeoScore, getSeoStore } from "@/lib/seoStore";
 import { getDecryptedIntegrations } from "@/lib/marketingStore";
 import { SeoStructureManager } from "@/components/admin/SeoStructureManager";
+import { SiteWideAiAnalyzer } from "@/components/admin/SiteWideAiAnalyzer";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,19 @@ export default async function AdminSeoStructurePage() {
           Ir para Patrocinados (Meta &amp; Google Ads) →
         </Link>
       </div>
+
+      <SiteWideAiAnalyzer
+        pages={pagesWithAudit.map((p) => ({
+          slug: p.slugPath,
+          title: p.metaTitle,
+          description: p.metaDescription,
+          score: p.audit.score,
+        }))}
+        avgScore={Math.round(
+          pagesWithAudit.reduce((acc, p) => acc + p.audit.score, 0) /
+            Math.max(pagesWithAudit.length, 1)
+        )}
+      />
 
       <SeoStructureManager
         initialGlobal={store.global}
