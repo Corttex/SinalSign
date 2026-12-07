@@ -145,10 +145,53 @@ export function ComprehensiveFooter() {
               <div>
                 <span className="block font-semibold text-white font-heading text-xs tracking-wide uppercase">Parque Fabril &amp; Escritório:</span>
                 <span>{siteConfig.address.streetAddress}, {siteConfig.address.addressLocality} - {siteConfig.address.addressRegion}, {siteConfig.address.postalCode}</span>
-                <span className="flex flex-wrap gap-4 pt-1 text-xs font-heading font-semibold">
-                  <a href={siteConfig.social.googleMaps} target="_blank" rel="noopener noreferrer" className="text-[#85BCD7] hover:text-white">Ver no Google Maps</a>
-                  <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="text-[#85BCD7] hover:text-white">Instagram</a>
-                  <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="text-[#85BCD7] hover:text-white">Facebook</a>
+                <span className="flex items-center gap-2.5 pt-2">
+                  <a
+                    href={siteConfig.social.googleMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Ver no Google Maps"
+                    aria-label="Ver no Google Maps"
+                    className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-[#85BCD7] hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <MapPin className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={siteConfig.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Instagram"
+                    aria-label="Instagram"
+                    className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-[#85BCD7] hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  </a>
+                  <a
+                    href={siteConfig.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Facebook"
+                    aria-label="Facebook"
+                    className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-[#85BCD7] hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://g.page/r/CX8RYrvN9mTFEAE/review"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Avalie-nos no Google 5 Estrelas"
+                    aria-label="Avalie-nos no Google"
+                    className="px-2.5 h-8 rounded-lg bg-[#F7E540]/15 hover:bg-[#F7E540]/25 border border-[#F7E540]/40 text-[#F7E540] text-[11px] font-heading font-bold flex items-center gap-1 transition-colors"
+                  >
+                    ★ Avaliar no Google
+                  </a>
                 </span>
                 <span className="block text-xs text-neutral-400 mt-0.5">
                   Atendimento presencial com medição técnica in loco.

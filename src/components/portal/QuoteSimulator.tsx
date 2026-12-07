@@ -370,25 +370,46 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
                   onChange={(e) => setClientRegion(e.target.value)}
                   className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#85BCD7]"
                 >
-                  <option value="Plano Piloto (Asa Sul / Norte)" className="bg-[#090B10]">
-                    Plano Piloto (Asa Sul / Norte)
-                  </option>
+                  <option value="Plano Piloto (Asa Sul / Asa Norte)" className="bg-[#090B10]">Plano Piloto (Asa Sul / Asa Norte)</option>
                   <option value="Águas Claras" className="bg-[#090B10]">Águas Claras</option>
-                  <option value="Taguatinga" className="bg-[#090B10]">Taguatinga</option>
-                  <option value="Sudoeste / Noroeste / Octogonal" className="bg-[#090B10]">
-                    Sudoeste / Noroeste / Octogonal
-                  </option>
-                  <option value="Lago Sul / Lago Norte" className="bg-[#090B10]">
-                    Lago Sul / Lago Norte
-                  </option>
+                  <option value="Arniqueira" className="bg-[#090B10]">Arniqueira</option>
+                  <option value="Brazlândia" className="bg-[#090B10]">Brazlândia</option>
+                  <option value="Candangolândia" className="bg-[#090B10]">Candangolândia</option>
+                  <option value="Ceilândia" className="bg-[#090B10]">Ceilândia</option>
+                  <option value="Cruzeiro" className="bg-[#090B10]">Cruzeiro</option>
+                  <option value="Fercal" className="bg-[#090B10]">Fercal</option>
+                  <option value="Gama" className="bg-[#090B10]">Gama</option>
                   <option value="Guará I e II" className="bg-[#090B10]">Guará I e II</option>
-                  <option value="Ceilândia / Samambaia" className="bg-[#090B10]">
-                    Ceilândia / Samambaia
-                  </option>
+                  <option value="Itapoã" className="bg-[#090B10]">Itapoã</option>
+                  <option value="Jardim Botânico" className="bg-[#090B10]">Jardim Botânico</option>
+                  <option value="Lago Norte" className="bg-[#090B10]">Lago Norte</option>
+                  <option value="Lago Sul" className="bg-[#090B10]">Lago Sul</option>
+                  <option value="Núcleo Bandeirante" className="bg-[#090B10]">Núcleo Bandeirante</option>
+                  <option value="Paranoá" className="bg-[#090B10]">Paranoá</option>
+                  <option value="Park Way" className="bg-[#090B10]">Park Way</option>
+                  <option value="Planaltina" className="bg-[#090B10]">Planaltina</option>
+                  <option value="Recanto das Emas" className="bg-[#090B10]">Recanto das Emas</option>
+                  <option value="Riacho Fundo I e II" className="bg-[#090B10]">Riacho Fundo I e II</option>
+                  <option value="Samambaia" className="bg-[#090B10]">Samambaia</option>
+                  <option value="Santa Maria" className="bg-[#090B10]">Santa Maria</option>
+                  <option value="São Sebastião" className="bg-[#090B10]">São Sebastião</option>
+                  <option value="SCIA / Estrutural" className="bg-[#090B10]">SCIA / Estrutural</option>
                   <option value="SIA / SOF Sul" className="bg-[#090B10]">SIA / SOF Sul</option>
-                  <option value="Valparaíso / Entorno DF" className="bg-[#090B10]">
-                    Valparaíso / Entorno DF
-                  </option>
+                  <option value="Sobradinho I e II" className="bg-[#090B10]">Sobradinho I e II</option>
+                  <option value="Sol Nascente / Pôr do Sol" className="bg-[#090B10]">Sol Nascente / Pôr do Sol</option>
+                  <option value="Sudoeste / Octogonal" className="bg-[#090B10]">Sudoeste / Octogonal</option>
+                  <option value="Noroeste" className="bg-[#090B10]">Noroeste</option>
+                  <option value="Taguatinga" className="bg-[#090B10]">Taguatinga</option>
+                  <option value="Varjão" className="bg-[#090B10]">Varjão</option>
+                  <option value="Vicente Pires" className="bg-[#090B10]">Vicente Pires</option>
+                  <option value="Águas Lindas de Goiás (Entorno)" className="bg-[#090B10]">Águas Lindas de Goiás (Entorno)</option>
+                  <option value="Cidade Ocidental (Entorno)" className="bg-[#090B10]">Cidade Ocidental (Entorno)</option>
+                  <option value="Formosa (Entorno)" className="bg-[#090B10]">Formosa (Entorno)</option>
+                  <option value="Luziânia (Entorno)" className="bg-[#090B10]">Luziânia (Entorno)</option>
+                  <option value="Novo Gama (Entorno)" className="bg-[#090B10]">Novo Gama (Entorno)</option>
+                  <option value="Planaltina de Goiás (Entorno)" className="bg-[#090B10]">Planaltina de Goiás (Entorno)</option>
+                  <option value="Santo Antônio do Descoberto (Entorno)" className="bg-[#090B10]">Santo Antônio do Descoberto (Entorno)</option>
+                  <option value="Valparaíso de Goiás (Entorno)" className="bg-[#090B10]">Valparaíso de Goiás (Entorno)</option>
                 </select>
               </div>
             </div>
@@ -413,22 +434,13 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
               {getBriefingSummary()}
             </div>
 
-            {/* Botões Duplos: Iniciar Chat Online com IA ou Enviar via WhatsApp */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={handleStartOnlineChat}
-                className="w-full sm:w-1/2 py-4 rounded-2xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] hover:opacity-95 border border-[#85BCD7]/40 text-white text-sm font-heading font-bold flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-[#303590]/40 cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 text-[#85BCD7]" />
-                Chat Online
-              </button>
-
+            {/* Botão Enviar via WhatsApp */}
+            <div className="pt-2">
               <a
                 href={whatsappBriefingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-1/2 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-black text-sm font-heading font-bold flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-emerald-950/40 cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-black text-sm font-heading font-bold flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-emerald-950/40 cursor-pointer"
               >
                 <PhoneCall className="w-4 h-4 text-black" />
                 Enviar Direto no WhatsApp

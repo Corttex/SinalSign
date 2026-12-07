@@ -3,9 +3,9 @@ import { applyDynamicPageMetadata } from "@/lib/seo";
 import { PillarPageLayout } from "@/components/portal/PillarPageLayout";
 
 const defaultMetadata: Metadata = {
-  title: "Comunicação Visual no Recanto das Emas (DF) | Sede e Fábrica — Sinal Sign",
+  title: "Gráfica & Comunicação Visual no Recanto das Emas DF | Orçamento Rápido — Sinal Sign",
   description:
-    "Fábrica própria de Comunicação Visual no Recanto das Emas DF (Área ADE 600 / Q 601, Conj. 7, Lote 22). Fachadas em ACM, Letras Caixa 3D, Corte a Laser em Acrílico, Lonas e Adesivos.",
+    "Gráfica e Fábrica Própria no Recanto das Emas DF (ADE 600). Fachadas em ACM, Letras Caixa 3D, Banners, Lonas e Adesivos com orçamento rápido no WhatsApp.",
   alternates: {
     canonical: "https://sinalsign.com.br/comunicacao-visual-recanto-das-emas-df",
   },

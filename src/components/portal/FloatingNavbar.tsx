@@ -40,36 +40,36 @@ export function FloatingNavbar({ whatsappUrl }: FloatingNavbarProps) {
         </a>
 
         {/* Menu com Fonte Montserrat Geométrica Encorpada */}
-        <nav className="hidden xl:flex flex-1 justify-center items-center gap-8 2xl:gap-10 mx-8 2xl:mx-14 font-heading text-sm font-semibold tracking-wide text-neutral-300">
+        <nav className="hidden xl:flex flex-1 justify-center items-center gap-6 2xl:gap-8 mx-6 2xl:mx-10 font-heading text-xs font-semibold tracking-wide text-neutral-300 whitespace-nowrap">
           <a
             href="/#solucoes"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
-            Categorias de Serviços
+            Serviços
           </a>
           <a
             href="/#institucional"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
-            Engenharia &amp; Obras
+            Fábrica
           </a>
           <a
             href="/#portfolio"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
-            Galeria de Clientes
+            Portfólio
           </a>
           <a
             href="/#simulador"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
-            Simulador Inteligente
+            Simulador
           </a>
           <a
             href="/#faq"
             className="hover:text-[#85BCD7] transition-all hover:-translate-y-0.5"
           >
-            FAQ Técnico
+            FAQ
           </a>
         </nav>
 

@@ -42,6 +42,12 @@ export interface ProposalItem {
   clientName: string;
 }
 
+interface ChecklistInputField {
+  key: string;
+  placeholder: string;
+  envKey?: string;
+}
+
 interface ChecklistItem {
   id: string;
   category: "site" | "seo" | "google_ads" | "meta_ads" | "social";
@@ -50,6 +56,8 @@ interface ChecklistItem {
   externalUrl?: string;
   externalLabel?: string;
   inputPlaceholder?: string;
+  envKey?: string;
+  inputs?: ChecklistInputField[];
 }
 
 const CHECKLIST_ITEMS: ChecklistItem[] = [
@@ -63,30 +71,33 @@ const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: "site-7", category: "site", title: "Revisar /privacidade e /termos (LGPD)", detail: "Dados reais da empresa" },
 
   // 2. SEO Orgânico (1º no Google)
-  { id: "seo-1", category: "seo", title: "Instalar Google Analytics 4 (GA4) + GTM", detail: "Eventos de clique no WhatsApp e envio de formulário", externalUrl: "https://analytics.google.com/", externalLabel: "Abrir GA4", inputPlaceholder: "Cole o ID G-XXXXXXXXXX ou GTM-XXXXXX" },
+  { id: "seo-1", category: "seo", title: "Instalar Google Analytics 4 (GA4) + GTM", detail: "Eventos de clique no WhatsApp e envio de formulário", externalUrl: "https://analytics.google.com/", externalLabel: "Abrir GA4", inputs: [{ key: "ga4", placeholder: "GA4 ID (G-XXXXXXXXXX)", envKey: "NEXT_PUBLIC_GA4_ID" }, { key: "gtm", placeholder: "GTM ID (GTM-XXXXXX)", envKey: "NEXT_PUBLIC_GTM_ID" }] },
   { id: "seo-2", category: "seo", title: "Verificar domínio no Google Search Console", detail: "Enviar sitemap.xml e validar robots.ts", externalUrl: "https://search.google.com/search-console", externalLabel: "Abrir Search Console", inputPlaceholder: "Cole a meta tag ou status de verificação" },
   { id: "seo-3", category: "seo", title: "Solicitar indexação das páginas principais", detail: "Home + páginas de serviços e regiões do DF", externalUrl: "https://search.google.com/search-console", externalLabel: "Inspecionar URLs" },
   { id: "seo-4", category: "seo", title: "Auditar Title, Description e H1 único", detail: "Todas as páginas locais e de serviços", externalUrl: "/admin/seo", externalLabel: "Abrir SEO & IA" },
   { id: "seo-5", category: "seo", title: "Validar Schema Markup (LocalBusiness / Service / FAQ)", detail: "Dados estruturados JSON-LD", externalUrl: "https://search.google.com/test/rich-results", externalLabel: "Testar Rich Results" },
   { id: "seo-6", category: "seo", title: "Otimizar Google Perfil da Empresa (Maps)", detail: "Categorias, fotos reais, área DF e horário", externalUrl: "https://business.google.com/", externalLabel: "Abrir Google Perfil", inputPlaceholder: "Cole o link do perfil no Google Maps" },
-  { id: "seo-7", category: "seo", title: "Campanha de avaliações 5 estrelas no Google", detail: "Link curto enviado para clientes", inputPlaceholder: "Cole o link curto de avaliação (g.page/r/...)" },
+  { id: "seo-7", category: "seo", title: "Campanha de avaliações 5 estrelas no Google", detail: "Link curto enviado para clientes", inputPlaceholder: "Cole o link curto de avaliação (g.page/r/...)", envKey: "GOOGLE_REVIEW_URL" },
+  { id: "seo-8", category: "seo", title: "GEO / IAs: Criar llms.txt + liberar GPTBot/PerplexityBot/Google-Extended", detail: "Aparecer nas respostas do ChatGPT, Gemini, Perplexity e IA do Google", externalUrl: "https://sinalsign.com.br/robots.txt", externalLabel: "Ver robots.txt" },
+  { id: "seo-9", category: "seo", title: "Google Imagens: Sitemap com <image:image> + alt text local", detail: "Indexar todas as fotos reais de obras no Google Imagens", externalUrl: "https://sinalsign.com.br/sitemap.xml", externalLabel: "Ver Sitemap" },
 
   // 3. Google Ads
-  { id: "gads-1", category: "google_ads", title: "Vincular Google Ads ao GA4 e Google Meu Negócio", detail: "Importar conversões de Lead e WhatsApp", externalUrl: "https://ads.google.com/", externalLabel: "Abrir Google Ads", inputPlaceholder: "Cole o ID de Conversão AW-XXXXXXXXX" },
+  { id: "gads-1", category: "google_ads", title: "Vincular Google Ads ao GA4 e Google Meu Negócio", detail: "Importar conversões de Lead e WhatsApp", externalUrl: "https://ads.google.com/", externalLabel: "Abrir Google Ads", inputPlaceholder: "Cole o ID de Conversão AW-XXXXXXXXX", envKey: "NEXT_PUBLIC_GOOGLE_ADS_ID" },
   { id: "gads-2", category: "google_ads", title: "Criar grupos por serviço de alta intenção", detail: "Fachada ACM, Letra Caixa, Letreiro, Adesivação" },
   { id: "gads-3", category: "google_ads", title: "Configurar lista de palavras-chave negativas", detail: "Bloquear grátis, curso, vaga, emprego, DIY" },
   { id: "gads-4", category: "google_ads", title: "Segmentar Brasília/DF e Entorno", detail: "Excluir regiões fora de atendimento" },
   { id: "gads-5", category: "google_ads", title: "Adicionar extensões (Sitelinks, Chamada, Local)", detail: "Aumentar CTR e espaço na busca" },
-  { id: "gads-6", category: "google_ads", title: "Integrar Google Ads API (Developer Token + OAuth2 + Customer ID)", detail: "Subir campanhas automáticas (PAUSED) direto do /admin/patrocinados", externalUrl: "https://developers.google.com/google-ads/api/docs/start", externalLabel: "Docs Google Ads API", inputPlaceholder: "Cole Customer ID (XXX-XXX-XXXX) / Dev Token" },
+  { id: "gads-6", category: "google_ads", title: "Integrar Google Ads API (Developer Token + OAuth2 + Customer ID)", detail: "Subir campanhas automáticas (PAUSED) direto do /admin/patrocinados", externalUrl: "https://developers.google.com/google-ads/api/docs/start", externalLabel: "Docs Google Ads API", inputs: [{ key: "customer", placeholder: "Customer ID (914-361-7881)", envKey: "GOOGLE_ADS_CUSTOMER_ID" }, { key: "devtok", placeholder: "Developer Token" }] },
 
   // 4. Meta Ads & Criativos
   { id: "meta-1", category: "meta_ads", title: "Verificar domínio no Meta Business Manager", detail: "Configuração de eventos agregados", externalUrl: "https://business.facebook.com/settings/", externalLabel: "Abrir Business Manager" },
-  { id: "meta-2", category: "meta_ads", title: "Instalar Pixel da Meta + API de Conversões (CAPI)", detail: "Testar PageView, Lead e Contact", externalUrl: "https://business.facebook.com/events_manager2/", externalLabel: "Abrir Eventos Meta", inputPlaceholder: "Cole o Pixel ID (15-16 dígitos)" },
+  { id: "meta-2", category: "meta_ads", title: "Instalar Pixel da Meta + API de Conversões (CAPI)", detail: "Testar PageView, Lead e Contact", externalUrl: "https://business.facebook.com/events_manager2/", externalLabel: "Abrir Eventos Meta", inputPlaceholder: "Cole o Pixel ID (15-16 dígitos)", envKey: "NEXT_PUBLIC_META_PIXEL_ID" },
   { id: "meta-3", category: "meta_ads", title: "Produzir Criativo 1: Antes e Depois Fachada ACM", detail: "Formatos Feed (4:5) e Stories/Reels (9:16)" },
   { id: "meta-4", category: "meta_ads", title: "Produzir Criativo 2: Vídeo/Reels Letreiro Luminoso", detail: "Impacto visual e chamada para orçamento" },
   { id: "meta-5", category: "meta_ads", title: "Produzir Criativo 3: Carrossel de Serviços + Prova Social", detail: "Obras entregues no DF + CTA WhatsApp" },
   { id: "meta-6", category: "meta_ads", title: "Subir Campanha de Mensagens (WhatsApp) + Remarketing", detail: "Público local DF + visitantes do site (30d)", externalUrl: "https://adsmanager.facebook.com/", externalLabel: "Abrir Gerenciador" },
-  { id: "meta-7", category: "meta_ads", title: "Integrar Meta Marketing API (App ads_management + System User Token + act_ID)", detail: "Subir campanhas automáticas (PAUSED) direto do /admin/patrocinados", externalUrl: "https://developers.facebook.com/apps/", externalLabel: "Abrir Meta Developers", inputPlaceholder: "Cole act_XXXXXXXXXX / Token / Page ID" },
+  { id: "meta-7", category: "meta_ads", title: "Integrar Meta Marketing API (App ads_management + System User Token + act_ID)", detail: "Subir campanhas automáticas (PAUSED) direto do /admin/patrocinados", externalUrl: "https://developers.facebook.com/apps/", externalLabel: "Abrir Meta Developers", inputs: [{ key: "act", placeholder: "Ad Account (act_...)", envKey: "META_AD_ACCOUNT_ID" }, { key: "page", placeholder: "Page ID" }, { key: "token", placeholder: "System User Token" }] },
+  { id: "meta-8", category: "meta_ads", title: "Conferir saldo / cartão na Conta CA01 (Meta Ads)", detail: "Garantir saldo ativo para veiculação contínua no DF", externalUrl: "https://business.facebook.com/billing_hub/accounts", externalLabel: "Abrir Cobrança Meta" },
 
   // 5. Grade de Redes Sociais
   { id: "soc-1", category: "social", title: "Otimizar Bio, Foto e Destaques do Instagram", detail: "Fachadas, Letreiros, Adesivos, Clientes, Orçamento", inputPlaceholder: "Cole o @ ou link do Instagram" },
@@ -191,6 +202,11 @@ export default function AdminDashboardClient({
   const [itemValues, setItemValues] = useState<Record<string, string>>({});
   const [hydrated, setHydrated] = useState(false);
   const [refreshingSpeed, setRefreshingSpeed] = useState(false);
+  const [liveSpeed, setLiveSpeed] = useState<{
+    mobile?: typeof SPEED_DATA.mobile;
+    desktop?: typeof SPEED_DATA.desktop;
+  }>({});
+  const [speedError, setSpeedError] = useState<string | null>(null);
   const [refreshingAnalytics, setRefreshingAnalytics] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string>("");
   const [metaLive, setMetaLive] = useState<{
@@ -239,12 +255,32 @@ export default function AdminDashboardClient({
     }
   };
 
-  const handleRefreshSpeed = () => {
+  const handleRefreshSpeed = async () => {
     setRefreshingSpeed(true);
-    setTimeout(() => {
+    setSpeedError(null);
+    try {
+      const res = await fetch(`/api/admin/pagespeed?strategy=${device}`);
+      const json = await res.json();
+      if (!res.ok) {
+        setSpeedError(json.error || "Erro ao consultar PageSpeed");
+      } else {
+        setLiveSpeed((prev) => ({
+          ...prev,
+          [device]: {
+            performance: json.performance,
+            seo: json.seo,
+            accessibility: json.accessibility,
+            bestPractices: json.bestPractices,
+            vitals: json.vitals,
+          },
+        }));
+        setLastUpdated(new Date().toLocaleTimeString("pt-BR"));
+      }
+    } catch (err) {
+      setSpeedError(err instanceof Error ? err.message : "Falha na conexão");
+    } finally {
       setRefreshingSpeed(false);
-      setLastUpdated(new Date().toLocaleTimeString("pt-BR"));
-    }, 650);
+    }
   };
 
   const handleRefreshAnalytics = async () => {
@@ -346,7 +382,7 @@ export default function AdminDashboardClient({
   const totalChecklist = CHECKLIST_ITEMS.length;
   const progressPct = Math.round((completedCount / totalChecklist) * 100);
 
-  const speed = SPEED_DATA[device];
+  const speed = liveSpeed[device] || SPEED_DATA[device];
 
   return (
     <div className="flex flex-col gap-8">
@@ -675,31 +711,68 @@ export default function AdminDashboardClient({
                     <div className="text-xs text-neutral-400 mt-0.5">{item.detail}</div>
                   </div>
 
-                  {(item.externalUrl || item.inputPlaceholder) && (
+                  {(item.externalUrl || item.inputPlaceholder || item.inputs) && (
                     <div
-                      className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1"
+                      className="flex flex-col gap-2 pt-1"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      {item.inputPlaceholder && (
-                        <input
-                          type="text"
-                          value={itemValues[item.id] || ""}
-                          onChange={(e) => updateItemValue(item.id, e.target.value)}
-                          placeholder={item.inputPlaceholder}
-                          className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#D4AF37]/60"
-                        />
+                      {item.inputs && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {item.inputs.map((inp) => {
+                            const fieldId = `${item.id}_${inp.key}`;
+                            return (
+                              <input
+                                key={fieldId}
+                                type="text"
+                                value={itemValues[fieldId] || ""}
+                                onChange={(e) => updateItemValue(fieldId, e.target.value)}
+                                onBlur={(e) => {
+                                  if (inp.envKey && e.target.value.trim()) {
+                                    fetch("/api/admin/env-sync", {
+                                      method: "POST",
+                                      headers: { "Content-Type": "application/json" },
+                                      body: JSON.stringify({ key: inp.envKey, value: e.target.value.trim() }),
+                                    }).catch(() => {});
+                                  }
+                                }}
+                                placeholder={inp.placeholder}
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#D4AF37]/60"
+                              />
+                            );
+                          })}
+                        </div>
                       )}
-                      {item.externalUrl && (
-                        <a
-                          href={item.externalUrl}
-                          target={item.externalUrl.startsWith("http") ? "_blank" : undefined}
-                          rel={item.externalUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-[11px] font-mono text-[#D4AF37] flex items-center justify-center gap-1 shrink-0 transition-colors"
-                        >
-                          {item.externalLabel || "Abrir"}
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      )}
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        {item.inputPlaceholder && (
+                          <input
+                            type="text"
+                            value={itemValues[item.id] || ""}
+                            onChange={(e) => updateItemValue(item.id, e.target.value)}
+                            onBlur={(e) => {
+                              if (item.envKey && e.target.value.trim()) {
+                                fetch("/api/admin/env-sync", {
+                                  method: "POST",
+                                  headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({ key: item.envKey, value: e.target.value.trim() }),
+                                }).catch(() => {});
+                              }
+                            }}
+                            placeholder={item.inputPlaceholder}
+                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#D4AF37]/60"
+                          />
+                        )}
+                        {item.externalUrl && (
+                          <a
+                            href={item.externalUrl}
+                            target={item.externalUrl.startsWith("http") ? "_blank" : undefined}
+                            rel={item.externalUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                            className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-[11px] font-mono text-[#D4AF37] flex items-center justify-center gap-1 shrink-0 transition-colors"
+                          >
+                            {item.externalLabel || "Abrir"}
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

@@ -7,6 +7,7 @@ import {
 } from "@/lib/marketingStore";
 import { SponsoredAdsManager } from "@/components/admin/SponsoredAdsManager";
 import { MetaAdsLiveCenter } from "@/components/admin/MetaAdsLiveCenter";
+import { GoogleAdsLiveCenter } from "@/components/admin/GoogleAdsLiveCenter";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,8 @@ export default async function AdminSponsoredAdsPage() {
       </div>
 
       <MetaAdsLiveCenter />
+
+      <GoogleAdsLiveCenter />
 
       <SponsoredAdsManager
         initialData={{

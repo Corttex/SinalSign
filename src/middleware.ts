@@ -71,12 +71,12 @@ export async function middleware(request: NextRequest) {
   const isDev = process.env.NODE_ENV === "development";
   const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googleadservices.com https://*.doubleclick.net https://connect.facebook.net;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-    img-src 'self' blob: data: https://www.facebook.com https://www.google-analytics.com https://*.google.com;
+    img-src 'self' blob: data: https://www.facebook.com https://www.google-analytics.com https://*.google.com https://*.google.com.br https://*.googleadservices.com https://*.doubleclick.net https://*.googletagmanager.com;
     font-src 'self' https://fonts.gstatic.com;
-    connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://connect.facebook.net https://graph.facebook.com;
-    frame-src 'none';
+    connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com https://*.google.com.br https://connect.facebook.net https://graph.facebook.com;
+    frame-src 'self' https://www.googletagmanager.com https://*.doubleclick.net https://www.facebook.com;
     object-src 'none';
     base-uri 'self';
     form-action 'self';
