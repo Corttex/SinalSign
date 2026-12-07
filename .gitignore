@@ -42,3 +42,8 @@ __pycache__/
 venv/
 
 .data/
+
+# Pastas locais de referência e MDs da raiz (não subir para o Git)
+referencias/
+Sinal Sign (Vetor)/
+/*.md
