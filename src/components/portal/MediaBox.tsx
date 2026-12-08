@@ -32,7 +32,7 @@ export function MediaBox({
 
   return (
     <div
-      className={`group relative w-full ${aspectClasses} rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-white/[0.04] via-black/40 to-white/[0.01] transition-all duration-500 hover:border-[#85BCD7]/60 flex flex-col justify-between p-5 shadow-lg shadow-black/40`}
+      className={`on-dark group relative w-full ${aspectClasses} rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-white/[0.04] via-black/40 to-white/[0.01] transition-all duration-500 hover:border-[#85BCD7]/60 flex flex-col justify-between p-5 shadow-lg shadow-black/40`}
     >
       {/* Película de Vidro Líquido Otimizada para Garantir Maior Visibilidade da Foto */}
       {imageSrc && !imageError ? (
@@ -52,7 +52,7 @@ export function MediaBox({
       {/* Indicador no Topo */}
       <div className="flex items-center justify-between z-10">
         {badge ? (
-          <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-[#85BCD7] backdrop-blur-md">
+          <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-accent-cyan backdrop-blur-md">
             {badge}
           </span>
         ) : (
@@ -67,7 +67,7 @@ export function MediaBox({
       {/* Fallback de Slot quando não há imagem */}
       {(!imageSrc || imageError) && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-0 pointer-events-none">
-          <div className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#85BCD7] group-hover:scale-110 transition-transform duration-500 shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-accent-cyan group-hover:scale-110 transition-transform duration-500 shadow-inner">
             <ImageIcon className="w-6 h-6 stroke-[1.5]" />
           </div>
           <span className="text-xs font-mono text-neutral-400 mt-3 group-hover:text-white transition-colors">
@@ -81,7 +81,7 @@ export function MediaBox({
 
       {/* Rodapé com Informações do Case / Serviço */}
       <div className="z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent -mx-5 -mb-5 p-5 pt-8 backdrop-blur-[1px]">
-        <h4 className="text-sm font-semibold text-white tracking-tight leading-snug group-hover:text-[#85BCD7] transition-colors">
+        <h4 className="text-sm font-semibold text-white tracking-tight leading-snug group-hover:text-accent-cyan transition-colors">
           {title}
         </h4>
         {subtitle && (

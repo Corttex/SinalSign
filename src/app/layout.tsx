@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Montserrat, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { buildMetadata, getLocalBusinessSchema } from "@/lib/seo";
 import { AdsAnalytics } from "@/components/analytics/AdsAnalytics";
@@ -7,17 +7,17 @@ import { getPublicTrackingIds } from "@/lib/marketingStore";
 import { SitePreloader } from "@/components/portal/SitePreloader";
 import { MobileBottomNav } from "@/components/portal/MobileBottomNav";
 
-const jakartaSans = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
-// Fonte robusta, geométrica e encorpada para Títulos e Headlines
-const montserratHeading = Montserrat({
+// Fonte arquitetônica e limpa para Títulos e Headlines
+const outfitHeading = Outfit({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -52,8 +52,13 @@ export default function RootLayout({
   const trackingConfig = getPublicTrackingIds();
 
   return (
-    <html lang="pt-BR" className="dark scroll-smooth">
+    <html lang="pt-BR" className="light scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('sinalsign_theme')||'light';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);}catch(e){}})();`,
+          }}
+        />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
         <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
@@ -66,7 +71,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${jakartaSans.variable} ${montserratHeading.variable} ${jetbrainsMono.variable} antialiased font-sans bg-[#06070A] text-[#F4F4F6] relative`}
+        className={`${dmSans.variable} ${outfitHeading.variable} ${jetbrainsMono.variable} antialiased font-sans bg-[var(--bg-base)] text-[var(--foreground)] relative transition-colors duration-300`}
       >
         {/* Preloader com Logo P&B se transformando em Colorida */}
         <SitePreloader />

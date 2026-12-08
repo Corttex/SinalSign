@@ -9,8 +9,8 @@ export function ProductsBannerCatalog() {
       {/* Cabeçalho Editorial com Síntese Limpa */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#85BCD7] font-mono mb-2 border border-[#85BCD7]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#F7E540]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-accent-cyan font-mono mb-2 border border-[#85BCD7]/30">
+            <Sparkles className="w-3.5 h-3.5 text-accent-yellow" />
             SOLUÇÕES COMPLETAS DE FABRICAÇÃO PRÓPRIA NO DF
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight font-heading uppercase">
@@ -23,10 +23,10 @@ export function ProductsBannerCatalog() {
 
         <a
           href="#simulador"
-          className="liquid-pill px-6 py-3 rounded-xl text-xs font-mono text-white hover:text-[#85BCD7] flex items-center gap-2 border border-white/15 w-fit shrink-0"
+          className="liquid-pill px-6 py-3 rounded-xl text-xs font-mono text-white hover:text-accent-cyan flex items-center gap-2 border border-white/15 w-fit shrink-0"
         >
           Simulador de Medidas ($m²)
-          <ArrowUpRight className="w-3.5 h-3.5 text-[#85BCD7]" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-accent-cyan" />
         </a>
       </div>
 
@@ -40,7 +40,7 @@ export function ProductsBannerCatalog() {
           return (
             <div
               key={item.id}
-              className="group relative min-h-[380px] rounded-3xl overflow-hidden border border-white/10 bg-[#06070A] flex flex-col justify-between p-7 transition-all duration-500 hover:border-[#85BCD7]/60 shadow-xl shadow-black/60"
+              className="on-dark group relative min-h-[380px] rounded-3xl overflow-hidden border border-white/10 bg-canvas flex flex-col justify-between p-7 transition-all duration-500 hover:border-[#85BCD7]/60 shadow-xl shadow-black/60"
             >
               {/* Imagem Fotográfica de Fundo com Maior Visibilidade */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,18 +55,18 @@ export function ProductsBannerCatalog() {
 
               {/* Topo do Bloco: Badge da Categoria */}
               <div className="relative z-10 flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
+                <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-accent-cyan backdrop-blur-md">
                   {item.categoryBadge}
                 </span>
 
-                <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 group-hover:text-[#F7E540] group-hover:border-[#F7E540]/40 transition-colors">
+                <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 group-hover:text-accent-yellow group-hover:border-[#F7E540]/40 transition-colors">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
 
               {/* Base do Bloco: Informações Diretas e Objetivas com Imagem no Fundo */}
               <div className="relative z-10 space-y-3">
-                <h3 className="text-xl md:text-2xl font-semibold text-white tracking-tight group-hover:text-[#85BCD7] transition-colors leading-snug">
+                <h3 className="text-xl md:text-2xl font-semibold text-white tracking-tight group-hover:text-accent-cyan transition-colors leading-snug">
                   {item.title}
                 </h3>
 
@@ -92,7 +92,7 @@ export function ProductsBannerCatalog() {
                     rel="noopener noreferrer"
                     className="w-full py-3 rounded-xl bg-white/[0.08] hover:bg-[#303590] border border-white/15 hover:border-[#85BCD7]/40 text-white text-xs font-mono font-medium flex items-center justify-center gap-2 transition-all cursor-pointer backdrop-blur-md shadow-md"
                   >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#85BCD7]" />
+                    <PhoneCall className="w-3.5 h-3.5 text-accent-cyan" />
                     Orçar {item.title.split(" ")[0]} no WhatsApp
                   </a>
                 </div>

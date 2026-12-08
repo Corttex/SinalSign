@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { OFFICIAL_SERVICES_18, OfficialServiceCategory, SERVICE_PILLAR_LINKS } from "@/lib/officialServicesData";
-import { ArrowUpRight, PhoneCall, Sparkles, Images, X, ChevronLeft, ChevronRight, CheckCircle2, FileText } from "lucide-react";
+import { ArrowUpRight, PhoneCall, Images, X, ChevronLeft, ChevronRight, CheckCircle2, FileText } from "lucide-react";
 
 export function OfficialServicesBannerGrid() {
   const [selectedService, setSelectedService] = useState<OfficialServiceCategory | null>(null);
@@ -34,9 +35,9 @@ export function OfficialServicesBannerGrid() {
       {/* Topo da Seção de Serviços */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-3 sm:pb-4 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold mb-2 border border-[#85BCD7]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
-            <span>CATÁLOGO &amp; PORTFÓLIO REAL • 18 CATEGORIAS E 146 OBRAS NO DF</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-accent-cyan font-sans font-medium tracking-wide mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#85BCD7] shrink-0" />
+            <span>Catálogo &amp; Portfólio Real • 18 Categorias e 146 Obras no DF</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight uppercase font-heading">
             Nossas Categorias de Serviços
@@ -49,26 +50,35 @@ export function OfficialServicesBannerGrid() {
         <div className="flex items-center gap-3">
           <a
             href="#simulador"
-            className="liquid-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs font-heading font-semibold text-white hover:text-[#85BCD7] flex items-center gap-2 border border-white/15 w-full sm:w-fit justify-center shrink-0"
+            className="liquid-pill px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs font-heading font-semibold text-white hover:text-accent-cyan flex items-center gap-2 border border-white/15 w-full sm:w-fit justify-center shrink-0"
           >
             Simular Medidas por m²
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#85BCD7]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-accent-cyan" />
           </a>
         </div>
       </div>
 
       {/* Grid de Banners Visuais: 18 Categorias Oficiais com Fotos Reais */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {OFFICIAL_SERVICES_18.map((item) => {
+        {OFFICIAL_SERVICES_18.map((item, idx) => {
           const waUrl = `https://wa.me/5561984853485?text=${encodeURIComponent(
             `Olá Sinal Sign! Gostaria de solicitar um orçamento para o serviço de: ${item.name}.`
           )}`;
           const pillarHref = item.pillarHref || SERVICE_PILLAR_LINKS[item.id] || "/comunicacao-visual-brasilia";
 
           return (
-            <div
+            <motion.div
               key={item.id}
-              className="group relative min-h-[330px] sm:min-h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#06070A] flex flex-col justify-between p-5 sm:p-7 transition-all duration-500 hover:border-[#85BCD7]/70 shadow-xl shadow-black/70"
+              initial={{ opacity: 0, y: 28, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.55,
+                delay: (idx % 3) * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={{ y: -5 }}
+              className="on-dark group relative min-h-[330px] sm:min-h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-canvas flex flex-col justify-between p-5 sm:p-7 transition-colors duration-500 hover:border-[#85BCD7]/70 shadow-xl shadow-black/70"
             >
               {/* Imagem Fotográfica Real de Fundo com Alta Nitidez e Zoom Suave */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -85,7 +95,7 @@ export function OfficialServicesBannerGrid() {
 
               {/* Topo do Bloco: Badge da Especialidade + Contador de Fotos Reais */}
               <div className="relative z-10 flex items-center justify-between">
-                <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
+                <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-accent-cyan backdrop-blur-md">
                   {item.badge}
                 </span>
 
@@ -95,14 +105,14 @@ export function OfficialServicesBannerGrid() {
                   title="Ver fotos reais deste serviço"
                   className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#303590] border border-white/15 hover:border-[#85BCD7]/50 flex items-center gap-1.5 text-xs font-medium text-white transition-all cursor-pointer backdrop-blur-md group-hover:scale-105"
                 >
-                  <Images className="w-3.5 h-3.5 text-[#F7E540]" />
+                  <Images className="w-3.5 h-3.5 text-accent-yellow" />
                   <span>{item.photosCount} {item.photosCount === 1 ? "foto" : "fotos"}</span>
                 </button>
               </div>
 
               {/* Base do Bloco: Título, Síntese e Botões de Ação */}
               <div className="relative z-10 space-y-3">
-                <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-[#85BCD7] transition-colors leading-snug font-heading">
+                <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-accent-cyan transition-colors leading-snug font-heading">
                   <Link href={pillarHref} className="hover:underline">
                     {item.name}
                   </Link>
@@ -120,14 +130,14 @@ export function OfficialServicesBannerGrid() {
                       onClick={() => openGallery(item)}
                       className="w-full py-2 px-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-neutral-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer backdrop-blur-md"
                     >
-                      <Images className="w-3.5 h-3.5 text-[#85BCD7] shrink-0" />
+                      <Images className="w-3.5 h-3.5 text-accent-cyan shrink-0" />
                       <span>Ver {item.photosCount} {item.photosCount === 1 ? "Obra" : "Obras"}</span>
                     </button>
 
                     {/* Link Interno SEO para a Página Pilar do Serviço */}
                     <Link
                       href={pillarHref}
-                      className="w-full py-2 px-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-[#85BCD7] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all backdrop-blur-md"
+                      className="w-full py-2 px-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/15 text-accent-cyan hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all backdrop-blur-md"
                     >
                       <FileText className="w-3.5 h-3.5 shrink-0" />
                       <span>Ficha Técnica</span>
@@ -141,20 +151,20 @@ export function OfficialServicesBannerGrid() {
                     rel="noopener noreferrer"
                     className="w-full py-2.5 rounded-xl bg-[#303590] hover:bg-[#252a75] border border-[#85BCD7]/40 text-white text-xs font-heading font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#303590]/30"
                   >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#F7E540]" />
+                    <PhoneCall className="w-3.5 h-3.5 text-accent-yellow" />
                     Orçar no WhatsApp
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
 
       {/* Modal / Carrossel em Alta Resolução de Obras Reais */}
       {selectedService && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 sm:p-6 animate-in fade-in duration-200">
-          <div className="relative w-full max-w-5xl bg-[#090B10] border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+        <div className="on-dark fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 sm:p-6 animate-in fade-in duration-200">
+          <div className="relative w-full max-w-5xl bg-surface border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
             {/* Header do Modal */}
             <div className="p-5 border-b border-white/10 flex items-center justify-between bg-black/40">
               <div className="flex items-center gap-3">
@@ -162,7 +172,7 @@ export function OfficialServicesBannerGrid() {
                 <div>
                   <h3 className="text-lg md:text-xl font-heading font-bold text-white uppercase flex items-center gap-2">
                     {selectedService.name}
-                    <span className="text-xs font-mono font-normal text-[#85BCD7] border border-[#85BCD7]/30 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-mono font-normal text-accent-cyan border border-[#85BCD7]/30 px-2 py-0.5 rounded-full">
                       {selectedService.badge}
                     </span>
                   </h3>
@@ -251,9 +261,9 @@ export function OfficialServicesBannerGrid() {
             )}
 
             {/* Rodapé do Modal com CTA Direto */}
-            <div className="p-4 bg-[#06070A] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-4 bg-canvas border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-neutral-300">
-                <CheckCircle2 className="w-4 h-4 text-[#85BCD7]" />
+                <CheckCircle2 className="w-4 h-4 text-accent-cyan" />
                 <span>Gostou de alguma dessas referências? Fabricamos com o seu logotipo e medidas exatas.</span>
               </div>
 
@@ -265,7 +275,7 @@ export function OfficialServicesBannerGrid() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#303590] hover:bg-[#252a75] border border-[#85BCD7]/40 text-white text-xs font-heading font-semibold flex items-center justify-center gap-2 transition-all shadow-lg"
               >
-                <PhoneCall className="w-4 h-4 text-[#F7E540]" />
+                <PhoneCall className="w-4 h-4 text-accent-yellow" />
                 Pedir Orçamento Deste Modelo
               </a>
             </div>

@@ -1507,64 +1507,64 @@ export function SponsoredAdsManager({
     <div className="space-y-8">
       {/* Notificação Flutuante */}
       {statusToast && (
-        <div className="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-[#303590] border border-[#85BCD7] text-white text-sm font-heading font-semibold shadow-2xl flex items-center gap-2.5 animate-in fade-in duration-200">
+        <div className="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-[#303590] border border-[#85BCD7] text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5 animate-in fade-in duration-200">
           <CheckCircle2 className="w-5 h-5 text-[#F7E540] shrink-0" />
           <span>{statusToast}</span>
         </div>
       )}
 
       {/* Navegação das 4 Abas */}
-      <div className="flex flex-wrap items-center gap-2.5 border-b border-white/10 pb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 border-b border-white/10 pb-4">
         <button
           type="button"
           onClick={() => setActiveTab("META")}
-          className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center xl:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "META"
-              ? "bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
+              ? "on-dark bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
               : "liquid-pill text-neutral-300 hover:text-white"
           }`}
         >
-          <Megaphone className="w-4 h-4 text-[#E06196]" />
-          1. Meta Ads (Peça, Reels, Feed, Status &amp; Textos)
+          <Megaphone className="w-4 h-4 text-[#E06196] shrink-0" />
+          <span>1. Meta Ads &amp; Criativos</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("GOOGLE")}
-          className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center xl:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "GOOGLE"
-              ? "bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
+              ? "on-dark bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
               : "liquid-pill text-neutral-300 hover:text-white"
           }`}
         >
-          <Search className="w-4 h-4 text-[#F7E540]" />
-          2. Criador de Campanha Google Ads
+          <Search className="w-4 h-4 text-[#F7E540] shrink-0" />
+          <span>2. Campanha Google Ads</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("DATA_AI")}
-          className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center xl:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "DATA_AI"
-              ? "bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
+              ? "on-dark bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
               : "liquid-pill text-neutral-300 hover:text-white"
           }`}
         >
-          <BarChart3 className="w-4 h-4 text-emerald-400" />
-          3. Dados Automáticos &amp; Copiloto IA (SEO / Ads)
+          <BarChart3 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>3. Dados &amp; Copiloto IA</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("CONNECTIONS")}
-          className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center xl:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "CONNECTIONS"
-              ? "bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
+              ? "on-dark bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg shadow-[#303590]/40"
               : "liquid-pill text-neutral-300 hover:text-white"
           }`}
         >
-          <KeyRound className="w-4 h-4 text-[#85BCD7]" />
-          4. Pixels, Google Analytics &amp; Chave Gemini
+          <KeyRound className="w-4 h-4 text-[#85BCD7] shrink-0" />
+          <span>4. Pixels, GA4 &amp; Gemini</span>
         </button>
       </div>
 
@@ -1575,7 +1575,7 @@ export function SponsoredAdsManager({
         <div className="space-y-8">
           {/* Bloco 1: Parâmetros da Campanha, Formato (Reels/Feed/Status/Vídeo) e Orçamento */}
           <div className="liquid-glass p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
                 <h2 className="text-xl font-bold text-white font-heading flex items-center gap-2">
                   <Target className="w-5 h-5 text-[#E06196]" />
@@ -1586,25 +1586,25 @@ export function SponsoredAdsManager({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
                 <button
                   type="button"
                   onClick={handleGenerateMetaWithAi}
                   disabled={isGeneratingAi}
-                  className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-heading font-bold flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-50 whitespace-nowrap"
                 >
                   {isGeneratingAi ? (
                     <Loader2 className="w-4 h-4 animate-spin text-[#F7E540]" />
                   ) : (
                     <Sparkles className="w-4 h-4 text-[#F7E540]" />
                   )}
-                  Gerar Textos, Roteiro &amp; Comentários Automaticamente
+                  Gerar Textos &amp; Roteiro IA
                 </button>
 
                 <button
                   type="button"
                   onClick={handleSaveMetaCampaign}
-                  className="liquid-pill px-5 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold text-emerald-300 border border-emerald-500/40 flex items-center gap-2 cursor-pointer"
+                  className="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-300 border border-emerald-500/40 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <Save className="w-4 h-4" />
                   Salvar Campanha
@@ -1615,7 +1615,7 @@ export function SponsoredAdsManager({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {/* Serviço foco */}
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                <label className="text-xs font-bold uppercase text-[#85BCD7]">
                   Serviço / Produto Foco
                 </label>
                 <select
@@ -1638,7 +1638,7 @@ export function SponsoredAdsManager({
 
               {/* Região do DF */}
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                <label className="text-xs font-bold uppercase text-[#85BCD7]">
                   Região de Segmentação (DF)
                 </label>
                 <select
@@ -1656,7 +1656,7 @@ export function SponsoredAdsManager({
 
               {/* Formato da Peça (Reels, Feed, Status/Stories, Vídeo) */}
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#E06196]">
+                <label className="text-xs font-bold uppercase text-[#E06196]">
                   Posicionamento / Tipo de Peça
                 </label>
                 <select
@@ -1681,7 +1681,7 @@ export function SponsoredAdsManager({
 
               {/* Objetivo da Campanha */}
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                <label className="text-xs font-bold uppercase text-[#F7E540]">
                   Objetivo no Gerenciador Meta
                 </label>
                 <select
@@ -1709,7 +1709,7 @@ export function SponsoredAdsManager({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-white/10 items-center">
               <div className="lg:col-span-5 grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                  <label className="text-xs font-bold uppercase text-neutral-300">
                     Orçamento Diário da Peça (R$/dia)
                   </label>
                   <input
@@ -1722,7 +1722,7 @@ export function SponsoredAdsManager({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                  <label className="text-xs font-bold uppercase text-neutral-300">
                     Duração da Campanha (Dias)
                   </label>
                   <input
@@ -1738,10 +1738,10 @@ export function SponsoredAdsManager({
 
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <span className="text-xs font-heading font-semibold uppercase text-neutral-400 block">
+                  <span className="text-xs font-semibold uppercase text-neutral-400 block">
                     Investimento Total
                   </span>
-                  <span className="text-xl font-black text-[#F7E540] font-heading">
+                  <span className="text-xl font-black text-[#F7E540]">
                     R$ {totalMetaBudget.toLocaleString("pt-BR")}
                   </span>
                   <span className="text-xs text-neutral-400 block mt-0.5">
@@ -1750,10 +1750,10 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <span className="text-xs font-heading font-semibold uppercase text-neutral-400 block">
+                  <span className="text-xs font-semibold uppercase text-neutral-400 block">
                     Alcance Diário Estimado DF
                   </span>
-                  <span className="text-xl font-black text-[#85BCD7] font-heading">
+                  <span className="text-xl font-black text-[#85BCD7]">
                     {estDailyReachMin.toLocaleString("pt-BR")} – {estDailyReachMax.toLocaleString("pt-BR")}
                   </span>
                   <span className="text-xs text-neutral-400 block mt-0.5">
@@ -1762,10 +1762,10 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <span className="text-xs font-heading font-semibold uppercase text-neutral-400 block">
+                  <span className="text-xs font-semibold uppercase text-neutral-400 block">
                     Conversas WhatsApp Previstas
                   </span>
-                  <span className="text-xl font-black text-emerald-400 font-heading">
+                  <span className="text-xl font-black text-emerald-400">
                     {estTotalWhatsappLeadsMin} a {estTotalWhatsappLeadsMax} leads
                   </span>
                   <span className="text-xs text-neutral-400 block mt-0.5">
@@ -1780,24 +1780,24 @@ export function SponsoredAdsManager({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Coluna Esquerda: Preview da Peça e Download PNG */}
             <div className="lg:col-span-5 liquid-glass p-6 space-y-4 flex flex-col items-center">
-              <div className="w-full flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 className="text-base font-bold text-white font-heading flex items-center gap-2">
+              <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/10 pb-3">
+                <h3 className="text-base font-bold text-white font-heading flex items-center gap-2 shrink-0">
                   <ImageIcon className="w-4 h-4 text-[#85BCD7]" />
-                  Criador Visual da Peça ({creativeFormatRatio})
+                  Criador Visual ({creativeFormatRatio})
                 </h3>
-                <div className="flex items-center gap-1.5">
+                <div className="grid grid-cols-3 gap-1.5 w-full sm:w-auto shrink-0">
                   {(["9:16", "4:5", "1:1"] as const).map((ratio) => (
                     <button
                       key={ratio}
                       type="button"
                       onClick={() => setCreativeFormatRatio(ratio)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-heading font-bold cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer whitespace-nowrap text-center ${
                         creativeFormatRatio === ratio
                           ? "bg-[#303590] text-white border border-[#85BCD7]"
                           : "bg-white/5 text-neutral-400 hover:text-white"
                       }`}
                     >
-                      {ratio === "9:16" ? "9:16 Reels/Status" : ratio === "4:5" ? "4:5 Feed" : "1:1 Quadrado"}
+                      {ratio === "9:16" ? "9:16 Reels" : ratio === "4:5" ? "4:5 Feed" : "1:1 Post"}
                     </button>
                   ))}
                 </div>
@@ -1815,13 +1815,13 @@ export function SponsoredAdsManager({
                 <button
                   type="button"
                   onClick={handleDownloadCreativePng}
-                  className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                  className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                 >
                   <Download className="w-4 h-4" />
                   Baixar Peça em PNG
                 </button>
 
-                <label className="w-full py-3 rounded-xl liquid-pill text-white font-heading font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                <label className="w-full py-3 rounded-xl liquid-pill text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                   <Upload className="w-4 h-4 text-[#85BCD7]" />
                   Subir Foto Própria
                   <input
@@ -1843,7 +1843,7 @@ export function SponsoredAdsManager({
               {/* Seletor de 10 Modelos Diferentes de Estilo de Arte */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-heading font-bold uppercase text-[#F7E540] flex items-center gap-1.5">
+                  <label className="text-xs font-bold uppercase text-[#F7E540] flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5" />
                     Escolher Estilo Visual da Arte (10 Modelos Exclusivos p/ Intercalar):
                   </label>
@@ -1871,8 +1871,8 @@ export function SponsoredAdsManager({
                         onClick={() => setCreativeStyle(tpl.id)}
                         className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
                           active
-                            ? "bg-[#303590]/60 border-[#F7E540] shadow-lg scale-[1.02]"
-                            : "bg-white/[0.03] border-white/10 hover:border-white/30"
+                            ? "on-dark bg-[#303590] border-[#F7E540] text-white shadow-lg scale-[1.02]"
+                            : "bg-white/[0.03] border-white/10 hover:border-[#303590]/40"
                         }`}
                       >
                         <div className="flex items-center gap-1.5">
@@ -1880,7 +1880,7 @@ export function SponsoredAdsManager({
                             className="w-2.5 h-2.5 rounded-full shrink-0"
                             style={{ backgroundColor: tpl.accent }}
                           />
-                          <span className="text-xs font-heading font-bold text-white truncate">
+                          <span className="text-xs font-bold text-white truncate">
                             {tpl.name}
                           </span>
                         </div>
@@ -1895,7 +1895,7 @@ export function SponsoredAdsManager({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                  <label className="text-xs font-bold uppercase text-[#85BCD7]">
                     Título Principal Estampado na Peça
                   </label>
                   <input
@@ -1907,7 +1907,7 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                  <label className="text-xs font-bold uppercase text-[#F7E540]">
                     Selo / Badge no Topo da Peça
                   </label>
                   <input
@@ -1920,7 +1920,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                <label className="text-xs font-bold uppercase text-neutral-300">
                   Subtítulo Técnico na Peça
                 </label>
                 <input
@@ -1934,7 +1934,7 @@ export function SponsoredAdsManager({
               {/* Galeria Completa de Fotos Reais do Próprio Site (146+ Obras .WebP) + Gerador IA */}
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
+                  <span className="text-xs font-bold uppercase text-[#85BCD7] block">
                     1. Usar Fotos Reais do Próprio Site Sinal Sign ({siteRealPortfolioPhotos.length} fotos na categoria):
                   </span>
                   <div className="flex items-center gap-2">
@@ -1989,7 +1989,7 @@ export function SponsoredAdsManager({
 
                 {/* Gerador de Imagem de Post via IA (Flux) */}
                 <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
-                  <span className="text-xs font-heading font-bold uppercase text-[#F7E540] flex items-center gap-1.5">
+                  <span className="text-xs font-bold uppercase text-[#F7E540] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     2. Ou Gerar Imagem de Fundo Inédita com IA (Flux Architectural):
                   </span>
@@ -2005,7 +2005,7 @@ export function SponsoredAdsManager({
                       type="button"
                       onClick={handleGenerateAiCreativeImage}
                       disabled={isGeneratingImage}
-                      className="px-4 py-2 rounded-xl bg-[#303590] hover:bg-[#3e44b3] border border-[#85BCD7]/50 text-white text-xs font-heading font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#303590] hover:bg-[#3e44b3] border border-[#85BCD7]/50 text-white text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                     >
                       {isGeneratingImage ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2021,7 +2021,7 @@ export function SponsoredAdsManager({
               {/* Roteiro Cena a Cena para Reels / Vídeo / Status */}
               <div className="space-y-2.5 pt-3 border-t border-white/10">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-heading font-bold uppercase text-[#E06196] flex items-center gap-1.5">
+                  <span className="text-xs font-bold uppercase text-[#E06196] flex items-center gap-1.5">
                     <Video className="w-4 h-4" />
                     Roteiro de Gravação (Para Reels, Vídeo ou Sequência de Status):
                   </span>
@@ -2051,11 +2051,11 @@ export function SponsoredAdsManager({
 
           {/* Bloco 2.5 NOVO: Estúdio de Vídeo com Áudio & Gerador Automático de Legendas Sincronizadas (Intercalar Fotos & Vídeos) */}
           <div className="liquid-glass p-6 sm:p-8 space-y-6 border border-[#85BCD7]/30">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex flex-col gap-4 border-b border-white/10 pb-5">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E06196]/20 border border-[#E06196]/40 text-xs font-heading font-bold text-[#F7E540] mb-2">
-                  <Video className="w-3.5 h-3.5" />
-                  INTERCALAR ARTES ESTÁTICAS COM VÍDEOS LEGENDADOS (REELS / STORIES / TIKTOK)
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E06196]/15 border border-[#E06196]/35 text-xs font-bold text-[#E06196] mb-2">
+                  <Video className="w-3.5 h-3.5 shrink-0" />
+                  <span>INTERCALAR ARTES ESTÁTICAS COM VÍDEOS LEGENDADOS (REELS / STORIES / TIKTOK)</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-black text-white font-heading uppercase">
                   Estúdio de Legendas Automáticas para Vídeo com Áudio
@@ -2065,14 +2065,14 @@ export function SponsoredAdsManager({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <label className="px-4 py-2.5 rounded-xl bg-[#303590] hover:bg-[#3f46b5] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer shadow-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <label className="w-full px-4 py-2.5 rounded-xl bg-[#303590] hover:bg-[#3f46b5] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg whitespace-nowrap">
                   {isTranscribingVideo ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#F7E540]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#F7E540] shrink-0" />
                   ) : (
-                    <Upload className="w-4 h-4 text-[#F7E540]" />
+                    <Upload className="w-4 h-4 text-[#F7E540] shrink-0" />
                   )}
-                  Subir Vídeo / Áudio (MP4, MOV, MP3)
+                  <span>Subir Vídeo / Áudio</span>
                   <input
                     type="file"
                     accept="video/*,audio/*"
@@ -2085,19 +2085,19 @@ export function SponsoredAdsManager({
                   type="button"
                   onClick={handleGenerateAiSubtitlesFromScript}
                   disabled={isTranscribingVideo}
-                  className="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold text-[#F7E540] border border-[#F7E540]/40 flex items-center gap-2 cursor-pointer"
+                  className="liquid-pill w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#F7E540] border border-[#F7E540]/40 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  Gerar Legendas Sincronizadas c/ IA
+                  <Sparkles className="w-4 h-4 shrink-0" />
+                  <span>Gerar Legendas c/ IA</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleDownloadSrtFile}
-                  className="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  <Download className="w-4 h-4" />
-                  Baixar Legenda (.SRT)
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>Baixar Legenda (.SRT)</span>
                 </button>
               </div>
             </div>
@@ -2105,24 +2105,24 @@ export function SponsoredAdsManager({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Preview do Vídeo Vertical 9:16 com Legenda Dinâmica Sobreposta */}
               <div className="lg:col-span-5 flex flex-col items-center space-y-3">
-                <div className="w-full flex items-center justify-between">
-                  <span className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
-                    Preview com Legenda Dinâmica:
+                <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase text-[#85BCD7] shrink-0">
+                    Preview com Legenda:
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5">
                     {(
                       [
-                        { id: "HORMOZI_YELLOW", label: "Impacto Amarelo" },
+                        { id: "HORMOZI_YELLOW", label: "Amarelo" },
                         { id: "GLASS_CYAN", label: "Glass Ciano" },
-                        { id: "NETFLIX_CLEAN", label: "Cinema Clean" },
-                        { id: "ROYAL_BADGE", label: "Sinal Sign Royal" },
+                        { id: "NETFLIX_CLEAN", label: "Cinema" },
+                        { id: "ROYAL_BADGE", label: "Royal" },
                       ] as const
                     ).map((st) => (
                       <button
                         key={st.id}
                         type="button"
                         onClick={() => setSubtitleStyle(st.id)}
-                        className={`px-2 py-1 rounded-lg text-[10px] font-heading font-bold cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer whitespace-nowrap ${
                           subtitleStyle === st.id
                             ? "bg-[#F7E540] text-black"
                             : "bg-white/10 text-neutral-300 hover:text-white"
@@ -2134,7 +2134,7 @@ export function SponsoredAdsManager({
                   </div>
                 </div>
 
-                <div className="relative w-full max-w-[280px] aspect-[9/16] rounded-2xl overflow-hidden bg-black border-2 border-white/15 shadow-2xl flex items-center justify-center">
+                <div className="on-dark relative w-full max-w-[280px] aspect-[9/16] rounded-2xl overflow-hidden bg-black border-2 border-white/15 shadow-2xl flex items-center justify-center">
                   {uploadedVideoUrl ? (
                     <video
                       ref={videoPreviewRef}
@@ -2161,8 +2161,8 @@ export function SponsoredAdsManager({
 
                   {/* Topo Identidade Sinal Sign no Vídeo */}
                   <div className="absolute top-3 inset-x-3 flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#303590]/85 border border-[#85BCD7]/40 pointer-events-none">
-                    <span className="text-[11px] font-heading font-black text-white">SINAL SIGN</span>
-                    <span className="text-[10px] font-heading font-bold text-[#F7E540]">
+                    <span className="text-[11px] font-black text-white">SINAL SIGN</span>
+                    <span className="text-[10px] font-bold text-[#F7E540]">
                       (61) 98485-3485
                     </span>
                   </div>
@@ -2173,7 +2173,7 @@ export function SponsoredAdsManager({
                       <div
                         className={`px-3.5 py-2.5 rounded-xl text-center transition-all shadow-2xl ${
                           subtitleStyle === "HORMOZI_YELLOW"
-                            ? "bg-black/90 border-2 border-[#F7E540] text-[#F7E540] font-heading font-black uppercase text-sm tracking-wide"
+                            ? "bg-black/90 border-2 border-[#F7E540] text-[#F7E540] font-black uppercase text-sm tracking-wide"
                             : subtitleStyle === "GLASS_CYAN"
                             ? "bg-[#06070A]/85 backdrop-blur-md border border-[#85BCD7] text-white font-heading font-bold text-sm"
                             : subtitleStyle === "ROYAL_BADGE"
@@ -2188,7 +2188,7 @@ export function SponsoredAdsManager({
                 </div>
 
                 {uploadedVideoName && (
-                  <span className="text-xs text-emerald-400 font-mono">
+                  <span className="text-xs text-emerald-400 tabular-nums">
                     Vídeo carregado: {uploadedVideoName}
                   </span>
                 )}
@@ -2197,7 +2197,7 @@ export function SponsoredAdsManager({
               {/* Editor de Blocos de Legenda com Timestamps (Start / End / Texto) */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                  <span className="text-xs font-bold uppercase text-[#F7E540]">
                     Blocos de Legenda Sincronizados ({subtitleCues.length} cenas — clique para editar ou testar no vídeo):
                   </span>
                   <div className="flex items-center gap-2">
@@ -2259,7 +2259,7 @@ export function SponsoredAdsManager({
                         }`}
                       >
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-xs font-mono font-bold text-[#F7E540] w-6">
+                          <span className="text-xs tabular-nums font-bold text-[#F7E540] w-6">
                             #{idx + 1}
                           </span>
                           <input
@@ -2271,7 +2271,7 @@ export function SponsoredAdsManager({
                               next[idx] = { ...cue, start: Number(e.target.value) || 0 };
                               setSubtitleCues(next);
                             }}
-                            className="w-16 bg-black/50 border border-white/15 rounded-lg px-2 py-1 text-xs font-mono text-[#85BCD7]"
+                            className="w-16 bg-black/50 border border-white/15 rounded-lg px-2 py-1 text-xs tabular-nums text-[#85BCD7]"
                             title="Início (segundos)"
                           />
                           <span className="text-xs text-neutral-500">→</span>
@@ -2284,10 +2284,10 @@ export function SponsoredAdsManager({
                               next[idx] = { ...cue, end: Number(e.target.value) || 0 };
                               setSubtitleCues(next);
                             }}
-                            className="w-16 bg-black/50 border border-white/15 rounded-lg px-2 py-1 text-xs font-mono text-[#85BCD7]"
+                            className="w-16 bg-black/50 border border-white/15 rounded-lg px-2 py-1 text-xs tabular-nums text-[#85BCD7]"
                             title="Fim (segundos)"
                           />
-                          <span className="text-[11px] text-neutral-400 font-mono">s</span>
+                          <span className="text-[11px] text-neutral-400 tabular-nums">s</span>
                         </div>
 
                         <input
@@ -2318,7 +2318,7 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#303590]/20 border border-[#85BCD7]/30 text-xs text-neutral-200 space-y-1">
-                  <strong className="text-[#F7E540] block font-heading">
+                  <strong className="text-[#F7E540] block">
                     💡 Estratégia Recomendada para Intercalar Anúncios da Sinal Sign:
                   </strong>
                   <p>
@@ -2339,7 +2339,7 @@ export function SponsoredAdsManager({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                  <label className="text-xs font-bold uppercase text-[#85BCD7]">
                     Título do Anúncio (Ao lado do botão WhatsApp)
                   </label>
                   <div className="flex gap-2">
@@ -2360,7 +2360,7 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                  <label className="text-xs font-bold uppercase text-neutral-300">
                     Descrição Curta do Link
                   </label>
                   <div className="flex gap-2">
@@ -2385,7 +2385,7 @@ export function SponsoredAdsManager({
                 {primaryTexts.map((txt, idx) => (
                   <div key={idx} className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                      <span className="text-xs font-bold uppercase text-[#F7E540]">
                         Opção de Legenda {idx + 1}{" "}
                         {idx === 0
                           ? "(Foco Autoridade & Fábrica Própria)"
@@ -2434,7 +2434,7 @@ export function SponsoredAdsManager({
               {/* 1º Comentário Fixado */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-heading font-bold uppercase text-emerald-400">
+                  <span className="text-xs font-bold uppercase text-emerald-400">
                     1º Comentário Estratégico (Fixar no Post / Reels)
                   </span>
                   <button
@@ -2456,7 +2456,7 @@ export function SponsoredAdsManager({
 
               {/* Respostas Prontas para Comentários */}
               <div className="space-y-3">
-                <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
+                <span className="text-xs font-bold uppercase text-[#85BCD7] block">
                   Scripts de Resposta para Comentários no Patrocinado:
                 </span>
                 {commentReplies.map((item, idx) => (
@@ -2465,7 +2465,7 @@ export function SponsoredAdsManager({
                     className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-bold text-[#F7E540]">
+                      <span className="text-xs font-bold text-[#F7E540]">
                         Quando comentarem: &ldquo;{item.trigger}&rdquo;
                       </span>
                       <button
@@ -2486,7 +2486,7 @@ export function SponsoredAdsManager({
 
               {/* Segmentação recomendada no Gerenciador */}
               <div className="p-4 rounded-2xl bg-[#303590]/25 border border-[#85BCD7]/30 space-y-1.5">
-                <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
+                <span className="text-xs font-bold uppercase text-[#85BCD7] block">
                   Público Recomendado no Gerenciador de Anúncios:
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-200 font-sans leading-relaxed">
@@ -2505,7 +2505,7 @@ export function SponsoredAdsManager({
               {metaCampaigns.map((c) => (
                 <div key={c.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-sm font-bold text-white font-heading">{c.name}</div>
+                    <div className="text-sm font-bold text-white">{c.name}</div>
                     <div className="text-xs text-neutral-400 font-sans">
                       Formato: <strong className="text-[#85BCD7]">{c.placement}</strong> • Região: {c.regionFocus} • Orçamento: R$ {c.dailyBudgetBrl}/dia ({c.durationDays} dias = R$ {c.totalBudgetBrl})
                     </div>
@@ -2558,7 +2558,7 @@ export function SponsoredAdsManager({
       {activeTab === "GOOGLE" && (
         <div className="space-y-8">
           <div className="liquid-glass p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+            <div className="flex flex-col gap-4 pb-4 border-b border-white/10">
               <div>
                 <h2 className="text-xl font-bold text-white font-heading flex items-center gap-2">
                   <Search className="w-5 h-5 text-[#F7E540]" />
@@ -2569,34 +2569,34 @@ export function SponsoredAdsManager({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   type="button"
                   onClick={handleGenerateGoogleWithAi}
                   disabled={isGeneratingAi}
-                  className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-heading font-bold flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-50 whitespace-nowrap"
                 >
                   {isGeneratingAi ? (
                     <Loader2 className="w-4 h-4 animate-spin text-[#F7E540]" />
                   ) : (
                     <Sparkles className="w-4 h-4 text-[#F7E540]" />
                   )}
-                  Gerar Campanha para Este Serviço
+                  Gerar Campanha IA
                 </button>
 
                 <button
                   type="button"
                   onClick={handleExportGoogleCampaignTxt}
-                  className="liquid-pill px-4 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold text-[#85BCD7] flex items-center gap-2 cursor-pointer"
+                  className="liquid-pill w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#85BCD7] flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-4 h-4" />
-                  Baixar Ficha Completa (.TXT)
+                  Baixar Ficha (.TXT)
                 </button>
 
                 <button
                   type="button"
                   onClick={handleSaveGoogleCampaign}
-                  className="liquid-pill px-5 py-3 rounded-xl text-xs sm:text-sm font-heading font-bold text-emerald-300 border border-emerald-500/40 flex items-center gap-2 cursor-pointer"
+                  className="liquid-pill w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-300 border border-emerald-500/40 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <Save className="w-4 h-4" />
                   Salvar Campanha
@@ -2607,7 +2607,7 @@ export function SponsoredAdsManager({
             {/* Passo 1 do Google Ads: Configurações da Campanha */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                <label className="text-xs font-bold uppercase text-[#85BCD7]">
                   Serviço / Grupo de Anúncios
                 </label>
                 <select
@@ -2624,7 +2624,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                <label className="text-xs font-bold uppercase text-[#85BCD7]">
                   Página de Destino (URL Final de Alta Conversão)
                 </label>
                 <select
@@ -2641,7 +2641,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                <label className="text-xs font-bold uppercase text-[#F7E540]">
                   Orçamento Diário Google (R$/dia)
                 </label>
                 <input
@@ -2654,7 +2654,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                <label className="text-xs font-bold uppercase text-neutral-300">
                   Estratégia de Lance Recomendada
                 </label>
                 <input
@@ -2669,19 +2669,19 @@ export function SponsoredAdsManager({
             {/* Checklist Rápido de Configuração Obrigatória no Google Ads */}
             <div className="p-4 rounded-2xl bg-[#303590]/25 border border-[#85BCD7]/30 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs sm:text-sm text-neutral-200">
               <div>
-                <strong className="text-[#F7E540] block font-heading">1. Redes:</strong>
+                <strong className="text-[#F7E540] block">1. Redes:</strong>
                 Marcar APENAS &ldquo;Rede de Pesquisa&rdquo; (desmarcar Parcerias de Pesquisa e Rede de Display).
               </div>
               <div>
-                <strong className="text-[#F7E540] block font-heading">2. Locais (DF):</strong>
+                <strong className="text-[#F7E540] block">2. Locais (DF):</strong>
                 Brasília / DF → Opções de local: marcar &ldquo;Presença: pessoas que estão na sua região&rdquo;.
               </div>
               <div>
-                <strong className="text-[#F7E540] block font-heading">3. Programação:</strong>
+                <strong className="text-[#F7E540] block">3. Programação:</strong>
                 Segunda a Sábado das 07:00 às 22:00 (horário comercial de maior decisão B2B).
               </div>
               <div>
-                <strong className="text-[#F7E540] block font-heading">4. URL Final:</strong>
+                <strong className="text-[#F7E540] block">4. URL Final:</strong>
                 <span className="text-[#85BCD7] break-all">{googleLandingUrl}</span>
               </div>
             </div>
@@ -2707,7 +2707,7 @@ export function SponsoredAdsManager({
                 rows={9}
                 value={keywordsExactText}
                 onChange={(e) => setKeywordsExactText(e.target.value)}
-                className="w-full bg-black/40 border border-white/15 rounded-xl p-3.5 text-sm text-neutral-200 font-mono"
+                className="w-full bg-black/40 border border-white/15 rounded-xl p-3.5 text-sm text-neutral-200 tabular-nums"
               />
             </div>
 
@@ -2729,7 +2729,7 @@ export function SponsoredAdsManager({
                 rows={9}
                 value={keywordsPhraseText}
                 onChange={(e) => setKeywordsPhraseText(e.target.value)}
-                className="w-full bg-black/40 border border-white/15 rounded-xl p-3.5 text-sm text-neutral-200 font-mono"
+                className="w-full bg-black/40 border border-white/15 rounded-xl p-3.5 text-sm text-neutral-200 tabular-nums"
               />
             </div>
 
@@ -2751,7 +2751,7 @@ export function SponsoredAdsManager({
                 rows={9}
                 value={negativeKeywordsText}
                 onChange={(e) => setNegativeKeywordsText(e.target.value)}
-                className="w-full bg-black/40 border border-white/15 rounded-xl p-3.5 text-sm text-neutral-200 font-mono"
+                className="w-full bg-black/40 border border-white/15 rounded-xl p-3.5 text-sm text-neutral-200 tabular-nums"
               />
             </div>
           </div>
@@ -2784,7 +2784,7 @@ export function SponsoredAdsManager({
                   const over = h.length > 30;
                   return (
                     <div key={idx} className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-neutral-400 w-6">#{idx + 1}</span>
+                      <span className="text-xs tabular-nums text-neutral-400 w-6">#{idx + 1}</span>
                       <input
                         type="text"
                         value={h}
@@ -2798,7 +2798,7 @@ export function SponsoredAdsManager({
                         }`}
                       />
                       <span
-                        className={`text-xs font-mono w-11 text-right ${
+                        className={`text-xs tabular-nums w-11 text-right ${
                           over ? "text-rose-400 font-bold" : "text-neutral-400"
                         }`}
                       >
@@ -2832,7 +2832,7 @@ export function SponsoredAdsManager({
                   return (
                     <div key={idx} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-heading font-semibold text-neutral-300">
+                        <span className="font-semibold text-neutral-300">
                           Descrição {idx + 1}
                         </span>
                         <span className={over ? "text-rose-400 font-bold" : "text-neutral-400"}>
@@ -2858,7 +2858,7 @@ export function SponsoredAdsManager({
 
               <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
                 <div>
-                  <label className="text-xs font-heading font-bold uppercase text-[#85BCD7] block mb-1">
+                  <label className="text-xs font-bold uppercase text-[#85BCD7] block mb-1">
                     Caminho 1 (15 chars)
                   </label>
                   <input
@@ -2870,7 +2870,7 @@ export function SponsoredAdsManager({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-heading font-bold uppercase text-[#85BCD7] block mb-1">
+                  <label className="text-xs font-bold uppercase text-[#85BCD7] block mb-1">
                     Caminho 2 (15 chars)
                   </label>
                   <input
@@ -2884,7 +2884,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#F7E540] block">
+                <label className="text-xs font-bold uppercase text-[#F7E540] block">
                   Frases de Destaque (Callouts)
                 </label>
                 <input
@@ -2896,7 +2896,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-emerald-400 block">
+                <label className="text-xs font-bold uppercase text-emerald-400 block">
                   Snippets Estruturados (Tipos de Serviço)
                 </label>
                 <input
@@ -2919,10 +2919,10 @@ export function SponsoredAdsManager({
           {/* Métricas Reais Captadas Automaticamente pelo Portal Sinal Sign */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="liquid-glass p-5 space-y-1">
-              <span className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+              <span className="text-xs font-bold uppercase text-[#85BCD7]">
                 Cliques no WhatsApp (Rastreados no Site)
               </span>
-              <div className="text-3xl font-black text-white font-heading">
+              <div className="text-3xl font-black text-white">
                 {initialData.internalMetrics.whatsappClicks}
               </div>
               <span className="text-xs text-neutral-400">
@@ -2931,10 +2931,10 @@ export function SponsoredAdsManager({
             </div>
 
             <div className="liquid-glass p-5 space-y-1">
-              <span className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+              <span className="text-xs font-bold uppercase text-[#F7E540]">
                 Conversas no Chat Online IA
               </span>
-              <div className="text-3xl font-black text-white font-heading">
+              <div className="text-3xl font-black text-white">
                 {initialData.internalMetrics.dbConversations}
               </div>
               <span className="text-xs text-neutral-400">
@@ -2943,10 +2943,10 @@ export function SponsoredAdsManager({
             </div>
 
             <div className="liquid-glass p-5 space-y-1">
-              <span className="text-xs font-heading font-bold uppercase text-emerald-400">
+              <span className="text-xs font-bold uppercase text-emerald-400">
                 Leads Cadastrados no Banco
               </span>
-              <div className="text-3xl font-black text-white font-heading">
+              <div className="text-3xl font-black text-white">
                 {initialData.internalMetrics.dbLeadsTotal}
               </div>
               <span className="text-xs text-neutral-400">
@@ -2955,14 +2955,14 @@ export function SponsoredAdsManager({
             </div>
 
             <div className="liquid-glass p-5 space-y-2 flex flex-col justify-between">
-              <span className="text-xs font-heading font-bold uppercase text-[#E06196]">
+              <span className="text-xs font-bold uppercase text-[#E06196]">
                 Sincronização Automática Meta Ads
               </span>
               <button
                 type="button"
                 onClick={handleSyncMetaApi}
                 disabled={isSyncingMeta}
-                className="w-full py-2.5 rounded-xl bg-[#303590] hover:bg-[#252a75] border border-[#85BCD7]/50 text-white text-xs font-heading font-bold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#303590] hover:bg-[#252a75] border border-[#85BCD7]/50 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSyncingMeta ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -2989,7 +2989,7 @@ export function SponsoredAdsManager({
               </p>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                <label className="text-xs font-bold uppercase text-[#85BCD7]">
                   Período / Canal Analisado
                 </label>
                 <input
@@ -3002,7 +3002,7 @@ export function SponsoredAdsManager({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     Impressões
                   </label>
                   <input
@@ -3014,7 +3014,7 @@ export function SponsoredAdsManager({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     Alcance
                   </label>
                   <input
@@ -3026,7 +3026,7 @@ export function SponsoredAdsManager({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     Cliques no Link
                   </label>
                   <input
@@ -3038,7 +3038,7 @@ export function SponsoredAdsManager({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     Conversas WhatsApp / Leads
                   </label>
                   <input
@@ -3052,7 +3052,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div>
-                <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                <label className="text-xs font-semibold text-neutral-300 block mb-1">
                   Valor Investido no Período (R$)
                 </label>
                 <input
@@ -3066,7 +3066,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div>
-                <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                <label className="text-xs font-semibold text-neutral-300 block mb-1">
                   Observações das Redes (@sinal_sign / /sinalsign22) para o Diagnóstico:
                 </label>
                 <textarea
@@ -3078,12 +3078,12 @@ export function SponsoredAdsManager({
                 />
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 <button
                   type="submit"
-                  className="liquid-pill px-4 py-2.5 rounded-xl text-xs font-heading font-bold text-white flex items-center gap-2 cursor-pointer"
+                  className="liquid-pill w-full px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  <Plus className="w-4 h-4 text-emerald-400" />
+                  <Plus className="w-4 h-4 text-emerald-400 shrink-0" />
                   Registrar Métricas
                 </button>
 
@@ -3091,14 +3091,14 @@ export function SponsoredAdsManager({
                   type="button"
                   onClick={handleRunAiAudit}
                   disabled={isGeneratingAi}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs font-heading font-bold flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   {isGeneratingAi ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                   ) : (
-                    <Bot className="w-4 h-4 text-[#F7E540]" />
+                    <Bot className="w-4 h-4 text-[#F7E540] shrink-0" />
                   )}
-                  Gerar Diagnóstico SEO + Ads + Legenda Ideal
+                  Gerar Diagnóstico IA
                 </button>
               </div>
             </form>
@@ -3110,7 +3110,7 @@ export function SponsoredAdsManager({
                   <Sparkles className="w-5 h-5 text-[#F7E540]" />
                   Plano de Ação: Melhor SEO, Melhor Peça &amp; Legenda Alinhada ao Site
                 </h3>
-                <span className="text-xs font-heading font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#85BCD7]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#85BCD7]">
                   {integrations.hasGeminiApiKey ? "Gemini IA Conectado" : "Motor Especialista Ativo"}
                 </span>
               </div>
@@ -3118,7 +3118,7 @@ export function SponsoredAdsManager({
               {aiAuditResult ? (
                 <div className="space-y-4 text-sm text-neutral-200 font-sans">
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
-                    <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
+                    <span className="text-xs font-bold uppercase text-[#85BCD7] block">
                       1. O Que Fazer para o Melhor SEO &amp; Pesquisa Orgânica no DF:
                     </span>
                     <ul className="space-y-1.5 list-disc pl-5">
@@ -3129,21 +3129,21 @@ export function SponsoredAdsManager({
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
-                    <span className="text-xs font-heading font-bold uppercase text-[#E06196] block">
+                    <span className="text-xs font-bold uppercase text-[#E06196] block">
                       2. Melhor Tipo de Peça para Patrocinado Agora:
                     </span>
                     <p className="leading-relaxed">{aiAuditResult.bestCreativeFormat}</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
-                    <span className="text-xs font-heading font-bold uppercase text-[#F7E540] block">
+                    <span className="text-xs font-bold uppercase text-[#F7E540] block">
                       3. Tipo de Legenda que Mais se Adequa ao Site no Momento Atual:
                     </span>
                     <p className="leading-relaxed">{aiAuditResult.captionAlignment}</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
-                    <span className="text-xs font-heading font-bold uppercase text-emerald-400 block">
+                    <span className="text-xs font-bold uppercase text-emerald-400 block">
                       4. Divisão Recomendada de Orçamento (Meta Ads × Google Ads):
                     </span>
                     <p className="leading-relaxed">{aiAuditResult.budgetRecommendation}</p>
@@ -3151,7 +3151,7 @@ export function SponsoredAdsManager({
 
                   <div className="p-4 rounded-2xl bg-[#303590]/30 border border-[#85BCD7]/40 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-bold uppercase text-white">
+                      <span className="text-xs font-bold uppercase text-white">
                         Legenda Pronta para Patrocinar Agora:
                       </span>
                       <button
@@ -3179,7 +3179,7 @@ export function SponsoredAdsManager({
               {/* Histórico de Snapshots de Campanhas */}
               {snapshots.length > 0 && (
                 <div className="pt-4 border-t border-white/10 space-y-2">
-                  <span className="text-xs font-heading font-bold uppercase text-neutral-400 block">
+                  <span className="text-xs font-bold uppercase text-neutral-400 block">
                     Histórico de Análises Sincronizadas ({snapshots.length})
                   </span>
                   <div className="space-y-2">
@@ -3189,12 +3189,12 @@ export function SponsoredAdsManager({
                         className="p-3 rounded-xl bg-white/[0.02] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs"
                       >
                         <div>
-                          <strong className="text-white font-heading">{s.periodLabel}</strong>
+                          <strong className="text-white">{s.periodLabel}</strong>
                           <span className="text-neutral-400 ml-2">
                             Impressões: {s.impressions.toLocaleString("pt-BR")} • Cliques: {s.clicks} (CTR {s.ctrPercent}%) • WhatsApp/Leads: {s.whatsappConversations}
                           </span>
                         </div>
-                        <span className="font-heading font-bold text-[#F7E540]">
+                        <span className="font-bold text-[#F7E540]">
                           Gasto: R$ {s.spendBrl.toLocaleString("pt-BR")} (R$ {s.costPerResultBrl}/lead)
                         </span>
                       </div>
@@ -3226,7 +3226,7 @@ export function SponsoredAdsManager({
             <button
               type="submit"
               disabled={isSavingConnections}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-sm font-heading font-bold flex items-center gap-2 cursor-pointer shrink-0"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-sm font-bold flex items-center gap-2 cursor-pointer shrink-0"
             >
               {isSavingConnections ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -3245,7 +3245,7 @@ export function SponsoredAdsManager({
               </h3>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                <label className="text-xs font-semibold text-neutral-300 block">
                   Meta Pixel ID
                 </label>
                 <input
@@ -3258,7 +3258,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                <label className="text-xs font-semibold text-neutral-300 block">
                   Token da API de Conversões (Meta CAPI Server-Side — Visível para edição)
                 </label>
                 <input
@@ -3266,12 +3266,12 @@ export function SponsoredAdsManager({
                   value={formCapiToken}
                   onChange={(e) => setFormCapiToken(e.target.value)}
                   placeholder="Cole o token EAAB..."
-                  className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white"
+                  className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm tabular-nums text-white"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                <label className="text-xs font-semibold text-neutral-300 block">
                   ID da Conta de Anúncios (Para puxar dados automáticos)
                 </label>
                 <input
@@ -3284,7 +3284,7 @@ export function SponsoredAdsManager({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                <label className="text-xs font-semibold text-neutral-300 block">
                   Token de Leitura Meta Marketing API (ads_read — Visível para edição)
                 </label>
                 <input
@@ -3292,7 +3292,7 @@ export function SponsoredAdsManager({
                   value={formMetaMarketingToken}
                   onChange={(e) => setFormMetaMarketingToken(e.target.value)}
                   placeholder="Cole o token com permissão ads_read..."
-                  className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white"
+                  className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm tabular-nums text-white"
                 />
               </div>
             </div>
@@ -3305,7 +3305,7 @@ export function SponsoredAdsManager({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                  <label className="text-xs font-semibold text-neutral-300 block">
                     Google Ads ID (AW-XXXX)
                   </label>
                   <input
@@ -3318,7 +3318,7 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                  <label className="text-xs font-semibold text-neutral-300 block">
                     Rótulo de Conversão Google Ads
                   </label>
                   <input
@@ -3333,7 +3333,7 @@ export function SponsoredAdsManager({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                  <label className="text-xs font-semibold text-neutral-300 block">
                     Google Analytics 4 (G-XXXX)
                   </label>
                   <input
@@ -3346,7 +3346,7 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block">
+                  <label className="text-xs font-semibold text-neutral-300 block">
                     Google Tag Manager (GTM-XXXX)
                   </label>
                   <input
@@ -3366,7 +3366,7 @@ export function SponsoredAdsManager({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-heading font-bold text-emerald-400 block mb-1">
+                    <label className="text-xs font-bold text-emerald-400 block mb-1">
                       Provedor de IA Principal
                     </label>
                     <select
@@ -3390,7 +3390,7 @@ export function SponsoredAdsManager({
                   </div>
 
                   <div>
-                    <label className="text-xs font-heading font-bold text-emerald-400 block mb-1">
+                    <label className="text-xs font-bold text-emerald-400 block mb-1">
                       Modelo Principal (Groq / LLM)
                     </label>
                     <select
@@ -3412,89 +3412,89 @@ export function SponsoredAdsManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-heading font-bold text-emerald-400 block mb-1">
+                  <label className="text-xs font-bold text-emerald-400 block mb-1">
                     GROQ_API_KEY (Testada e Ativa ✅ — Usada em Patrocinados e SEO)
                   </label>
                   <input
                     type="text"
                     value={formGroqKey}
                     onChange={(e) => setFormGroqKey(e.target.value)}
-                    className="w-full bg-black/40 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono text-emerald-200"
+                    className="w-full bg-black/40 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs sm:text-sm tabular-nums text-emerald-200"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-heading font-bold text-[#85BCD7] block mb-1">
+                  <label className="text-xs font-bold text-[#85BCD7] block mb-1">
                     HUGGINGFACE_API_KEY (Testada e Ativa ✅ — Conta Corttex / Imagens IA)
                   </label>
                   <input
                     type="text"
                     value={formHuggingfaceKey}
                     onChange={(e) => setFormHuggingfaceKey(e.target.value)}
-                    className="w-full bg-black/40 border border-[#85BCD7]/40 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono text-neutral-200"
+                    className="w-full bg-black/40 border border-[#85BCD7]/40 rounded-xl px-3.5 py-2 text-xs sm:text-sm tabular-nums text-neutral-200"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     GOOGLE_API_KEY / GEMINI_API_KEY (Trocar por chave AIzaSy... do Google AI Studio se desejar usar Gemini)
                   </label>
                   <input
                     type="text"
                     value={formGeminiKey}
                     onChange={(e) => setFormGeminiKey(e.target.value)}
-                    className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono text-neutral-200"
+                    className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm tabular-nums text-neutral-200"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                    <label className="text-xs font-semibold text-neutral-300 block mb-1">
                       OPENROUTER_API_KEY
                     </label>
                     <input
                       type="text"
                       value={formOpenrouterKey}
                       onChange={(e) => setFormOpenrouterKey(e.target.value)}
-                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs font-mono text-neutral-200"
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs tabular-nums text-neutral-200"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                    <label className="text-xs font-semibold text-neutral-300 block mb-1">
                       ANTHROPIC_API_KEY
                     </label>
                     <input
                       type="text"
                       value={formAnthropicKey}
                       onChange={(e) => setFormAnthropicKey(e.target.value)}
-                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs font-mono text-neutral-200"
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs tabular-nums text-neutral-200"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                    <label className="text-xs font-semibold text-neutral-300 block mb-1">
                       FLATKEY_API_KEY
                     </label>
                     <input
                       type="text"
                       value={formFlatkeyKey}
                       onChange={(e) => setFormFlatkeyKey(e.target.value)}
-                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs font-mono text-neutral-200"
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs tabular-nums text-neutral-200"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                    <label className="text-xs font-semibold text-neutral-300 block mb-1">
                       QWEN_API_KEY
                     </label>
                     <input
                       type="text"
                       value={formQwenKey}
                       onChange={(e) => setFormQwenKey(e.target.value)}
-                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs font-mono text-neutral-200"
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-xs tabular-nums text-neutral-200"
                     />
                   </div>
                 </div>

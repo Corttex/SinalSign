@@ -138,7 +138,7 @@ export function GoogleReviewsCarousel() {
       {/* Cabeçalho de Autoridade e Prova Social Google */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-3 sm:pb-4 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold mb-2 border border-[#85BCD7]/30">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-accent-cyan font-heading font-semibold mb-2 border border-[#85BCD7]/30">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>REPUTAÇÃO VERIFICADA NO GOOGLE • NOTA 4.9 DE SATISFAÇÃO</span>
           </div>
@@ -158,7 +158,7 @@ export function GoogleReviewsCarousel() {
           className="liquid-glass px-4 py-3 sm:px-6 sm:py-4 flex items-center gap-3 sm:gap-4 border border-white/15 hover:border-[#85BCD7]/60 transition-all group shrink-0 shadow-xl shadow-black/40 rounded-xl sm:rounded-2xl w-fit"
         >
           {/* Logo Oficial Colorida do Google */}
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white flex items-center justify-center p-2 shadow-md shrink-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#fff] flex items-center justify-center p-2 shadow-md shrink-0">
             <svg viewBox="0 0 24 24" className="w-6 h-6 sm:w-7 sm:h-7">
               <path
                 fill="#4285F4"
@@ -182,13 +182,13 @@ export function GoogleReviewsCarousel() {
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="text-xl sm:text-2xl font-black text-white font-heading">4.9</span>
-              <div className="flex items-center text-[#F7E540]">
+              <div className="flex items-center text-accent-yellow">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#F7E540]" />
                 ))}
               </div>
             </div>
-            <span className="text-xs sm:text-xs text-neutral-300 font-sans flex items-center gap-1 group-hover:text-[#85BCD7] transition-colors">
+            <span className="text-xs sm:text-xs text-neutral-300 font-sans flex items-center gap-1 group-hover:text-accent-cyan transition-colors">
               Ver avaliações no Google <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </span>
           </div>
@@ -206,7 +206,7 @@ export function GoogleReviewsCarousel() {
               {/* Topo do Card: Estrelas + Badge de Serviço */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center text-[#F7E540] gap-0.5">
+                  <div className="flex items-center text-accent-yellow gap-0.5">
                     {[...Array(rev.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-[#F7E540]" />
                     ))}
@@ -217,7 +217,7 @@ export function GoogleReviewsCarousel() {
                   </span>
                 </div>
 
-                <span className="inline-block text-xs font-heading font-semibold text-[#85BCD7] bg-[#303590]/30 border border-[#85BCD7]/30 px-2.5 py-0.5 rounded-full">
+                <span className="inline-block text-xs font-heading font-semibold text-accent-cyan bg-[#303590]/30 border border-[#85BCD7]/30 px-2.5 py-0.5 rounded-full">
                   {rev.serviceType}
                 </span>
 

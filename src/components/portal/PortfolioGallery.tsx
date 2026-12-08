@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { CLIENT_PORTFOLIO_CASES } from "@/lib/catalogData";
 import { MediaBox } from "@/components/portal/MediaBox";
-import { ArrowUpRight, Sparkles, Images, PhoneCall, MapPin } from "lucide-react";
+import { ArrowUpRight, Images, PhoneCall, MapPin } from "lucide-react";
 
 export function PortfolioGallery() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
@@ -27,9 +28,9 @@ export function PortfolioGallery() {
     <section id="portfolio" className="space-y-6 sm:space-y-8">
       {/* Cabeçalho da Seção */}
       <div className="space-y-3 sm:space-y-4">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold border border-[#85BCD7]/30">
-          <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
-          <span>GALERIA EXECUTIVA DE CLIENTES</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-accent-cyan font-sans font-medium tracking-wide">
+          <span className="w-2 h-2 rounded-full bg-[#85BCD7] shrink-0" />
+          <span>Galeria Executiva de Clientes</span>
         </div>
         <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight uppercase font-heading">
           Obras Reais Instaladas em Brasília &amp; Entorno
@@ -58,16 +59,28 @@ export function PortfolioGallery() {
 
       {/* Grid de Blocos das Obras com o Mesmo Padrão Visual e Tipográfico das Categorias de Serviços */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {filteredCases.map((caseItem) => {
-          const waUrl = `https://wa.me/5561984853485?text=${encodeURIComponent(
-            `Olá Sinal Sign! Gostei da obra da ${caseItem.clientName} (${caseItem.projectType}) e gostaria de um orçamento similar para minha empresa.`
-          )}`;
+        <AnimatePresence mode="popLayout">
+          {filteredCases.map((caseItem, idx) => {
+            const waUrl = `https://wa.me/5561984853485?text=${encodeURIComponent(
+              `Olá Sinal Sign! Gostei da obra da ${caseItem.clientName} (${caseItem.projectType}) e gostaria de um orçamento similar para minha empresa.`
+            )}`;
 
-          return (
-            <div
-              key={caseItem.id}
-              className="group relative min-h-[310px] sm:min-h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#06070A] flex flex-col justify-between p-5 sm:p-7 transition-all duration-500 hover:border-[#85BCD7]/70 shadow-xl shadow-black/70"
-            >
+            return (
+              <motion.div
+                key={caseItem.id}
+                layout
+                initial={{ opacity: 0, y: 26, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.5,
+                  delay: (idx % 3) * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -5 }}
+                className="on-dark group relative min-h-[310px] sm:min-h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-canvas flex flex-col justify-between p-5 sm:p-7 transition-colors duration-500 hover:border-[#85BCD7]/70 shadow-xl shadow-black/70"
+              >
               {/* Imagem Fotográfica Real de Fundo com Alta Nitidez e Zoom Suave */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -83,7 +96,7 @@ export function PortfolioGallery() {
 
               {/* Topo do Bloco: Badge da Especialidade + Localização/Nicho (Idêntico ao Card de Serviços) */}
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[#85BCD7] backdrop-blur-md">
+                <span className="text-xs font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 border border-white/15 text-accent-cyan backdrop-blur-md">
                   {caseItem.cityRegion}
                 </span>
 
@@ -94,7 +107,7 @@ export function PortfolioGallery() {
 
               {/* Base do Bloco: Título, Síntese e Botão com a Mesma Tipografia e Estilo do Print 1 */}
               <div className="relative z-10 space-y-3">
-                <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-[#85BCD7] transition-colors leading-snug font-heading">
+                <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-accent-cyan transition-colors leading-snug font-heading">
                   {caseItem.clientName}
                 </h3>
 
@@ -110,14 +123,15 @@ export function PortfolioGallery() {
                     rel="noopener noreferrer"
                     className="w-full py-2.5 rounded-xl bg-[#303590] hover:bg-[#252a75] border border-[#85BCD7]/40 text-white text-xs font-heading font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#303590]/30"
                   >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#F7E540]" />
+                    <PhoneCall className="w-3.5 h-3.5 text-accent-yellow" />
                     Orçar Projeto Similar
                   </a>
                 </div>
               </div>
-            </div>
-          );
-        })}
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
       </div>
     </section>
   );

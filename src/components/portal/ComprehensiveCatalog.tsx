@@ -16,8 +16,8 @@ export function ComprehensiveCatalog() {
     <section id="solucoes" className="space-y-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#85BCD7] font-mono mb-2 border border-[#85BCD7]/30">
-            <Cpu className="w-3.5 h-3.5 text-[#F7E540]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-accent-cyan font-mono mb-2 border border-[#85BCD7]/30">
+            <Cpu className="w-3.5 h-3.5 text-accent-yellow" />
             CATÁLOGO INDUSTRIAL COMPLETO DE FABRICAÇÃO PRÓPRIA
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight font-heading uppercase">
@@ -30,10 +30,10 @@ export function ComprehensiveCatalog() {
 
         <a
           href="#simulador"
-          className="liquid-pill px-6 py-3 rounded-xl text-xs font-mono text-white hover:text-[#85BCD7] flex items-center gap-2 w-fit border border-white/15"
+          className="liquid-pill px-6 py-3 rounded-xl text-xs font-mono text-white hover:text-accent-cyan flex items-center gap-2 w-fit border border-white/15"
         >
           Calcular por m² no Simulador
-          <ArrowRight className="w-3.5 h-3.5 text-[#85BCD7]" />
+          <ArrowRight className="w-3.5 h-3.5 text-accent-cyan" />
         </a>
       </div>
 
@@ -65,7 +65,7 @@ export function ComprehensiveCatalog() {
 
               {/* Espessuras / Tamanhos disponíveis */}
               <div className="pt-2 border-t border-white/10 space-y-1">
-                <span className="text-xs font-mono text-[#85BCD7] uppercase tracking-wider block">
+                <span className="text-xs font-mono text-accent-cyan uppercase tracking-wider block">
                   Espessuras / Formatos:
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -88,7 +88,7 @@ export function ComprehensiveCatalog() {
                 <ul className="text-xs text-neutral-300 font-sans space-y-1">
                   {service.applications.slice(0, 3).map((app, i) => (
                     <li key={i} className="flex items-start gap-1.5">
-                      <Check className="w-3 h-3 text-[#F7E540] shrink-0 mt-0.5" />
+                      <Check className="w-3 h-3 text-accent-yellow shrink-0 mt-0.5" />
                       <span>{app}</span>
                     </li>
                   ))}
@@ -104,10 +104,10 @@ export function ComprehensiveCatalog() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white hover:border-[#85BCD7] hover:text-[#85BCD7] text-xs font-mono flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white hover:border-[#85BCD7] hover:text-accent-cyan text-xs font-mono flex items-center justify-center gap-1.5 transition-colors"
               >
                 Orçar {service.title.split(" ")[0]}
-                <ArrowRight className="w-3.5 h-3.5 text-[#85BCD7]" />
+                <ArrowRight className="w-3.5 h-3.5 text-accent-cyan" />
               </a>
             </div>
           </div>

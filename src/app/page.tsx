@@ -13,13 +13,12 @@ import { FinalCtaConversationSection } from "@/components/portal/FinalCtaConvers
 import { ComprehensiveFooter } from "@/components/portal/ComprehensiveFooter";
 import { SinalSignLogo } from "@/components/brand/SinalSignLogo";
 import { siteConfig } from "@/lib/seo";
-import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { HeroStagger, HeroStaggerItem, Reveal, RevealItem } from "@/components/motion/Reveal";
 import {
   ArrowUpRight,
   ShieldCheck,
   CheckCircle2,
   PhoneCall,
-  Sparkles,
   Zap,
   Box,
   Cpu,
@@ -37,47 +36,59 @@ export default function HomePage() {
       <FloatingNavbar whatsappUrl={whatsappUrl} />
 
       {/* 1 & 2. HERO FULL-WIDTH COM SLIDER DINÂMICO DE OBRAS REAIS DOS CLIENTES */}
-      <section className="relative w-full overflow-hidden border-b border-white/10 bg-[#06070A] pt-20 sm:pt-24 md:pt-28">
+      <section className="on-dark relative w-full overflow-hidden border-b border-white/10 bg-canvas pt-20 sm:pt-24 md:pt-28">
         {/* Slider de Fundo com Transição Automática Suave e Identificação dos Clientes */}
         <HeroBackgroundSlider />
 
         {/* Conteúdo Centralizado da Hero (Headline + CTAs) */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-4 sm:py-6 flex flex-col gap-8 sm:gap-12 md:gap-16">
-          {/* Bloco Hero Principal */}
-          <div className="pt-2 sm:pt-4 pb-10 sm:pb-14 md:pb-20 flex flex-col gap-6 sm:gap-8 max-w-5xl">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full liquid-pill text-xs text-[#85BCD7] w-fit font-heading font-semibold border border-[#85BCD7]/30 backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
-              <span>FABRICAÇÃO PRÓPRIA DE COMUNICAÇÃO VISUAL &amp; SINALIZAÇÃO NO DF</span>
-            </div>
+          {/* Bloco Hero Principal com entrada sequencial em cascata */}
+          <HeroStagger className="pt-2 sm:pt-4 pb-10 sm:pb-14 md:pb-20 flex flex-col gap-6 sm:gap-8 max-w-5xl">
+            <HeroStaggerItem>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-pill text-xs text-accent-cyan w-fit font-sans font-medium tracking-wide">
+                <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#85BCD7]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E06196]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F7E540]" />
+                </span>
+                <span>Fabricação Própria de Comunicação Visual &amp; Sinalização no DF</span>
+              </div>
+            </HeroStaggerItem>
 
-            {/* Headline Dinâmica em Montserrat Ultra-Bold */}
-            <TypewriterHeadline />
+            {/* Headline Dinâmica */}
+            <HeroStaggerItem>
+              <TypewriterHeadline />
+            </HeroStaggerItem>
 
-            <p className="text-sm sm:text-lg md:text-xl text-neutral-200 leading-relaxed font-sans font-normal drop-shadow-md">
-              Projetamos e fabricamos Fachadas em ACM, Letras Caixa em alto relevo, Acrílicos de 2mm a 20mm, Chapas em PS, Adesivagem de Frotas e Vitrines, Totens monumentais e Sinalização Viária. Da usinagem CNC e corte laser à instalação técnica em todo o Distrito Federal.
-            </p>
+            <HeroStaggerItem>
+              <p className="text-sm sm:text-lg md:text-xl text-neutral-200 leading-relaxed font-sans font-normal drop-shadow-md">
+                Projetamos e fabricamos Fachadas em ACM, Letras Caixa em alto relevo, Acrílicos de 2mm a 20mm, Chapas em PS, Adesivagem de Frotas e Vitrines, Totens monumentais e Sinalização Viária. Da usinagem CNC e corte laser à instalação técnica em todo o Distrito Federal.
+              </p>
+            </HeroStaggerItem>
 
             {/* CTAs em Vidro Líquido com o Azul Royal e Detalhes da Marca */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
-              <a
-                href="#simulador"
-                className="liquid-pill px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm font-semibold text-white hover:text-[#85BCD7] flex items-center justify-center gap-2.5 sm:gap-3 border border-white/25 shadow-2xl shadow-black/60 backdrop-blur-lg w-full sm:w-auto"
-              >
-                Simular Projeto Ideal
-                <ArrowUpRight className="w-4 h-4 text-[#85BCD7]" />
-              </a>
+            <HeroStaggerItem>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+                <a
+                  href="#simulador"
+                  className="liquid-pill px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm font-semibold text-white hover:text-accent-cyan flex items-center justify-center gap-2.5 sm:gap-3 border border-white/25 shadow-2xl shadow-black/60 backdrop-blur-lg w-full sm:w-auto"
+                >
+                  Simular Projeto Ideal
+                  <ArrowUpRight className="w-4 h-4 text-accent-cyan" />
+                </a>
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] text-white text-sm font-bold hover:opacity-95 transition-all flex items-center justify-center gap-2.5 sm:gap-3 border border-[#85BCD7]/40 shadow-xl shadow-[#303590]/50 w-full sm:w-auto"
-              >
-                <PhoneCall className="w-4 h-4 text-[#85BCD7]" />
-                Falar com Especialista Técnico
-              </a>
-            </div>
-          </div>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] text-white text-sm font-bold hover:opacity-95 transition-all flex items-center justify-center gap-2.5 sm:gap-3 border border-[#85BCD7]/40 shadow-xl shadow-[#303590]/50 w-full sm:w-auto"
+                >
+                  <PhoneCall className="w-4 h-4 text-accent-cyan" />
+                  Falar com Especialista Técnico
+                </a>
+              </div>
+            </HeroStaggerItem>
+          </HeroStagger>
         </div>
       </section>
 
@@ -91,25 +102,25 @@ export default function HomePage() {
             title: "Corte Laser & CNC Router",
             desc: "Usinagem milimétrica de acrílicos virgens até 20mm, chapas de PS, alumínio e inox.",
             icon: Cpu,
-            color: "text-[#85BCD7]",
+            color: "text-accent-cyan",
           },
           {
             title: "+1.500 Projetos Entregues",
             desc: "Fachadas corporativas, consultórios, sinalização predial de condomínios e vitrines.",
             icon: Box,
-            color: "text-[#E06196]",
+            color: "text-accent-pink",
           },
           {
             title: "Resistência ao Sol do DF",
             desc: "ACM com pintura PVDF e películas vinílicas com bloqueador UV contra radiação solar.",
             icon: ShieldCheck,
-            color: "text-[#F7E540]",
+            color: "text-accent-yellow",
           },
           {
             title: "Instalação Própria",
             desc: "Equipe especializada equipada para montagem em altura e fixação estrutural segura.",
             icon: Zap,
-            color: "text-[#85BCD7]",
+            color: "text-accent-cyan",
           },
         ].map((item, idx) => (
           <RevealItem key={idx} index={idx} className="h-full"><div className="liquid-glass h-full p-3.5 sm:p-6 flex flex-col justify-start gap-2.5 sm:gap-5">
@@ -161,7 +172,7 @@ export default function HomePage() {
         <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-white/10">
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2 font-heading">
-              <MapPin className="w-5 h-5 text-[#85BCD7] shrink-0" />
+              <MapPin className="w-5 h-5 text-accent-cyan shrink-0" />
               <span>Atendimento &amp; Instalação Técnica em Todo o Distrito Federal e Entorno</span>
             </h3>
             <p className="text-xs sm:text-sm text-neutral-400 font-sans mt-0.5">
@@ -198,7 +209,7 @@ export default function HomePage() {
 
         {/* Diretório Rápido de Guias e Especialidades Técnicas (100% das Páginas Pilares Conectadas) */}
         <div className="pt-4 border-t border-white/10 space-y-2.5">
-          <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#85BCD7] block">
+          <span className="text-xs font-heading font-bold uppercase tracking-wider text-accent-cyan block">
             Especialidades Técnicas &amp; Guias de Engenharia Visual no DF:
           </span>
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -224,7 +235,7 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs sm:text-sm font-sans px-3 py-1 rounded-lg bg-white/[0.02] border border-white/10 text-neutral-300 hover:text-[#85BCD7] hover:border-[#85BCD7]/50 transition-colors"
+                className="text-xs sm:text-sm font-sans px-3 py-1 rounded-lg bg-white/[0.02] border border-white/10 text-neutral-300 hover:text-accent-cyan hover:border-[#85BCD7]/50 transition-colors"
               >
                 {item.label}
               </Link>

@@ -21,9 +21,12 @@ import {
   Smartphone,
   Monitor,
   TrendingUp,
-  RotateCcw,
   RefreshCw,
   ExternalLink,
+  DollarSign,
+  AlertTriangle,
+  Lightbulb,
+  Compass,
 } from "lucide-react";
 
 export interface LeadItem {
@@ -143,11 +146,152 @@ const SPEED_DATA = {
   },
 };
 
+interface GoogleInsightsPayload {
+  connected: boolean;
+  syncedAt: string;
+  ga4Daily: Array<{
+    date: string;
+    label: string;
+    activeUsers: number;
+    sessions: number;
+    pageViews: number;
+  }>;
+  ga4Channels: Array<{
+    channel: string;
+    sessions: number;
+    users: number;
+  }>;
+  ga4Totals: {
+    activeUsers: number;
+    sessions: number;
+    pageViews: number;
+  };
+  searchConsole: {
+    clicks: number;
+    impressions: number;
+    ctr: number;
+    position: number;
+    queries: Array<{
+      query: string;
+      clicks: number;
+      impressions: number;
+      ctr: number;
+      position: number;
+    }>;
+  };
+  recommendations: Array<{
+    severity: "high" | "medium" | "tip";
+    title: string;
+    detail: string;
+  }>;
+  warnings: string[];
+}
+
+const DONUT_COLORS = ["#303590", "#85BCD7", "#10b981", "#E06196", "#F7E540", "#a855f7"];
+
+function ChannelDonutChart({
+  channels,
+}: {
+  channels: Array<{ channel: string; sessions: number; users: number }>;
+}) {
+  const total = channels.reduce((sum, c) => sum + c.sessions, 0);
+  const radius = 52;
+  const circumference = 2 * Math.PI * radius;
+  let offsetAcc = 0;
+
+  return (
+    <div className="flex flex-col sm:flex-row items-center gap-6">
+      <div className="relative w-36 h-36 shrink-0 flex items-center justify-center">
+        <svg className="w-36 h-36 -rotate-90" viewBox="0 0 132 132">
+          <circle
+            cx="66"
+            cy="66"
+            r={radius}
+            fill="none"
+            stroke="rgba(148,163,184,0.18)"
+            strokeWidth="16"
+          />
+          {total > 0 &&
+            channels.slice(0, 6).map((ch, idx) => {
+              const frac = ch.sessions / total;
+              const dash = frac * circumference;
+              const gap = circumference - dash;
+              const dashOffset = -offsetAcc;
+              offsetAcc += dash;
+              return (
+                <circle
+                  key={ch.channel}
+                  cx="66"
+                  cy="66"
+                  r={radius}
+                  fill="none"
+                  stroke={DONUT_COLORS[idx % DONUT_COLORS.length]}
+                  strokeWidth="16"
+                  strokeDasharray={`${dash} ${gap}`}
+                  strokeDashoffset={dashOffset}
+                  className="transition-all duration-700"
+                />
+              );
+            })}
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span className="text-xl font-bold tabular-nums text-white">{total}</span>
+          <span className="text-[10px] tabular-nums text-neutral-400">sessões</span>
+        </div>
+      </div>
+
+      <div className="flex-1 w-full space-y-2">
+        {channels.length > 0 ? (
+          channels.slice(0, 6).map((ch, idx) => {
+            const pct = total > 0 ? Math.round((ch.sessions / total) * 100) : 0;
+            return (
+              <div key={ch.channel} className="flex items-center justify-between text-xs gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: DONUT_COLORS[idx % DONUT_COLORS.length] }}
+                  />
+                  <span className="text-neutral-200 truncate">{ch.channel}</span>
+                </div>
+                <span className="tabular-nums text-white font-semibold shrink-0">
+                  {ch.sessions} <span className="text-neutral-400 font-normal">({pct}%)</span>
+                </span>
+              </div>
+            );
+          })
+        ) : (
+          <div className="text-xs tabular-nums text-neutral-400">
+            Sem dados de canais disponíveis no período.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SparklineWave({ strokeColor = "#303590" }: { strokeColor?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 36"
+      fill="none"
+      className="w-24 h-8 opacity-75 pointer-events-none shrink-0"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 28 C18 28, 22 14, 38 18 C54 22, 62 8, 78 14 C94 20, 102 6, 118 8"
+        stroke={strokeColor}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function ScoreRing({ label, score }: { label: string; score: number }) {
   const radius = 28;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
-  const color = score >= 90 ? "#34d399" : score >= 70 ? "#fbbf24" : "#f87171";
+  const color = score >= 90 ? "#10b981" : score >= 70 ? "#f59e0b" : "#ef4444";
 
   return (
     <div className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
@@ -158,7 +302,7 @@ function ScoreRing({ label, score }: { label: string; score: number }) {
             cy="34"
             r={radius}
             fill="none"
-            stroke="rgba(255,255,255,0.08)"
+            stroke="rgba(148,163,184,0.22)"
             strokeWidth="5"
           />
           <circle
@@ -174,7 +318,7 @@ function ScoreRing({ label, score }: { label: string; score: number }) {
             className="transition-all duration-700"
           />
         </svg>
-        <span className="absolute text-sm font-bold font-mono text-white">{score}</span>
+        <span className="absolute text-sm font-bold tabular-nums text-white">{score}</span>
       </div>
       <span className="text-[11px] text-neutral-300 font-medium text-center">{label}</span>
     </div>
@@ -224,6 +368,23 @@ export default function AdminDashboardClient({
     instagramUsername: string;
     fundingString: string;
   } | null>(null);
+  const [googleInsights, setGoogleInsights] = useState<GoogleInsightsPayload | null>(null);
+  const [googleError, setGoogleError] = useState<string | null>(null);
+
+  const loadGoogleInsights = async () => {
+    setGoogleError(null);
+    try {
+      const res = await fetch("/api/admin/google-insights");
+      const json = await res.json();
+      if (!res.ok) {
+        setGoogleError(json.error || "Falha ao carregar GA4 / Search Console");
+      } else {
+        setGoogleInsights(json);
+      }
+    } catch (err) {
+      setGoogleError(err instanceof Error ? err.message : "Erro de rede");
+    }
+  };
 
   const loadMetaLive = async () => {
     try {
@@ -286,12 +447,13 @@ export default function AdminDashboardClient({
   const handleRefreshAnalytics = async () => {
     setRefreshingAnalytics(true);
     router.refresh();
-    await loadMetaLive();
+    await Promise.all([loadMetaLive(), loadGoogleInsights()]);
     setRefreshingAnalytics(false);
   };
 
   useEffect(() => {
     loadMetaLive();
+    loadGoogleInsights();
     try {
       const saved = localStorage.getItem("sinalsign_delivery_checklist_v1");
       if (saved) {
@@ -329,15 +491,6 @@ export default function AdminDashboardClient({
       }
       return next;
     });
-  };
-
-  const resetChecklist = () => {
-    setCheckedIds({});
-    try {
-      localStorage.removeItem("sinalsign_delivery_checklist_v1");
-    } catch {
-      // ignore
-    }
   };
 
   const q = searchQuery.trim().toLowerCase();
@@ -385,67 +538,155 @@ export default function AdminDashboardClient({
   const speed = liveSpeed[device] || SPEED_DATA[device];
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Barra de Pesquisa Global LiquidGlass */}
-      <div className="relative rounded-2xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.35)] p-3 flex flex-col sm:flex-row items-center gap-3">
-        <div className="relative flex-1 w-full">
-          <Search className="w-4 h-4 text-[#D4AF37] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Pesquisar leads, propostas, serviços ou itens do checklist..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/30 border border-white/10 text-sm text-white placeholder:text-neutral-400 focus:outline-none focus:border-[#D4AF37]/60 transition-colors"
-          />
+    <div className="flex flex-col gap-6">
+      {/* Top Header Bar — Bento Clean + Pill Search */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center gap-2 text-[11px] font-sans font-semibold uppercase tracking-[0.16em] text-accent-cyan">
+            <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#85BCD7]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E06196]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F7E540]" />
+            </span>
+            <span>Sinal Sign OS • Controle Operacional</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-heading mt-0.5">
+            Dashboard
+          </h1>
+          <p className="text-xs text-neutral-400 mt-0.5">
+            Visão geral de performance, tráfego pago, SEO e entregas do projeto.
+          </p>
         </div>
-        <div className="flex items-center gap-2 text-xs font-mono text-neutral-300 px-3">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          Progresso Entrega: <strong className="text-[#D4AF37]">{hydrated ? `${progressPct}%` : "..."}</strong>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Pill Search */}
+          <div className="relative flex-1 sm:w-72 min-w-[220px]">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar leads, itens, métricas..."
+              className="w-full pl-10 pr-12 py-2.5 rounded-full liquid-glass text-xs text-white placeholder:text-neutral-400 focus:outline-none"
+            />
+            <kbd data-mono="true" className="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/10 text-neutral-400 border border-white/10">
+              ⌘K
+            </kbd>
+          </div>
+
+          <Link
+            href="/admin/patrocinados"
+            className="liquid-pill px-4 py-2.5 rounded-full text-xs font-medium text-white hover:border-[#303590]/50 flex items-center gap-1.5 transition-all"
+          >
+            <Megaphone className="w-3.5 h-3.5 text-[#D4AF37]" />
+            Patrocinados
+          </Link>
+
+          <Link
+            href="/admin/seo"
+            className="px-4 py-2.5 rounded-full bg-[#303590] hover:bg-[#1C205C] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-[#303590]/25 transition-all"
+          >
+            <Globe className="w-3.5 h-3.5 text-[#85BCD7]" />
+            SEO &amp; IA
+          </Link>
         </div>
       </div>
 
-      {/* Grid de Métricas Principais (LiquidGlass) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.35)] p-6 flex flex-col justify-between gap-3 hover:bg-white/[0.07] transition-all">
+      {/* 4 Bento KPI Cards com Sparklines */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {/* Card 1: Total de Leads */}
+        <div className="liquid-glass rounded-3xl p-5 relative overflow-hidden flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-neutral-300">TOTAL DE LEADS / CLIENTES</span>
-            <Users className="w-5 h-5 text-[#D4AF37]" />
+            <div className="w-10 h-10 rounded-2xl bg-[#303590]/15 border border-[#303590]/25 flex items-center justify-center">
+              <Users className="w-5 h-5 text-[#85BCD7]" />
+            </div>
+            <span className="text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+              Site + Ads + B2B
+            </span>
           </div>
-          <div className="text-3xl font-bold text-white font-mono">{totalClients}</div>
-          <span className="text-[11px] text-neutral-400">Captados via Site, Ads e Scraper</span>
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <div className="text-xs text-neutral-400 font-medium">Total de Leads</div>
+              <div className="text-3xl font-bold text-white font-heading tabular-nums mt-0.5">{totalClients}</div>
+            </div>
+            <SparklineWave strokeColor="#10b981" />
+          </div>
         </div>
 
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.35)] p-6 flex flex-col justify-between gap-3 hover:bg-white/[0.07] transition-all">
+        {/* Card 2: Em Levantamento */}
+        <div className="liquid-glass rounded-3xl p-5 relative overflow-hidden flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-neutral-300">EM LEVANTAMENTO (ORÇANDO)</span>
-            <Clock className="w-5 h-5 text-amber-400" />
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center">
+              <Clock className="w-5 h-5 text-amber-400" />
+            </div>
+            <span className="text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25">
+              Orçando
+            </span>
           </div>
-          <div className="text-3xl font-bold text-white font-mono">{quotingClients}</div>
-          <span className="text-[11px] text-neutral-400">Aguardando medição técnica ou aprovação</span>
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <div className="text-xs text-neutral-400 font-medium">Em Levantamento</div>
+              <div className="text-3xl font-bold text-white font-heading tabular-nums mt-0.5">{quotingClients}</div>
+            </div>
+            <SparklineWave strokeColor="#f59e0b" />
+          </div>
         </div>
 
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.35)] p-6 flex flex-col justify-between gap-3 hover:bg-white/[0.07] transition-all">
+        {/* Card 3: Meta Ads (30d) */}
+        <div className="liquid-glass rounded-3xl p-5 relative overflow-hidden flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-neutral-300">PROPOSTAS GERADAS</span>
-            <FileSpreadsheet className="w-5 h-5 text-emerald-400" />
+            <div className="w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center">
+              <DollarSign className="w-5 h-5 text-sky-400" />
+            </div>
+            <span className="text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/25">
+              {metaLive ? `${metaLive.conversations} WhatsApp` : "Conectando"}
+            </span>
           </div>
-          <div className="text-3xl font-bold text-white font-mono">{totalProposals}</div>
-          <span className="text-[11px] text-neutral-400">Links seguros com rastreamento</span>
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <div className="text-xs text-neutral-400 font-medium">Meta Ads (30d)</div>
+              <div className="text-3xl font-bold text-white font-heading tabular-nums mt-0.5">
+                {metaLive ? `R$ ${metaLive.spend.toFixed(0)}` : "..."}
+              </div>
+            </div>
+            <SparklineWave strokeColor="#38bdf8" />
+          </div>
+        </div>
+
+        {/* Card 4: Progresso Entrega */}
+        <div className="liquid-glass rounded-3xl p-5 relative overflow-hidden flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center">
+              <CheckCircle2 className="w-5 h-5 text-[#D4AF37]" />
+            </div>
+            <span className="text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
+              {hydrated ? `${completedCount}/${totalChecklist} itens` : "..."}
+            </span>
+          </div>
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <div className="text-xs text-neutral-400 font-medium">Progresso Entrega</div>
+              <div className="text-3xl font-bold text-white font-heading tabular-nums mt-0.5">
+                {hydrated ? `${progressPct}%` : "..."}
+              </div>
+            </div>
+            <SparklineWave strokeColor="#d4af37" />
+          </div>
         </div>
       </div>
 
       {/* Gráficos de Velocidade do Site & Analytics */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Velocidade do Site (Core Web Vitals) */}
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.4)] p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="liquid-glass rounded-3xl p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 gap-3">
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30">
                 <Gauge className="w-5 h-5 text-[#D4AF37]" />
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white">Velocidade do Site (Core Web Vitals)</h2>
-                <p className="text-[11px] text-neutral-400">Referência Lighthouse / PageSpeed</p>
+                <p className="text-[11px] text-neutral-400">Google PageSpeed Insights</p>
               </div>
             </div>
 
@@ -454,38 +695,44 @@ export default function AdminDashboardClient({
                 type="button"
                 onClick={handleRefreshSpeed}
                 disabled={refreshingSpeed}
-                title="Atualizar métricas de velocidade"
-                className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-mono text-neutral-200 flex items-center gap-1.5 transition-all disabled:opacity-60"
+                title="Calcular velocidade real via PageSpeed"
+                className="liquid-pill px-3 py-1.5 rounded-xl text-xs tabular-nums text-neutral-200 flex items-center gap-1.5 transition-all disabled:opacity-60 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 text-[#D4AF37] ${refreshingSpeed ? "animate-spin" : ""}`} />
                 <span className="hidden sm:inline">Atualizar</span>
               </button>
               <div className="flex items-center gap-1 p-1 rounded-xl bg-black/40 border border-white/10">
-              <button
-                type="button"
-                onClick={() => setDevice("mobile")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all ${
-                  device === "mobile"
-                    ? "bg-[#D4AF37] text-black font-bold"
-                    : "text-neutral-300 hover:text-white"
-                }`}
-              >
-                <Smartphone className="w-3.5 h-3.5" /> Mobile
-              </button>
-              <button
-                type="button"
-                onClick={() => setDevice("desktop")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all ${
-                  device === "desktop"
-                    ? "bg-[#D4AF37] text-black font-bold"
-                    : "text-neutral-300 hover:text-white"
-                }`}
-              >
-                <Monitor className="w-3.5 h-3.5" /> Desktop
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setDevice("mobile")}
+                  className={`px-3 py-1.5 rounded-lg text-xs tabular-nums flex items-center gap-1.5 transition-all cursor-pointer ${
+                    device === "mobile"
+                      ? "bg-[#303590] text-white font-bold"
+                      : "text-neutral-300 hover:text-white"
+                  }`}
+                >
+                  <Smartphone className="w-3.5 h-3.5" /> Mobile
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDevice("desktop")}
+                  className={`px-3 py-1.5 rounded-lg text-xs tabular-nums flex items-center gap-1.5 transition-all cursor-pointer ${
+                    device === "desktop"
+                      ? "bg-[#303590] text-white font-bold"
+                      : "text-neutral-300 hover:text-white"
+                  }`}
+                >
+                  <Monitor className="w-3.5 h-3.5" /> Desktop
+                </button>
               </div>
             </div>
           </div>
+
+          {speedError && (
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs tabular-nums text-red-400">
+              {speedError}
+            </div>
+          )}
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <ScoreRing label="Performance" score={speed.performance} />
@@ -499,16 +746,16 @@ export default function AdminDashboardClient({
               <div key={v.label} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-neutral-300">{v.label}</span>
-                  <div className="flex items-center gap-2 font-mono">
+                  <div className="flex items-center gap-2 tabular-nums">
                     <span className="text-white font-semibold">{v.value}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
                       {v.status}
                     </span>
                   </div>
                 </div>
                 <div className="h-2 rounded-full bg-white/10 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-emerald-400 transition-all duration-700"
+                    className="h-full rounded-full bg-gradient-to-r from-[#303590] via-[#85BCD7] to-emerald-400 transition-all duration-700"
                     style={{ width: `${v.pct}%` }}
                   />
                 </div>
@@ -518,8 +765,8 @@ export default function AdminDashboardClient({
         </div>
 
         {/* Analytics & Origem de Tráfego */}
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.4)] p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="liquid-glass rounded-3xl p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 gap-3">
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-sky-500/15 border border-sky-400/30">
                 <BarChart3 className="w-5 h-5 text-sky-400" />
@@ -531,7 +778,7 @@ export default function AdminDashboardClient({
             </div>
             <div className="flex items-center gap-2">
               {lastUpdated && (
-                <span className="text-[10px] font-mono text-neutral-400 hidden sm:inline">
+                <span className="text-[10px] tabular-nums text-neutral-400 hidden sm:inline">
                   {lastUpdated}
                 </span>
               )}
@@ -540,12 +787,12 @@ export default function AdminDashboardClient({
                 onClick={handleRefreshAnalytics}
                 disabled={refreshingAnalytics}
                 title="Atualizar dados de Analytics"
-                className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-mono text-neutral-200 flex items-center gap-1.5 transition-all disabled:opacity-60"
+                className="liquid-pill px-3 py-1.5 rounded-xl text-xs tabular-nums text-neutral-200 flex items-center gap-1.5 transition-all disabled:opacity-60 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 text-sky-400 ${refreshingAnalytics ? "animate-spin" : ""}`} />
                 <span className="hidden sm:inline">Atualizar</span>
               </button>
-              <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/10 text-[#D4AF37] border border-white/10 flex items-center gap-1">
+              <span className="text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5" /> Funil Ativo
               </span>
             </div>
@@ -553,8 +800,8 @@ export default function AdminDashboardClient({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <div className="text-[11px] text-neutral-400 font-mono">INVESTIDO META (30D)</div>
-              <div className="text-xl font-bold text-white font-mono mt-1">
+              <div className="text-[11px] text-neutral-400 tabular-nums">INVESTIDO META (30D)</div>
+              <div className="text-xl font-bold text-white tabular-nums mt-1">
                 {metaLive ? `R$ ${metaLive.spend.toFixed(2)}` : "..."}
               </div>
               <div className="text-[10px] text-[#D4AF37] mt-0.5">
@@ -562,8 +809,8 @@ export default function AdminDashboardClient({
               </div>
             </div>
             <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <div className="text-[11px] text-neutral-400 font-mono">CTR / CLIQUES REAIS</div>
-              <div className="text-xl font-bold text-white font-mono mt-1">
+              <div className="text-[11px] text-neutral-400 tabular-nums">CTR / CLIQUES REAIS</div>
+              <div className="text-xl font-bold text-white tabular-nums mt-1">
                 {metaLive ? `${metaLive.ctr.toFixed(2)}%` : "..."}
               </div>
               <div className="text-[10px] text-sky-400 mt-0.5">
@@ -571,11 +818,11 @@ export default function AdminDashboardClient({
               </div>
             </div>
             <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 col-span-2 sm:col-span-1">
-              <div className="text-[11px] text-emerald-300 font-mono">WHATSAPP / IG</div>
-              <div className="text-xl font-bold text-white font-mono mt-1">
+              <div className="text-[11px] text-emerald-400 tabular-nums">WHATSAPP / IG</div>
+              <div className="text-xl font-bold text-white tabular-nums mt-1">
                 {metaLive ? `${metaLive.conversations} conv.` : "..."}
               </div>
-              <div className="text-[10px] text-emerald-300 mt-0.5">
+              <div className="text-[10px] text-emerald-400 mt-0.5">
                 {metaLive
                   ? `R$ ${metaLive.costPerConversation.toFixed(2)}/conv. • @${metaLive.instagramUsername} (${metaLive.instagramFollowers})`
                   : "Conectando..."}
@@ -597,7 +844,7 @@ export default function AdminDashboardClient({
               <div key={item.canal} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-neutral-200">{item.canal}</span>
-                  <span className="font-mono text-white font-semibold">{item.pct}%</span>
+                  <span className="tabular-nums text-white font-semibold">{item.pct}%</span>
                 </div>
                 <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
                   <div
@@ -610,12 +857,12 @@ export default function AdminDashboardClient({
           </div>
 
           <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-            <span className="font-mono text-neutral-400 truncate">
+            <span className="tabular-nums text-neutral-400 truncate">
               {metaLive?.fundingString || "Meta Graph API v21.0 conectada"}
             </span>
             <Link
               href="/admin/patrocinados"
-              className="font-mono text-[#D4AF37] hover:underline flex items-center gap-1 shrink-0"
+              className="tabular-nums text-[#85BCD7] hover:underline flex items-center gap-1 shrink-0"
             >
               Relatórios &amp; Campanhas <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -623,8 +870,242 @@ export default function AdminDashboardClient({
         </div>
       </div>
 
+      {/* Google Analytics 4 & Search Console Ao Vivo — Gráficos + Melhorias */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Card A: Evolução de Tráfego Diário (GA4 14 dias) */}
+        <div className="liquid-glass rounded-3xl p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-xl bg-[#303590]/15 border border-[#303590]/30">
+                <BarChart3 className="w-5 h-5 text-[#85BCD7]" />
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-white">Tráfego Diário (GA4 — 14 dias)</h2>
+                <p className="text-[11px] text-neutral-400">Sessões e usuários ativos reais</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-[11px] tabular-nums">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white">
+                {googleInsights ? `${googleInsights.ga4Totals.sessions} sessões` : "..."}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-400">
+                {googleInsights ? `${googleInsights.ga4Totals.pageViews} views` : "..."}
+              </span>
+            </div>
+          </div>
+
+          {googleError && (
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs tabular-nums text-red-400">
+              {googleError}
+            </div>
+          )}
+
+          {googleInsights?.ga4Daily && googleInsights.ga4Daily.length > 0 ? (
+            (() => {
+              const maxSess = Math.max(
+                ...googleInsights.ga4Daily.map((d) => d.sessions),
+                1
+              );
+              return (
+                <div className="flex items-end gap-2 h-44 pt-4 overflow-x-auto">
+                  {googleInsights.ga4Daily.map((day) => {
+                    const hSess = Math.max(Math.round((day.sessions / maxSess) * 100), 8);
+                    const hUsers = Math.max(Math.round((day.activeUsers / maxSess) * 100), 6);
+                    return (
+                      <div
+                        key={day.date}
+                        className="flex-1 min-w-[28px] flex flex-col items-center gap-1.5"
+                        title={`${day.label} • ${day.sessions} sessões • ${day.activeUsers} usuários • ${day.pageViews} views`}
+                      >
+                        <span className="text-[10px] tabular-nums text-neutral-400">
+                          {day.sessions}
+                        </span>
+                        <div className="w-full flex items-end justify-center gap-0.5 h-28">
+                          <div
+                            className="w-2.5 rounded-t-md bg-gradient-to-t from-[#303590] to-[#85BCD7] transition-all"
+                            style={{ height: `${hSess}%` }}
+                          />
+                          <div
+                            className="w-2 rounded-t-md bg-emerald-400/80 transition-all"
+                            style={{ height: `${hUsers}%` }}
+                          />
+                        </div>
+                        <span className="text-[9px] tabular-nums text-neutral-400">
+                          {day.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()
+          ) : (
+            <div className="py-12 text-center text-xs tabular-nums text-neutral-400">
+              {googleInsights ? "Sem sessões registradas nos últimos 14 dias." : "Sincronizando GA4..."}
+            </div>
+          )}
+        </div>
+
+        {/* Card B: Canais de Aquisição Reais (GA4 Donut Chart) */}
+        <div className="liquid-glass rounded-3xl p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
+                <Compass className="w-5 h-5 text-emerald-400" />
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-white">Canais de Aquisição Reais (GA4)</h2>
+                <p className="text-[11px] text-neutral-400">Origem do tráfego nos últimos 30 dias</p>
+              </div>
+            </div>
+            <span className="text-[11px] tabular-nums px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-neutral-300">
+              {googleInsights ? `${googleInsights.ga4Totals.activeUsers} usuários (14d)` : "..."}
+            </span>
+          </div>
+
+          <ChannelDonutChart channels={googleInsights?.ga4Channels || []} />
+        </div>
+      </div>
+
+      {/* Card C: Google Search Console & O que Melhorar no Google */}
+      <div className="liquid-glass rounded-3xl p-6 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30">
+              <Globe className="w-5 h-5 text-amber-400" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-white">
+                Google Search Console &amp; Oportunidades de Melhoria (28 dias)
+              </h2>
+              <p className="text-xs text-neutral-400">
+                Buscas reais que já mostram a Sinal Sign no Google + diagnóstico automático para chegar ao 1º lugar
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/admin/seo"
+            className="px-4 py-2 rounded-xl bg-[#303590] hover:bg-[#1C205C] text-white text-xs font-semibold flex items-center gap-1.5 w-fit transition-all"
+          >
+            Otimizar Páginas em SEO &amp; IA <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        {/* 4 Mini KPI Pills */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+            <div className="text-[10px] tabular-nums text-neutral-400">CLIQUES ORGÂNICOS</div>
+            <div className="text-2xl font-bold font-heading tabular-nums text-white mt-0.5">
+              {googleInsights ? googleInsights.searchConsole.clicks : "..."}
+            </div>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+            <div className="text-[10px] tabular-nums text-neutral-400">IMPRESSÕES NO GOOGLE</div>
+            <div className="text-2xl font-bold font-heading tabular-nums text-white mt-0.5">
+              {googleInsights ? googleInsights.searchConsole.impressions : "..."}
+            </div>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+            <div className="text-[10px] tabular-nums text-neutral-400">CTR MÉDIO</div>
+            <div className="text-2xl font-bold font-heading tabular-nums text-[#D4AF37] mt-0.5">
+              {googleInsights ? `${googleInsights.searchConsole.ctr.toFixed(1)}%` : "..."}
+            </div>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+            <div className="text-[10px] tabular-nums text-neutral-400">POSIÇÃO MÉDIA</div>
+            <div className="text-2xl font-bold font-heading tabular-nums text-emerald-400 mt-0.5">
+              {googleInsights && googleInsights.searchConsole.position > 0
+                ? googleInsights.searchConsole.position.toFixed(1)
+                : "-"}
+            </div>
+          </div>
+        </div>
+
+        {googleInsights?.warnings && googleInsights.warnings.length > 0 && (
+          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs tabular-nums text-amber-300 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{googleInsights.warnings.join(" | ")}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Top Consultas Reais */}
+          <div className="p-4 rounded-2xl bg-black/30 border border-white/10 overflow-x-auto">
+            <h3 className="text-xs tabular-nums uppercase text-neutral-300 mb-3">
+              Top Consultas Reais no Google
+            </h3>
+            {googleInsights?.searchConsole.queries &&
+            googleInsights.searchConsole.queries.length > 0 ? (
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-white/10 text-[10px] tabular-nums text-neutral-400">
+                    <th className="py-2 pr-2">Consulta</th>
+                    <th className="py-2 px-2 text-right">Impr.</th>
+                    <th className="py-2 px-2 text-right">Cliques</th>
+                    <th className="py-2 pl-2 text-right">Pos.</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 tabular-nums">
+                  {googleInsights.searchConsole.queries.map((row) => (
+                    <tr key={row.query} className="hover:bg-white/[0.03]">
+                      <td className="py-2 pr-2 font-sans text-white">{row.query}</td>
+                      <td className="py-2 px-2 text-right text-neutral-300">{row.impressions}</td>
+                      <td className="py-2 px-2 text-right text-[#D4AF37]">{row.clicks}</td>
+                      <td className="py-2 pl-2 text-right text-emerald-400">
+                        {row.position.toFixed(1)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="py-6 text-center text-xs tabular-nums text-neutral-400">
+                {googleInsights ? "Nenhuma consulta retornada ainda." : "Carregando consultas..."}
+              </div>
+            )}
+          </div>
+
+          {/* Recomendações Automáticas */}
+          <div className="space-y-3">
+            <h3 className="text-xs tabular-nums uppercase text-neutral-300 flex items-center gap-1.5">
+              <Lightbulb className="w-4 h-4 text-[#D4AF37]" />
+              O que Melhorar Agora (Baseado nos Dados Reais)
+            </h3>
+            {(googleInsights?.recommendations || []).map((rec, i) => (
+              <div
+                key={i}
+                className={`p-3.5 rounded-2xl border space-y-1 ${
+                  rec.severity === "high"
+                    ? "bg-red-500/10 border-red-500/25"
+                    : rec.severity === "medium"
+                    ? "bg-amber-500/10 border-amber-500/25"
+                    : "bg-emerald-500/10 border-emerald-500/25"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-white">{rec.title}</span>
+                  <span
+                    className={`text-[10px] tabular-nums px-2 py-0.5 rounded-full uppercase ${
+                      rec.severity === "high"
+                        ? "bg-red-500/20 text-red-300"
+                        : rec.severity === "medium"
+                        ? "bg-amber-500/20 text-amber-300"
+                        : "bg-emerald-500/20 text-emerald-300"
+                    }`}
+                  >
+                    {rec.severity === "high" ? "Prioridade" : rec.severity === "medium" ? "Oportunidade" : "Dica"}
+                  </span>
+                </div>
+                <p className="text-xs text-neutral-300 leading-relaxed">{rec.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Checklist Completo Item a Item */}
-      <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.4)] p-6 space-y-5">
+      <div className="liquid-glass rounded-3xl p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
@@ -639,11 +1120,11 @@ export default function AdminDashboardClient({
           <div className="flex items-center gap-3">
             <div className="w-36 h-2.5 rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-emerald-400 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#303590] via-[#85BCD7] to-emerald-400 transition-all duration-500"
                 style={{ width: `${hydrated ? progressPct : 0}%` }}
               />
             </div>
-            <span className="text-xs font-mono text-[#D4AF37] font-bold">
+            <span className="text-xs tabular-nums text-[#D4AF37] font-bold">
               {hydrated ? `${progressPct}%` : "0%"}
             </span>
           </div>
@@ -659,9 +1140,9 @@ export default function AdminDashboardClient({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-all border ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-all border cursor-pointer ${
                   active
-                    ? "bg-[#D4AF37] text-black border-[#D4AF37] font-bold shadow-lg shadow-[#D4AF37]/20"
+                    ? "bg-[#303590] text-white border-[#303590] font-bold shadow-lg shadow-[#303590]/25"
                     : "bg-white/[0.04] text-neutral-300 border-white/10 hover:bg-white/[0.08]"
                 }`}
               >
@@ -736,7 +1217,7 @@ export default function AdminDashboardClient({
                                   }
                                 }}
                                 placeholder={inp.placeholder}
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#D4AF37]/60"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] tabular-nums text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#303590]"
                               />
                             );
                           })}
@@ -758,7 +1239,7 @@ export default function AdminDashboardClient({
                               }
                             }}
                             placeholder={item.inputPlaceholder}
-                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#D4AF37]/60"
+                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[11px] tabular-nums text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#303590]"
                           />
                         )}
                         {item.externalUrl && (
@@ -766,7 +1247,7 @@ export default function AdminDashboardClient({
                             href={item.externalUrl}
                             target={item.externalUrl.startsWith("http") ? "_blank" : undefined}
                             rel={item.externalUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                            className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-[11px] font-mono text-[#D4AF37] flex items-center justify-center gap-1 shrink-0 transition-colors"
+                            className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-[11px] tabular-nums text-[#85BCD7] flex items-center justify-center gap-1 shrink-0 transition-colors"
                           >
                             {item.externalLabel || "Abrir"}
                             <ExternalLink className="w-3 h-3" />
@@ -783,14 +1264,14 @@ export default function AdminDashboardClient({
       </div>
 
       {/* Seção Dupla: Leads Recentes & Propostas Ativas */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.35)] p-6 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="liquid-glass rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#D4AF37]" />
+              <Users className="w-4 h-4 text-[#85BCD7]" />
               Últimos Leads Registrados
             </h2>
-            <span className="text-xs font-mono text-neutral-400">Origem &amp; Região</span>
+            <span className="text-xs tabular-nums text-neutral-400">Origem &amp; Região</span>
           </div>
 
           <div className="divide-y divide-white/5">
@@ -799,30 +1280,30 @@ export default function AdminDashboardClient({
                 <div key={lead.id} className="py-3 flex items-center justify-between">
                   <div>
                     <div className="text-sm font-medium text-white">{lead.name}</div>
-                    <div className="text-xs text-neutral-400 font-mono">
+                    <div className="text-xs text-neutral-400 tabular-nums">
                       {lead.whatsapp} • {lead.cityRegion || "DF"}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#D4AF37]">
+                  <span className="text-[10px] tabular-nums px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#D4AF37]">
                     {lead.stage}
                   </span>
                 </div>
               ))
             ) : (
-              <div className="py-8 text-center text-xs text-neutral-500 font-mono">
+              <div className="py-8 text-center text-xs text-neutral-500 tabular-nums">
                 Nenhum lead encontrado.
               </div>
             )}
           </div>
         </div>
 
-        <div className="rounded-3xl bg-white/[0.05] backdrop-blur-2xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_40px_rgba(0,0,0,0.35)] p-6 space-y-4">
+        <div className="liquid-glass rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
               <FileSpreadsheet className="w-4 h-4 text-[#D4AF37]" />
               Propostas Ativas
             </h2>
-            <span className="text-xs font-mono text-neutral-400">Acessos &amp; Links</span>
+            <span className="text-xs tabular-nums text-neutral-400">Acessos &amp; Links</span>
           </div>
 
           <div className="divide-y divide-white/5">
@@ -831,7 +1312,7 @@ export default function AdminDashboardClient({
                 <div key={prop.id} className="py-3 flex items-center justify-between">
                   <div>
                     <div className="text-sm font-medium text-white">{prop.title}</div>
-                    <div className="text-xs text-neutral-400 font-mono">
+                    <div className="text-xs text-neutral-400 tabular-nums">
                       Cliente: {prop.clientName} • Total: R${" "}
                       {Number(prop.totalAmount).toLocaleString("pt-BR")}
                     </div>
@@ -839,14 +1320,14 @@ export default function AdminDashboardClient({
                   <Link
                     href={`/p/${prop.publicToken}`}
                     target="_blank"
-                    className="text-xs font-mono text-[#D4AF37] hover:underline flex items-center gap-1"
+                    className="text-xs tabular-nums text-[#85BCD7] hover:underline flex items-center gap-1"
                   >
                     Ver Proposta <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ))
             ) : (
-              <div className="py-8 text-center text-xs text-neutral-500 font-mono">
+              <div className="py-8 text-center text-xs text-neutral-500 tabular-nums">
                 Nenhuma proposta encontrada.
               </div>
             )}

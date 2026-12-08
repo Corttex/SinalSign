@@ -32,8 +32,8 @@ export function FaqSection() {
   return (
     <section className="space-y-6 sm:space-y-8 max-w-4xl mx-auto w-full">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold">
-          <HelpCircle className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-accent-cyan font-heading font-semibold">
+          <HelpCircle className="w-3.5 h-3.5 text-accent-yellow shrink-0" />
           <span>GUIA TÉCNICO &amp; PERGUNTAS FREQUENTES</span>
         </div>
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase font-heading leading-tight">
@@ -57,7 +57,7 @@ export function FaqSection() {
                   {item.q}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#85BCD7] transition-transform duration-300 shrink-0 ${
+                  className={`w-4 h-4 text-accent-cyan transition-transform duration-300 shrink-0 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />

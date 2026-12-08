@@ -83,7 +83,7 @@ async function ProposalContent({ params }: ProposalPageProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full liquid-pill text-xs text-[#D4AF37] font-mono w-fit">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full liquid-pill text-xs text-accent-gold font-mono w-fit">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
           Proposta Comercial Segura &amp; Criptografada
         </div>
@@ -102,7 +102,7 @@ async function ProposalContent({ params }: ProposalPageProps) {
             </h2>
             <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-neutral-300 font-mono">
               <span className="flex items-center gap-1.5">
-                <Building className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Building className="w-3.5 h-3.5 text-accent-gold" />
                 {proposal.client.tradeName || proposal.client.name}
               </span>
               <span>•</span>
@@ -127,7 +127,7 @@ async function ProposalContent({ params }: ProposalPageProps) {
         {/* Tabela de Itens de Engenharia e Especificações */}
         <div className="space-y-4">
           <h3 className="text-xs font-mono uppercase tracking-wider text-neutral-300 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#D4AF37]" />
+            <Layers className="w-4 h-4 text-accent-gold" />
             Especificações de Materiais e Fabricação
           </h3>
 
@@ -190,7 +190,7 @@ async function ProposalContent({ params }: ProposalPageProps) {
           )}
           <div className="flex items-center justify-between w-full max-w-xs text-base font-semibold text-white pt-2 border-t border-white/10">
             <span>Investimento Total:</span>
-            <span className="text-2xl text-[#D4AF37] font-mono">
+            <span className="text-2xl text-accent-gold font-mono">
               R$ {total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
             </span>
           </div>
@@ -199,7 +199,7 @@ async function ProposalContent({ params }: ProposalPageProps) {
         {/* Condições de Pagamento e Prazo */}
         {proposal.conditions && (
           <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-sans text-neutral-300 space-y-1">
-            <span className="font-mono uppercase text-[#D4AF37] text-[10px] tracking-wider block">
+            <span className="font-mono uppercase text-accent-gold text-[10px] tracking-wider block">
               Condições Comerciais &amp; Garantia:
             </span>
             <p className="leading-relaxed whitespace-pre-line">{proposal.conditions}</p>
@@ -236,7 +236,8 @@ async function ProposalContent({ params }: ProposalPageProps) {
 
 export default function ProposalPublicPage({ params }: ProposalPageProps) {
   return (
-    <Suspense
+    <div className="on-dark bg-canvas min-h-screen">
+      <Suspense
       fallback={
         <div className="w-full min-h-screen flex items-center justify-center text-neutral-400 font-mono text-xs">
           Carregando proposta segura...
@@ -245,5 +246,6 @@ export default function ProposalPublicPage({ params }: ProposalPageProps) {
     >
       <ProposalContent params={params} />
     </Suspense>
+    </div>
   );
 }

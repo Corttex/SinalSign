@@ -21,18 +21,18 @@ export function MobileBottomNav() {
   )}`;
 
   const itemClass =
-    "flex flex-1 flex-col items-center justify-center gap-1 py-2 text-xs font-heading font-semibold text-neutral-300 active:text-[#85BCD7] transition-colors";
+    "flex flex-1 flex-col items-center justify-center gap-1 py-2 text-xs font-heading font-semibold text-neutral-300 active:text-accent-cyan transition-colors";
 
   return (
     <nav
       aria-label="Navegação rápida"
-      className="xl:hidden fixed bottom-0 inset-x-0 z-50 bg-[#06070a]/95 backdrop-blur-2xl border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.7)] pb-[env(safe-area-inset-bottom)]"
+      className="xl:hidden fixed bottom-0 inset-x-0 z-50 bg-canvas/95 backdrop-blur-2xl border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.7)] pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="flex items-stretch max-w-xl mx-auto h-16">
         {ITEMS.map(({ href, label, icon: Icon }) => (
           <li key={href} className="flex flex-1">
             <a href={href} className={itemClass}>
-              <Icon className="w-6 h-6 text-[#85BCD7]" aria-hidden="true" />
+              <Icon className="w-6 h-6 text-accent-cyan" aria-hidden="true" />
               <span>{label}</span>
             </a>
           </li>

@@ -190,8 +190,8 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
         {/* Topo do Simulador Inteligente */}
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-white/10 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#303590]/50 border border-[#85BCD7]/30 text-[#85BCD7] text-xs font-heading font-semibold mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#F7E540]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#303590]/50 border border-[#85BCD7]/30 text-accent-cyan text-xs font-heading font-semibold mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-accent-yellow" />
               SIMULADOR DINÂMICO DE NECESSIDADE &amp; BRIEFING INTELIGENTE
             </div>
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white uppercase font-heading">
@@ -210,7 +210,7 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
 
         {/* PASSO 1: QUAL O SEU TIPO DE NEGÓCIO? */}
         <div className="mt-8 space-y-4">
-          <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
+          <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-accent-cyan flex items-center gap-2">
             <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-xs font-bold">
               1
             </span>
@@ -239,19 +239,19 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#85BCD7] group-hover:border-[#85BCD7]/40 transition-colors">
-                      {niche.id === "clinica-consultorio" && <Stethoscope className="w-5 h-5 text-[#85BCD7]" />}
-                      {niche.id === "loja-shopping-vitrine" && <ShoppingBag className="w-5 h-5 text-[#E06196]" />}
-                      {niche.id === "restaurante-bar-cafeteria" && <UtensilsCrossed className="w-5 h-5 text-[#F7E540]" />}
-                      {niche.id === "escritorio-advocacia-coworking" && <Scale className="w-5 h-5 text-[#D4AF37]" />}
-                      {niche.id === "condominio-residencial-comercial" && <Building className="w-5 h-5 text-[#85BCD7]" />}
+                    <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-accent-cyan group-hover:border-[#85BCD7]/40 transition-colors">
+                      {niche.id === "clinica-consultorio" && <Stethoscope className="w-5 h-5 text-accent-cyan" />}
+                      {niche.id === "loja-shopping-vitrine" && <ShoppingBag className="w-5 h-5 text-accent-pink" />}
+                      {niche.id === "restaurante-bar-cafeteria" && <UtensilsCrossed className="w-5 h-5 text-accent-yellow" />}
+                      {niche.id === "escritorio-advocacia-coworking" && <Scale className="w-5 h-5 text-accent-gold" />}
+                      {niche.id === "condominio-residencial-comercial" && <Building className="w-5 h-5 text-accent-cyan" />}
                       {niche.id === "industria-galpao-oficina" && <Factory className="w-5 h-5 text-neutral-300]" />}
-                      {niche.id === "projeto-especial-customizado" && <Sparkles className="w-5 h-5 text-[#F7E540]" />}
+                      {niche.id === "projeto-especial-customizado" && <Sparkles className="w-5 h-5 text-accent-yellow" />}
                       {!["clinica-consultorio", "loja-shopping-vitrine", "restaurante-bar-cafeteria", "escritorio-advocacia-coworking", "condominio-residencial-comercial", "industria-galpao-oficina", "projeto-especial-customizado"].includes(niche.id) && (
-                        <Layers className="w-5 h-5 text-[#85BCD7]" />
+                        <Layers className="w-5 h-5 text-accent-cyan" />
                       )}
                     </div>
-                    <span className="text-xs font-heading font-semibold uppercase px-2 py-0.5 rounded bg-black/40 text-[#85BCD7] border border-white/10">
+                    <span className="text-xs font-heading font-semibold uppercase px-2 py-0.5 rounded bg-black/40 text-accent-cyan border border-white/10">
                       {niche.badge}
                     </span>
                   </div>
@@ -274,7 +274,7 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
         {selectedNiche && (
           <div className="mt-8 space-y-4 pt-6 border-t border-white/10 animate-in fade-in duration-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
+              <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-accent-cyan flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-xs font-bold">
                   2
                 </span>
@@ -331,7 +331,7 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
         {/* PASSO 3: O QUE PROCURA NÃO É ISSO? OU TEM ALGUM DETALHE ESPECÍFICO? */}
         {selectedNiche && (
           <div className="mt-8 space-y-4 pt-6 border-t border-white/10 animate-in fade-in duration-300">
-            <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#85BCD7] flex items-center gap-2">
+            <label className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-accent-cyan flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-xs font-bold">
                 3
               </span>
@@ -370,46 +370,46 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
                   onChange={(e) => setClientRegion(e.target.value)}
                   className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#85BCD7]"
                 >
-                  <option value="Plano Piloto (Asa Sul / Asa Norte)" className="bg-[#090B10]">Plano Piloto (Asa Sul / Asa Norte)</option>
-                  <option value="Águas Claras" className="bg-[#090B10]">Águas Claras</option>
-                  <option value="Arniqueira" className="bg-[#090B10]">Arniqueira</option>
-                  <option value="Brazlândia" className="bg-[#090B10]">Brazlândia</option>
-                  <option value="Candangolândia" className="bg-[#090B10]">Candangolândia</option>
-                  <option value="Ceilândia" className="bg-[#090B10]">Ceilândia</option>
-                  <option value="Cruzeiro" className="bg-[#090B10]">Cruzeiro</option>
-                  <option value="Fercal" className="bg-[#090B10]">Fercal</option>
-                  <option value="Gama" className="bg-[#090B10]">Gama</option>
-                  <option value="Guará I e II" className="bg-[#090B10]">Guará I e II</option>
-                  <option value="Itapoã" className="bg-[#090B10]">Itapoã</option>
-                  <option value="Jardim Botânico" className="bg-[#090B10]">Jardim Botânico</option>
-                  <option value="Lago Norte" className="bg-[#090B10]">Lago Norte</option>
-                  <option value="Lago Sul" className="bg-[#090B10]">Lago Sul</option>
-                  <option value="Núcleo Bandeirante" className="bg-[#090B10]">Núcleo Bandeirante</option>
-                  <option value="Paranoá" className="bg-[#090B10]">Paranoá</option>
-                  <option value="Park Way" className="bg-[#090B10]">Park Way</option>
-                  <option value="Planaltina" className="bg-[#090B10]">Planaltina</option>
-                  <option value="Recanto das Emas" className="bg-[#090B10]">Recanto das Emas</option>
-                  <option value="Riacho Fundo I e II" className="bg-[#090B10]">Riacho Fundo I e II</option>
-                  <option value="Samambaia" className="bg-[#090B10]">Samambaia</option>
-                  <option value="Santa Maria" className="bg-[#090B10]">Santa Maria</option>
-                  <option value="São Sebastião" className="bg-[#090B10]">São Sebastião</option>
-                  <option value="SCIA / Estrutural" className="bg-[#090B10]">SCIA / Estrutural</option>
-                  <option value="SIA / SOF Sul" className="bg-[#090B10]">SIA / SOF Sul</option>
-                  <option value="Sobradinho I e II" className="bg-[#090B10]">Sobradinho I e II</option>
-                  <option value="Sol Nascente / Pôr do Sol" className="bg-[#090B10]">Sol Nascente / Pôr do Sol</option>
-                  <option value="Sudoeste / Octogonal" className="bg-[#090B10]">Sudoeste / Octogonal</option>
-                  <option value="Noroeste" className="bg-[#090B10]">Noroeste</option>
-                  <option value="Taguatinga" className="bg-[#090B10]">Taguatinga</option>
-                  <option value="Varjão" className="bg-[#090B10]">Varjão</option>
-                  <option value="Vicente Pires" className="bg-[#090B10]">Vicente Pires</option>
-                  <option value="Águas Lindas de Goiás (Entorno)" className="bg-[#090B10]">Águas Lindas de Goiás (Entorno)</option>
-                  <option value="Cidade Ocidental (Entorno)" className="bg-[#090B10]">Cidade Ocidental (Entorno)</option>
-                  <option value="Formosa (Entorno)" className="bg-[#090B10]">Formosa (Entorno)</option>
-                  <option value="Luziânia (Entorno)" className="bg-[#090B10]">Luziânia (Entorno)</option>
-                  <option value="Novo Gama (Entorno)" className="bg-[#090B10]">Novo Gama (Entorno)</option>
-                  <option value="Planaltina de Goiás (Entorno)" className="bg-[#090B10]">Planaltina de Goiás (Entorno)</option>
-                  <option value="Santo Antônio do Descoberto (Entorno)" className="bg-[#090B10]">Santo Antônio do Descoberto (Entorno)</option>
-                  <option value="Valparaíso de Goiás (Entorno)" className="bg-[#090B10]">Valparaíso de Goiás (Entorno)</option>
+                  <option value="Plano Piloto (Asa Sul / Asa Norte)" className="bg-surface">Plano Piloto (Asa Sul / Asa Norte)</option>
+                  <option value="Águas Claras" className="bg-surface">Águas Claras</option>
+                  <option value="Arniqueira" className="bg-surface">Arniqueira</option>
+                  <option value="Brazlândia" className="bg-surface">Brazlândia</option>
+                  <option value="Candangolândia" className="bg-surface">Candangolândia</option>
+                  <option value="Ceilândia" className="bg-surface">Ceilândia</option>
+                  <option value="Cruzeiro" className="bg-surface">Cruzeiro</option>
+                  <option value="Fercal" className="bg-surface">Fercal</option>
+                  <option value="Gama" className="bg-surface">Gama</option>
+                  <option value="Guará I e II" className="bg-surface">Guará I e II</option>
+                  <option value="Itapoã" className="bg-surface">Itapoã</option>
+                  <option value="Jardim Botânico" className="bg-surface">Jardim Botânico</option>
+                  <option value="Lago Norte" className="bg-surface">Lago Norte</option>
+                  <option value="Lago Sul" className="bg-surface">Lago Sul</option>
+                  <option value="Núcleo Bandeirante" className="bg-surface">Núcleo Bandeirante</option>
+                  <option value="Paranoá" className="bg-surface">Paranoá</option>
+                  <option value="Park Way" className="bg-surface">Park Way</option>
+                  <option value="Planaltina" className="bg-surface">Planaltina</option>
+                  <option value="Recanto das Emas" className="bg-surface">Recanto das Emas</option>
+                  <option value="Riacho Fundo I e II" className="bg-surface">Riacho Fundo I e II</option>
+                  <option value="Samambaia" className="bg-surface">Samambaia</option>
+                  <option value="Santa Maria" className="bg-surface">Santa Maria</option>
+                  <option value="São Sebastião" className="bg-surface">São Sebastião</option>
+                  <option value="SCIA / Estrutural" className="bg-surface">SCIA / Estrutural</option>
+                  <option value="SIA / SOF Sul" className="bg-surface">SIA / SOF Sul</option>
+                  <option value="Sobradinho I e II" className="bg-surface">Sobradinho I e II</option>
+                  <option value="Sol Nascente / Pôr do Sol" className="bg-surface">Sol Nascente / Pôr do Sol</option>
+                  <option value="Sudoeste / Octogonal" className="bg-surface">Sudoeste / Octogonal</option>
+                  <option value="Noroeste" className="bg-surface">Noroeste</option>
+                  <option value="Taguatinga" className="bg-surface">Taguatinga</option>
+                  <option value="Varjão" className="bg-surface">Varjão</option>
+                  <option value="Vicente Pires" className="bg-surface">Vicente Pires</option>
+                  <option value="Águas Lindas de Goiás (Entorno)" className="bg-surface">Águas Lindas de Goiás (Entorno)</option>
+                  <option value="Cidade Ocidental (Entorno)" className="bg-surface">Cidade Ocidental (Entorno)</option>
+                  <option value="Formosa (Entorno)" className="bg-surface">Formosa (Entorno)</option>
+                  <option value="Luziânia (Entorno)" className="bg-surface">Luziânia (Entorno)</option>
+                  <option value="Novo Gama (Entorno)" className="bg-surface">Novo Gama (Entorno)</option>
+                  <option value="Planaltina de Goiás (Entorno)" className="bg-surface">Planaltina de Goiás (Entorno)</option>
+                  <option value="Santo Antônio do Descoberto (Entorno)" className="bg-surface">Santo Antônio do Descoberto (Entorno)</option>
+                  <option value="Valparaíso de Goiás (Entorno)" className="bg-surface">Valparaíso de Goiás (Entorno)</option>
                 </select>
               </div>
             </div>
@@ -420,7 +420,7 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
         {selectedNiche && (
           <div className="mt-8 pt-6 border-t border-white/10 space-y-4 animate-in fade-in duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-sm font-heading font-bold uppercase text-[#F7E540] flex items-center gap-2">
+              <span className="text-xs sm:text-sm font-heading font-bold uppercase text-accent-yellow flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 Briefing Pronto para Iniciar Atendimento:
               </span>
@@ -451,21 +451,21 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
 
         {/* MODAL DO CHAT ONLINE INTELIGENTE COM IA */}
         {isChatOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200">
-            <div className="w-full max-w-2xl bg-[#090B10] border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[580px]">
+          <div className="on-dark fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200">
+            <div className="w-full max-w-2xl bg-surface border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[580px]">
               {/* Header do Chat */}
               <div className="p-4 bg-gradient-to-r from-[#1C205C] via-[#303590] to-[#1C205C] border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="relative">
                     <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
-                      <Bot className="w-5 h-5 text-[#85BCD7]" />
+                      <Bot className="w-5 h-5 text-accent-cyan" />
                     </div>
                     <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#1C205C] animate-pulse" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white font-heading flex items-center gap-2">
                       Assistente Técnica Sinal Sign
-                      <span className="text-xs font-mono bg-white/20 px-2 py-0.5 rounded-full text-[#F7E540]">
+                      <span className="text-xs font-mono bg-white/20 px-2 py-0.5 rounded-full text-accent-yellow">
                         IA Ativa
                       </span>
                     </h4>
@@ -521,7 +521,7 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
                 })}
 
                 {isAiThinking && (
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#85BCD7] p-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-accent-cyan p-2">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     Assistente analisando detalhes do projeto...
                   </div>
@@ -555,7 +555,7 @@ Gostaria de falar com o atendimento técnico para receber o orçamento e agendar
                   disabled={isAiThinking || !inputMessage.trim()}
                   className="w-12 h-11 rounded-xl bg-[#303590] hover:bg-[#252a75] disabled:opacity-40 text-white flex items-center justify-center transition-all cursor-pointer border border-[#85BCD7]/30"
                 >
-                  <Send className="w-4 h-4 text-[#85BCD7]" />
+                  <Send className="w-4 h-4 text-accent-cyan" />
                 </button>
               </form>
             </div>

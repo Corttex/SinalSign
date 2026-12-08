@@ -329,12 +329,12 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] tabular-nums text-emerald-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 META MARKETING API v21.0 CONECTADA
               </span>
               {data?.social && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/30 text-[11px] font-mono text-fuchsia-200">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/30 text-[11px] tabular-nums text-fuchsia-200">
                   <Share2 className="w-3.5 h-3.5" />@{data.social.instagramUsername} •{" "}
                   {data.social.instagramFollowers.toLocaleString("pt-BR")} seguidores •{" "}
                   {data.social.instagramMediaCount} posts
@@ -346,7 +346,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
               {data?.account?.name || "CA01 - Sinal Sign (Meta Ads Ao Vivo)"}
             </h2>
             {data?.account && (
-              <p className="text-xs font-mono text-neutral-400">
+              <p className="text-xs tabular-nums text-neutral-400">
                 Conta: {data.account.id} • Total histórico investido:{" "}
                 <span className="text-white">
                   R$ {data.account.amountSpentTotalBrl.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
@@ -356,14 +356,14 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center p-1 rounded-xl bg-black/40 border border-white/10">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
+            <div className="flex items-center p-1 rounded-xl bg-black/40 border border-white/10 shrink-0">
               {PRESETS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => setPreset(p.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs tabular-nums transition-all whitespace-nowrap cursor-pointer ${
                     preset === p.id
                       ? "bg-[#D4AF37] text-black font-bold"
                       : "text-neutral-300 hover:text-white"
@@ -378,7 +378,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
               type="button"
               onClick={() => fetchMetaLive(preset)}
               disabled={loading}
-              className="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-mono text-white flex items-center gap-1.5 transition-all"
+              className="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs tabular-nums text-white flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-[#D4AF37] ${loading ? "animate-spin" : ""}`} />
               Sincronizar
@@ -388,7 +388,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
               type="button"
               onClick={handleExportReport}
               disabled={!data}
-              className="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-mono text-emerald-300 flex items-center gap-1.5 transition-all disabled:opacity-40"
+              className="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs tabular-nums text-emerald-300 flex items-center gap-1.5 transition-all disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Exportar .MD
@@ -397,23 +397,23 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
             <button
               type="button"
               onClick={() => setShowCreator((v) => !v)}
-              className="px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#F7E540] text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-[#D4AF37]/20 transition-all"
+              className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#F7E540] text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-[#D4AF37]/20 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              Subir Campanha Direto
+              Subir Campanha
             </button>
           </div>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs font-mono text-red-200 flex items-center gap-2">
+          <div className="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs tabular-nums text-red-200 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 text-red-400" />
             {error}
           </div>
         )}
 
         {createResult && (
-          <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-200 flex items-center gap-2">
+          <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs tabular-nums text-emerald-200 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
             {createResult}
           </div>
@@ -430,14 +430,14 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                 <Rocket className="w-4 h-4 text-[#D4AF37]" />
                 Lançar Nova Campanha + Conjunto DF Direto na Meta Ads API
               </h3>
-              <span className="text-[11px] font-mono text-neutral-400">
+              <span className="text-[11px] tabular-nums text-neutral-400">
                 Geo: Brasília/DF (lat -15.79, lon -47.88)
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="md:col-span-2 space-y-1">
-                <label className="text-[11px] font-mono text-neutral-300">Nome da Campanha</label>
+                <label className="text-[11px] tabular-nums text-neutral-300">Nome da Campanha</label>
                 <input
                   type="text"
                   required
@@ -448,7 +448,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-mono text-neutral-300">Objetivo</label>
+                <label className="text-[11px] tabular-nums text-neutral-300">Objetivo</label>
                 <select
                   value={objective}
                   onChange={(e) => setObjective(e.target.value)}
@@ -461,57 +461,57 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-mono text-neutral-300">Orçamento Diário (R$)</label>
+                <label className="text-[11px] tabular-nums text-neutral-300">Orçamento Diário (R$)</label>
                 <input
                   type="number"
                   min={6}
                   max={2000}
                   value={dailyBudgetBrl}
                   onChange={(e) => setDailyBudgetBrl(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white tabular-nums"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-mono text-neutral-300">Raio em Brasília/DF (km)</label>
+                <label className="text-[11px] tabular-nums text-neutral-300">Raio em Brasília/DF (km)</label>
                 <input
                   type="number"
                   min={10}
                   max={80}
                   value={radiusKm}
                   onChange={(e) => setRadiusKm(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white tabular-nums"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-neutral-300">Idade Mín.</label>
+                  <label className="text-[11px] tabular-nums text-neutral-300">Idade Mín.</label>
                   <input
                     type="number"
                     min={18}
                     max={65}
                     value={ageMin}
                     onChange={(e) => setAgeMin(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white tabular-nums"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-neutral-300">Idade Máx.</label>
+                  <label className="text-[11px] tabular-nums text-neutral-300">Idade Máx.</label>
                   <input
                     type="number"
                     min={18}
                     max={65}
                     value={ageMax}
                     onChange={(e) => setAgeMax(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 text-sm text-white tabular-nums"
                   />
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex items-center gap-3 text-xs tabular-nums">
                 <span className="text-neutral-400">Status ao publicar:</span>
                 <label className="flex items-center gap-1.5 text-amber-300 cursor-pointer">
                   <input
@@ -545,7 +545,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
 
         {/* 8 KPIs Minuciosos */}
         {loading && !data ? (
-          <div className="py-12 text-center text-xs font-mono text-neutral-400 flex items-center justify-center gap-2">
+          <div className="py-12 text-center text-xs tabular-nums text-neutral-400 flex items-center justify-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
             Puxando dados reais da Meta Marketing API...
           </div>
@@ -553,106 +553,106 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>INVESTIMENTO</span>
                   <DollarSign className="w-4 h-4 text-[#D4AF37]" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   R$ {data.summary.spend.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                 </div>
-                <div className="text-[10px] text-neutral-400 font-mono">
+                <div className="text-[10px] text-neutral-400 tabular-nums">
                   {data.summary.dateStart ? `${data.summary.dateStart} → ${data.summary.dateStop}` : preset}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>IMPRESSÕES</span>
                   <Eye className="w-4 h-4 text-sky-400" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   {data.summary.impressions.toLocaleString("pt-BR")}
                 </div>
-                <div className="text-[10px] text-sky-300 font-mono">
+                <div className="text-[10px] text-sky-300 tabular-nums">
                   CPM: R$ {data.summary.cpm.toFixed(2)}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>ALCANCE / FREQ.</span>
                   <Users className="w-4 h-4 text-indigo-400" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   {data.summary.reach.toLocaleString("pt-BR")}
                 </div>
-                <div className="text-[10px] text-indigo-300 font-mono">
+                <div className="text-[10px] text-indigo-300 tabular-nums">
                   Frequência: {data.summary.frequency.toFixed(2)}x
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>CLIQUES / CTR</span>
                   <MousePointerClick className="w-4 h-4 text-amber-400" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   {data.summary.clicks}{" "}
                   <span className="text-sm text-amber-300">({data.summary.ctr.toFixed(2)}%)</span>
                 </div>
-                <div className="text-[10px] text-neutral-400 font-mono">
+                <div className="text-[10px] text-neutral-400 tabular-nums">
                   CPC: R$ {data.summary.cpc.toFixed(2)} • Link: {data.summary.linkClicks}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-emerald-300">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-emerald-300">
                   <span>CONVERSAS WHATSAPP</span>
                   <MessageCircle className="w-4 h-4 text-emerald-400" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   {data.summary.conversations}
                 </div>
-                <div className="text-[10px] text-emerald-300 font-mono">
+                <div className="text-[10px] text-emerald-300 tabular-nums">
                   Conversas iniciadas (7d)
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>CUSTO / CONVERSA</span>
                   <TrendingUp className="w-4 h-4 text-[#D4AF37]" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   R$ {data.summary.costPerConversation.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-neutral-400 font-mono">
+                <div className="text-[10px] text-neutral-400 tabular-nums">
                   Meta ideal DF: &lt; R$ 12,00
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>ENGAJAMENTO</span>
                   <BarChart3 className="w-4 h-4 text-fuchsia-400" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   {data.summary.postEngagement}
                 </div>
-                <div className="text-[10px] text-fuchsia-300 font-mono">
+                <div className="text-[10px] text-fuchsia-300 tabular-nums">
                   Views vídeo: {data.summary.videoViews}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
                   <span>CAMPANHAS / ADSETS</span>
                   <Layers className="w-4 h-4 text-cyan-400" />
                 </div>
-                <div className="text-2xl font-bold font-mono text-white">
+                <div className="text-2xl font-bold font-heading tabular-nums text-white">
                   {data.campaigns.length} / {data.adsets.length}
                 </div>
-                <div className="text-[10px] text-cyan-300 font-mono">
+                <div className="text-[10px] text-cyan-300 tabular-nums">
                   Ativas: {data.campaigns.filter((c) => c.effectiveStatus === "ACTIVE").length}
                 </div>
               </div>
@@ -666,7 +666,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                     <BarChart3 className="w-4 h-4 text-[#D4AF37]" />
                     Evolução Diária (Investimento R$ &amp; Impressões)
                   </h3>
-                  <span className="text-[11px] font-mono text-neutral-400">
+                  <span className="text-[11px] tabular-nums text-neutral-400">
                     {data.dailySeries.length} dias com veiculação
                   </span>
                 </div>
@@ -682,7 +682,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                           className="flex-1 min-w-[38px] flex flex-col items-center gap-1.5 group"
                           title={`${day.date} | R$ ${day.spend.toFixed(2)} | ${day.impressions} impr. | ${day.clicks} cliques | ${day.conversations} conv.`}
                         >
-                          <div className="text-[9px] font-mono text-neutral-400 opacity-80">
+                          <div className="text-[9px] tabular-nums text-neutral-400 opacity-80">
                             R${day.spend.toFixed(0)}
                           </div>
                           <div className="w-full flex items-end justify-center gap-1 h-24">
@@ -695,7 +695,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                               style={{ height: `${imprH}%` }}
                             />
                           </div>
-                          <span className="text-[10px] font-mono text-neutral-400">
+                          <span className="text-[10px] tabular-nums text-neutral-400">
                             {day.date.slice(5)}
                           </span>
                         </div>
@@ -703,7 +703,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                     })}
                   </div>
                 ) : (
-                  <div className="py-10 text-center text-xs font-mono text-neutral-500">
+                  <div className="py-10 text-center text-xs tabular-nums text-neutral-500">
                     Sem veiculação diária registrada neste período.
                   </div>
                 )}
@@ -725,7 +725,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                         <div key={p.platform} className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
                             <span className="capitalize font-medium text-white">{p.platform}</span>
-                            <span className="font-mono text-neutral-300">
+                            <span className="tabular-nums text-neutral-300">
                               R$ {p.spend.toFixed(2)} ({pct}%)
                             </span>
                           </div>
@@ -735,7 +735,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                               style={{ width: `${Math.max(pct, 4)}%` }}
                             />
                           </div>
-                          <div className="flex justify-between text-[10px] font-mono text-neutral-400">
+                          <div className="flex justify-between text-[10px] tabular-nums text-neutral-400">
                             <span>{p.impressions.toLocaleString("pt-BR")} impr.</span>
                             <span>{p.clicks} cliques ({p.ctr.toFixed(2)}%)</span>
                             <span>{p.conversations} conv.</span>
@@ -745,7 +745,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                     })}
                   </div>
                 ) : (
-                  <div className="py-10 text-center text-xs font-mono text-neutral-500">
+                  <div className="py-10 text-center text-xs tabular-nums text-neutral-500">
                     Sem dados por plataforma neste período.
                   </div>
                 )}
@@ -758,14 +758,14 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                 <h3 className="text-sm font-semibold text-white">
                   Campanhas Reais na Conta Meta ({data.campaigns.length})
                 </h3>
-                <span className="text-[11px] font-mono text-neutral-400">
+                <span className="text-[11px] tabular-nums text-neutral-400">
                   Controle direto via Graph API
                 </span>
               </div>
 
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-[10px] font-mono uppercase text-neutral-400">
+                  <tr className="border-b border-white/10 text-[10px] tabular-nums uppercase text-neutral-400">
                     <th className="py-2.5 pr-3">Campanha</th>
                     <th className="py-2.5 px-2">Status</th>
                     <th className="py-2.5 px-2">Orç./Dia</th>
@@ -776,14 +776,14 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                     <th className="py-2.5 pl-2 text-right">Ação</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 font-mono">
+                <tbody className="divide-y divide-white/5 tabular-nums">
                   {data.campaigns.map((c) => {
                     const isActive = c.status === "ACTIVE";
                     return (
                       <tr key={c.id} className="hover:bg-white/[0.03]">
                         <td className="py-3 pr-3 font-sans">
                           <div className="font-semibold text-white">{c.name}</div>
-                          <div className="text-[10px] font-mono text-neutral-400">
+                          <div className="text-[10px] tabular-nums text-neutral-400">
                             {c.objective} • ID {c.id}
                           </div>
                         </td>
@@ -860,7 +860,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                   type="button"
                   onClick={handleGenerateAiReport}
                   disabled={generatingReport}
-                  className="px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#F7E540] text-black font-bold text-xs flex items-center gap-2 shadow-lg shadow-[#D4AF37]/20 transition-all disabled:opacity-60 shrink-0"
+                  className="px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#F7E540] text-black font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#D4AF37]/20 transition-all disabled:opacity-60 shrink-0 whitespace-nowrap cursor-pointer"
                 >
                   {generatingReport ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -874,7 +874,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
               {activeReport ? (
                 <div className="space-y-2">
                   {activeReportMeta && (
-                    <div className="text-[11px] font-mono text-emerald-300">
+                    <div className="text-[11px] tabular-nums text-emerald-300">
                       ✓ Gerado via {activeReportMeta}
                     </div>
                   )}
@@ -883,14 +883,14 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                   </div>
                 </div>
               ) : (
-                <div className="text-xs font-mono text-neutral-400">
+                <div className="text-xs tabular-nums text-neutral-400">
                   Clique em &ldquo;Gerar Relatório Completo IA&rdquo; para auditar as campanhas atuais e gerar recomendações prontas para enviar à cliente.
                 </div>
               )}
 
               {reportHistory.length > 0 && (
                 <div className="pt-2 border-t border-white/10 space-y-2">
-                  <div className="text-[11px] font-mono text-neutral-400 flex items-center gap-1.5">
+                  <div className="text-[11px] tabular-nums text-neutral-400 flex items-center gap-1.5">
                     <History className="w-3.5 h-3.5 text-[#D4AF37]" />
                     Últimos relatórios salvos ({reportHistory.length}/5):
                   </div>
@@ -905,7 +905,7 @@ ${activeReport || "Nenhum relatório de IA gerado ainda."}
                             `${rep.provider} • ${new Date(rep.createdAt).toLocaleString("pt-BR")}`
                           );
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[11px] font-mono text-neutral-300 transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[11px] tabular-nums text-neutral-300 transition-colors"
                       >
                         {new Date(rep.createdAt).toLocaleDateString("pt-BR")} • R${" "}
                         {rep.spend.toFixed(2)} • {rep.conversations} conv.

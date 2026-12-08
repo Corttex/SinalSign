@@ -139,20 +139,20 @@ export function PillarPageLayout({
       <FloatingNavbar whatsappUrl={whatsappUrl} />
 
       {/* Hero da Página Pilar */}
-      <section className="relative w-full overflow-hidden border-b border-white/10 bg-[#06070A] pt-28 md:pt-36 pb-16 md:pb-24">
+      <section className="on-dark relative w-full overflow-hidden border-b border-white/10 bg-canvas pt-28 md:pt-36 pb-16 md:pb-24">
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-6">
           {/* Trilha de Navegação Visual (Breadcrumbs Semânticos) */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-sans font-medium text-neutral-400">
-            <Link href="/" className="hover:text-[#85BCD7] transition-colors flex items-center gap-1">
+            <Link href="/" className="hover:text-accent-cyan transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5 text-neutral-400" />
               Início
             </Link>
             <ChevronRight className="w-3 h-3 text-neutral-600" />
-            <span className="text-[#85BCD7] font-semibold">{effectiveKeyword}</span>
+            <span className="text-accent-cyan font-semibold">{effectiveKeyword}</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-pill text-xs text-[#85BCD7] w-fit font-heading font-semibold border border-[#85BCD7]/30 backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-[#F7E540]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-pill text-xs text-accent-cyan w-fit font-heading font-semibold border border-[#85BCD7]/30 backdrop-blur-md">
+            <Sparkles className="w-3.5 h-3.5 text-accent-yellow" />
             {categoryBadge}
           </div>
 
@@ -172,15 +172,15 @@ export function PillarPageLayout({
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-full bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] text-white text-sm font-bold hover:opacity-95 transition-all flex items-center gap-3 border border-[#85BCD7]/40 shadow-xl shadow-[#303590]/50"
             >
-              <PhoneCall className="w-4 h-4 text-[#85BCD7]" />
+              <PhoneCall className="w-4 h-4 text-accent-cyan" />
               Falar com Engenheiro Técnico no WhatsApp
             </a>
             <a
               href="#especificacoes"
-              className="liquid-pill px-8 py-4 rounded-full text-sm font-semibold text-white hover:text-[#85BCD7] flex items-center gap-2 border border-white/20 backdrop-blur-md transition-colors"
+              className="liquid-pill px-8 py-4 rounded-full text-sm font-semibold text-white hover:text-accent-cyan flex items-center gap-2 border border-white/20 backdrop-blur-md transition-colors"
             >
               Especificações Técnicas
-              <ArrowRight className="w-4 h-4 text-[#85BCD7]" />
+              <ArrowRight className="w-4 h-4 text-accent-cyan" />
             </a>
           </div>
         </div>
@@ -207,7 +207,7 @@ export function PillarPageLayout({
                 </div>
               </div>
               <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#F7E540] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-accent-yellow shrink-0 mt-0.5" />
                 <div className="text-xs">
                   <strong className="block text-white font-heading text-sm mb-0.5">Garantia Formal de Acabamento</strong>
                   Materiais homologados resistentes à forte radiação solar e seca do DF.
@@ -218,7 +218,7 @@ export function PillarPageLayout({
 
           <div id="especificacoes" className="lg:col-span-5 liquid-glass p-8 space-y-6">
             <h3 className="text-xl font-bold text-white font-heading flex items-center gap-2 border-b border-white/10 pb-4">
-              <Cpu className="w-5 h-5 text-[#85BCD7]" />
+              <Cpu className="w-5 h-5 text-accent-cyan" />
               Ficha Técnica do Padrão Sinal Sign
             </h3>
 
@@ -232,7 +232,7 @@ export function PillarPageLayout({
             </div>
 
             <div className="pt-2">
-              <h4 className="text-xs font-heading font-bold uppercase text-[#85BCD7] mb-2 tracking-wider">Materiais & Ligas Utilizadas:</h4>
+              <h4 className="text-xs font-heading font-bold uppercase text-accent-cyan mb-2 tracking-wider">Materiais & Ligas Utilizadas:</h4>
               <div className="flex flex-wrap gap-1.5">
                 {materialsUsed.map((mat, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-white/[0.05] border border-white/10 text-xs font-sans text-neutral-300">
@@ -261,7 +261,7 @@ export function PillarPageLayout({
                 <span className="text-4xl font-black text-white/10 font-mono absolute top-4 right-4">
                   0{idx + 1}
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-[#303590]/40 border border-[#85BCD7]/30 flex items-center justify-center text-[#85BCD7] font-bold text-sm">
+                <div className="w-8 h-8 rounded-lg bg-[#303590]/40 border border-[#85BCD7]/30 flex items-center justify-center text-accent-cyan font-bold text-sm">
                   {idx + 1}
                 </div>
                 <h3 className="text-base font-bold text-white font-heading">{step.title}</h3>
@@ -287,7 +287,7 @@ export function PillarPageLayout({
               {cases.map((c, idx) => (
                 <div key={idx} className="liquid-glass overflow-hidden flex flex-col group">
                   {c.imageUrl && (
-                    <div className="relative h-56 w-full overflow-hidden bg-neutral-900 border-b border-white/10">
+                    <div className="on-dark relative h-56 w-full overflow-hidden bg-neutral-900 border-b border-white/10">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={c.imageUrl}
@@ -295,14 +295,14 @@ export function PillarPageLayout({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-xs font-heading font-semibold text-[#85BCD7]">
+                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-xs font-heading font-semibold text-accent-cyan">
                         {c.location}
                       </div>
                     </div>
                   )}
                   <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                     <div className="space-y-1">
-                      <span className="text-xs font-heading font-semibold text-[#E06196] uppercase">{c.niche}</span>
+                      <span className="text-xs font-heading font-semibold text-accent-pink uppercase">{c.niche}</span>
                       <h3 className="text-lg font-bold text-white font-heading">{c.clientName}</h3>
                       <p className="text-sm text-neutral-300 font-sans pt-2 leading-relaxed">
                         {c.specs}
@@ -313,7 +313,7 @@ export function PillarPageLayout({
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-[#85BCD7] hover:text-white flex items-center gap-1.5 pt-2 border-t border-white/10 transition-colors"
+                      className="text-xs font-semibold text-accent-cyan hover:text-white flex items-center gap-1.5 pt-2 border-t border-white/10 transition-colors"
                     >
                       Solicitar projeto similar para sua empresa
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -373,16 +373,16 @@ export function PillarPageLayout({
                 <span className="text-sm font-semibold text-neutral-300 group-hover:text-white font-sans">
                   {p.anchorText}
                 </span>
-                <ArrowRight className="w-4 h-4 text-[#85BCD7] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-accent-cyan opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
               </Link>
             ))}
           </div>
         </section>
 
         {/* CTA Final */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#303590]/40 via-[#06070A] to-[#1C205C]/50 border border-[#85BCD7]/30 p-8 md:p-12 text-center flex flex-col items-center gap-6 shadow-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-heading font-semibold text-[#85BCD7]">
-            <MapPin className="w-3.5 h-3.5 text-[#E06196]" />
+        <section className="on-dark relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#303590]/40 via-[#06070A] to-[#1C205C]/50 border border-[#85BCD7]/30 p-8 md:p-12 text-center flex flex-col items-center gap-6 shadow-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-heading font-semibold text-accent-cyan">
+            <MapPin className="w-3.5 h-3.5 text-accent-pink" />
             Atendimento Técnico Presencial em Todo o DF
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white font-heading max-w-2xl">
@@ -395,9 +395,9 @@ export function PillarPageLayout({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-10 py-4 rounded-full bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] text-white text-sm font-bold hover:opacity-95 transition-all flex items-center gap-3 border border-[#85BCD7]/40 shadow-xl shadow-[#303590]/50"
+            className="cta-contrast px-10 py-4 rounded-full bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] text-white text-sm font-bold hover:opacity-95 transition-all flex items-center gap-3 border border-[#85BCD7]/40 shadow-xl shadow-[#303590]/50"
           >
-            <PhoneCall className="w-4 h-4 text-[#85BCD7]" />
+            <PhoneCall className="w-4 h-4 text-accent-cyan" />
             Solicitar Orçamento no WhatsApp: (61) 98485-3485
           </a>
         </section>

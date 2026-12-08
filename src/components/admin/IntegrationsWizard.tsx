@@ -129,77 +129,77 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
   return (
     <div className="flex flex-col gap-6">
       {/* Navegação em Abas do Wizard */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
         <button
           onClick={() => setActiveTab("google-cloud")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all flex items-center gap-2 ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === "google-cloud"
               ? "bg-[#D4AF37] text-neutral-950 shadow-md font-bold"
               : "text-neutral-400 hover:text-white hover:bg-white/5"
           }`}
         >
-          <Code2 className="w-4 h-4" />
-          1. Google Cloud Developers (753278734742)
+          <Code2 className="w-4 h-4 shrink-0" />
+          <span>1. Google Cloud</span>
         </button>
 
         <button
           onClick={() => setActiveTab("search-console")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all flex items-center gap-2 ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === "search-console"
               ? "bg-[#D4AF37] text-neutral-950 shadow-md font-bold"
               : "text-neutral-400 hover:text-white hover:bg-white/5"
           }`}
         >
-          <Search className="w-4 h-4" />
-          2. Google Search Console &amp; Sitemap
+          <Search className="w-4 h-4 shrink-0" />
+          <span>2. Search Console</span>
         </button>
 
         <button
           onClick={() => setActiveTab("google-ads")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all flex items-center gap-2 ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === "google-ads"
               ? "bg-[#D4AF37] text-neutral-950 shadow-md font-bold"
               : "text-neutral-400 hover:text-white hover:bg-white/5"
           }`}
         >
-          <Flame className="w-4 h-4" />
-          3. Google Ads &amp; GA4
+          <Flame className="w-4 h-4 shrink-0" />
+          <span>3. Google Ads &amp; GA4</span>
         </button>
 
         <button
           onClick={() => setActiveTab("meta")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all flex items-center gap-2 ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === "meta"
               ? "bg-[#D4AF37] text-neutral-950 shadow-md font-bold"
               : "text-neutral-400 hover:text-white hover:bg-white/5"
           }`}
         >
-          <Share2 className="w-4 h-4" />
-          4. Meta Ads &amp; CAPI
+          <Share2 className="w-4 h-4 shrink-0" />
+          <span>4. Meta &amp; CAPI</span>
         </button>
 
         <button
           onClick={() => setActiveTab("webhooks")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all flex items-center gap-2 ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === "webhooks"
               ? "bg-[#D4AF37] text-neutral-950 shadow-md font-bold"
               : "text-neutral-400 hover:text-white hover:bg-white/5"
           }`}
         >
-          <Terminal className="w-4 h-4" />
-          5. Webhooks de Retorno
+          <Terminal className="w-4 h-4 shrink-0" />
+          <span>5. Webhooks</span>
         </button>
 
         <button
           onClick={() => setActiveTab("keys")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold transition-all flex items-center gap-2 ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === "keys"
               ? "bg-[#85BCD7] text-neutral-950 shadow-md font-bold"
               : "text-[#85BCD7] hover:text-white hover:bg-[#85BCD7]/10"
           }`}
         >
-          <Key className="w-4 h-4" />
-          Chaves &amp; Tokens Ativos
+          <Key className="w-4 h-4 shrink-0" />
+          <span>6. Chaves Ativas</span>
         </button>
       </div>
 
@@ -227,7 +227,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
           }`}
         >
           <div className="flex items-center gap-2">
-            <span className="font-bold uppercase font-mono">[{testResult.target}]:</span>
+            <span className="font-bold uppercase tabular-nums">[{testResult.target}]:</span>
             <span>{testResult.message}</span>
           </div>
           <button onClick={() => setTestResult(null)} className="underline text-xs shrink-0 ml-4">
@@ -242,18 +242,18 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
           <div className="liquid-glass p-6 sm:p-8 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
-                  Google Cloud Console • ID 753278734742
+                <span className="text-xs tabular-nums uppercase tracking-widest text-[#D4AF37]">
+                  Google Cloud Console • sinalsign-webpage (1068098154989)
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-white font-heading mt-1">
                   Configuração no Google Cloud Developers
                 </h2>
               </div>
               <a
-                href="https://console.cloud.google.com/home/dashboard?project=753278734742"
+                href="https://console.cloud.google.com/home/dashboard?project=sinalsign-webpage"
                 target="_blank"
                 rel="noreferrer"
-                className="liquid-pill px-4 py-2 rounded-xl text-xs font-heading font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1.5 shrink-0"
+                className="liquid-pill px-4 py-2 rounded-xl text-xs font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1.5 shrink-0"
               >
                 Abrir Projeto no Google Cloud <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -264,15 +264,15 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                 <div>
                   <span className="text-neutral-500 text-xs block">Nome do Projeto:</span>
-                  <span className="text-white font-semibold font-mono">SinalSign</span>
+                  <span className="text-white font-semibold tabular-nums">SinalSign WEBpage</span>
                 </div>
                 <div>
                   <span className="text-neutral-500 text-xs block">Project ID:</span>
-                  <span className="text-white font-semibold font-mono">projects/753278734742</span>
+                  <span className="text-white font-semibold tabular-nums">sinalsign-webpage</span>
                 </div>
                 <div>
                   <span className="text-neutral-500 text-xs block">Número do Projeto:</span>
-                  <span className="text-[#D4AF37] font-semibold font-mono">753278734742</span>
+                  <span className="text-[#D4AF37] font-semibold tabular-nums">1068098154989</span>
                 </div>
               </div>
             </div>
@@ -290,7 +290,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                       Google Generative Language API
                     </span>
                     <a
-                      href="https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com?project=753278734742"
+                      href="https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com?project=sinalsign-webpage"
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-[#85BCD7] hover:underline flex items-center gap-1"
@@ -310,7 +310,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                       Google Analytics Data API
                     </span>
                     <a
-                      href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com?project=753278734742"
+                      href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com?project=sinalsign-webpage"
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-[#85BCD7] hover:underline flex items-center gap-1"
@@ -330,7 +330,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                       Google Search Console API
                     </span>
                     <a
-                      href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com?project=753278734742"
+                      href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com?project=sinalsign-webpage"
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-[#85BCD7] hover:underline flex items-center gap-1"
@@ -347,19 +347,19 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-white flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      Criar Conta de Serviço (Para Sincronização)
+                      Google Ads API &amp; OAuth2 (Em Produção)
                     </span>
                     <a
-                      href="https://console.cloud.google.com/iam-admin/serviceaccounts?project=753278734742"
+                      href="https://console.cloud.google.com/apis/library/googleads.googleapis.com?project=sinalsign-webpage"
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-[#85BCD7] hover:underline flex items-center gap-1"
                     >
-                      Criar <ExternalLink className="w-3 h-3" />
+                      Abrir <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                   <p className="text-xs text-neutral-400">
-                    Crie uma conta de serviço chamada <code className="text-amber-300">sinalsign-analytics</code>, dê papel de Leitor e adicione o e-mail dela como usuário com permissão de leitura no seu GA4 e Search Console.
+                    Adicione os escopos <code className="text-amber-300">analytics.readonly</code>, <code className="text-amber-300">webmasters.readonly</code> e <code className="text-amber-300">adwords</code> em Acesso a dados e publique o app em Público-alvo para o Refresh Token não expirar em 7 dias.
                   </p>
                 </div>
               </div>
@@ -373,7 +373,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
         <div className="liquid-glass p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-xs tabular-nums uppercase tracking-widest text-[#D4AF37]">
                 Indexação Orgânica &amp; Sitemap
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-white font-heading mt-1">
@@ -384,7 +384,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
               href="https://search.google.com/search-console?resource_id=https://sinalsign.com.br"
               target="_blank"
               rel="noreferrer"
-              className="liquid-pill px-4 py-2 rounded-xl text-xs font-heading font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1.5 shrink-0"
+              className="liquid-pill px-4 py-2 rounded-xl text-xs font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1.5 shrink-0"
             >
               Abrir Search Console <ExternalLink className="w-3.5 h-3.5" />
             </a>
@@ -412,7 +412,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 <p className="text-xs text-neutral-400 leading-relaxed">
                   No menu lateral esquerdo, clique em <strong>Sitemaps</strong>. No campo de adicionar, digite a URL abaixo e clique em Enviar:
                 </p>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-emerald-400">
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-black/40 border border-white/10 tabular-nums text-xs text-emerald-400">
                   <span>https://sinalsign.com.br/sitemap.xml</span>
                   <button
                     onClick={() => handleCopy("https://sinalsign.com.br/sitemap.xml", "sitemap")}
@@ -444,7 +444,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
         <div className="liquid-glass p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-xs tabular-nums uppercase tracking-widest text-[#D4AF37]">
                 Campanhas &amp; Rastreamento
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-white font-heading mt-1">
@@ -456,7 +456,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 href="https://ads.google.com"
                 target="_blank"
                 rel="noreferrer"
-                className="liquid-pill px-3 py-1.5 rounded-xl text-xs font-heading font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1 shrink-0"
+                className="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1 shrink-0"
               >
                 Google Ads <ExternalLink className="w-3 h-3" />
               </a>
@@ -464,7 +464,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 href="https://analytics.google.com"
                 target="_blank"
                 rel="noreferrer"
-                className="liquid-pill px-3 py-1.5 rounded-xl text-xs font-heading font-bold text-[#F7E540] hover:text-white border border-[#F7E540]/30 flex items-center gap-1 shrink-0"
+                className="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-[#F7E540] hover:text-white border border-[#F7E540]/30 flex items-center gap-1 shrink-0"
               >
                 GA4 <ExternalLink className="w-3 h-3" />
               </a>
@@ -506,7 +506,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
         <div className="liquid-glass p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-xs tabular-nums uppercase tracking-widest text-[#D4AF37]">
                 Facebook, Instagram &amp; Conversions API
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-white font-heading mt-1">
@@ -517,7 +517,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
               href="https://developers.facebook.com/apps"
               target="_blank"
               rel="noreferrer"
-              className="liquid-pill px-4 py-2 rounded-xl text-xs font-heading font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1.5 shrink-0"
+              className="liquid-pill px-4 py-2 rounded-xl text-xs font-bold text-[#85BCD7] hover:text-white border border-[#85BCD7]/30 flex items-center gap-1.5 shrink-0"
             >
               Meta for Developers <ExternalLink className="w-3.5 h-3.5" />
             </a>
@@ -562,14 +562,14 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
         <div className="liquid-glass p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-xs tabular-nums uppercase tracking-widest text-[#D4AF37]">
                 Captura Automática em Tempo Real
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-white font-heading mt-1">
                 Endpoints de Webhook para Leads e Notificações
               </h2>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 text-xs tabular-nums">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               ROTA ATIVA &amp; PRONTA
             </div>
@@ -578,7 +578,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
               <div className="text-sm font-semibold text-white">URL do Webhook Receptor de Leads:</div>
-              <div className="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-[#85BCD7]">
+              <div className="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/10 tabular-nums text-xs text-[#85BCD7]">
                 <span>https://sinalsign.com.br/api/webhooks/leads</span>
                 <button
                   onClick={() => handleCopy("https://sinalsign.com.br/api/webhooks/leads", "wh-url")}
@@ -595,7 +595,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-2">
                 <div className="text-xs text-neutral-400">Meta Webhook Token de Verificação:</div>
-                <div className="flex items-center justify-between p-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-amber-300">
+                <div className="flex items-center justify-between p-2 rounded-lg bg-black/40 border border-white/10 tabular-nums text-xs text-amber-300">
                   <span>sinalsign_webhook_secret_2026</span>
                   <button
                     onClick={() => handleCopy("sinalsign_webhook_secret_2026", "wh-tok")}
@@ -631,7 +631,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
         <div className="liquid-glass p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-xs tabular-nums uppercase tracking-widest text-[#D4AF37]">
                 Chaves Transparentes &amp; Editáveis
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-white font-heading mt-1">
@@ -641,7 +641,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="liquid-pill px-6 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold text-neutral-950 bg-[#D4AF37] hover:bg-[#F7E540] flex items-center gap-2 shrink-0 transition-all shadow-lg"
+              className="liquid-pill px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-neutral-950 bg-[#D4AF37] hover:bg-[#F7E540] flex items-center gap-2 shrink-0 transition-all shadow-lg"
             >
               {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Salvar Alterações
@@ -657,7 +657,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                   type="button"
                   onClick={() => handleTestConnection("GEMINI")}
                   disabled={testingTarget === "GEMINI"}
-                  className="px-2.5 py-1 rounded bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#D4AF37] text-[11px] font-bold font-mono transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 rounded bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#D4AF37] text-[11px] font-bold tabular-nums transition-colors flex items-center gap-1"
                 >
                   {testingTarget === "GEMINI" ? <RefreshCw className="w-3 h-3 animate-spin" /> : "Testar Chave Agora"}
                 </button>
@@ -666,7 +666,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.geminiApiKey}
                 onChange={(e) => setForm({ ...form, geminiApiKey: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="Insira sua chave Gemini..."
               />
               <span className="text-[11px] text-neutral-400 block">
@@ -682,7 +682,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                   type="button"
                   onClick={() => handleTestConnection("OPENROUTER")}
                   disabled={testingTarget === "OPENROUTER"}
-                  className="px-2.5 py-1 rounded bg-[#85BCD7]/20 hover:bg-[#85BCD7]/30 text-[#85BCD7] text-[11px] font-bold font-mono transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 rounded bg-[#85BCD7]/20 hover:bg-[#85BCD7]/30 text-[#85BCD7] text-[11px] font-bold tabular-nums transition-colors flex items-center gap-1"
                 >
                   {testingTarget === "OPENROUTER" ? <RefreshCw className="w-3 h-3 animate-spin" /> : "Testar Chave Agora"}
                 </button>
@@ -691,7 +691,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.openrouterApiKey}
                 onChange={(e) => setForm({ ...form, openrouterApiKey: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#85BCD7]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#85BCD7]"
                 placeholder="Insira sua chave OpenRouter..."
               />
               <span className="text-[11px] text-neutral-400 block">
@@ -707,7 +707,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                   type="button"
                   onClick={() => handleTestConnection("GROQ")}
                   disabled={testingTarget === "GROQ"}
-                  className="px-2.5 py-1 rounded bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 text-[11px] font-bold font-mono transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 rounded bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 text-[11px] font-bold tabular-nums transition-colors flex items-center gap-1"
                 >
                   {testingTarget === "GROQ" ? <RefreshCw className="w-3 h-3 animate-spin" /> : "Testar Chave Agora"}
                 </button>
@@ -716,7 +716,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.groqApiKey}
                 onChange={(e) => setForm({ ...form, groqApiKey: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="Insira sua chave Groq..."
               />
               <span className="text-[11px] text-neutral-400 block">
@@ -732,7 +732,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                   type="button"
                   onClick={() => handleTestConnection("GOOGLE")}
                   disabled={testingTarget === "GOOGLE"}
-                  className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold font-mono transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold tabular-nums transition-colors flex items-center gap-1"
                 >
                   {testingTarget === "GOOGLE" ? <RefreshCw className="w-3 h-3 animate-spin" /> : "Validar Tag"}
                 </button>
@@ -741,7 +741,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.ga4MeasurementId}
                 onChange={(e) => setForm({ ...form, ga4MeasurementId: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="G-XXXXXXXXXX"
               />
               <span className="text-[11px] text-neutral-400 block">
@@ -756,7 +756,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.googleAdsId}
                 onChange={(e) => setForm({ ...form, googleAdsId: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="AW-XXXXXXXXX"
               />
             </div>
@@ -768,7 +768,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.googleAdsConversionLabel}
                 onChange={(e) => setForm({ ...form, googleAdsConversionLabel: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="Ex: AbCdEfGhIjK"
               />
             </div>
@@ -780,7 +780,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.metaPixelId}
                 onChange={(e) => setForm({ ...form, metaPixelId: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="Ex: 123456789012345"
               />
             </div>
@@ -793,7 +793,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                   type="button"
                   onClick={() => handleTestConnection("META")}
                   disabled={testingTarget === "META"}
-                  className="px-2.5 py-1 rounded bg-[#85BCD7]/20 hover:bg-[#85BCD7]/30 text-[#85BCD7] text-[11px] font-bold font-mono transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 rounded bg-[#85BCD7]/20 hover:bg-[#85BCD7]/30 text-[#85BCD7] text-[11px] font-bold tabular-nums transition-colors flex items-center gap-1"
                 >
                   {testingTarget === "META" ? <RefreshCw className="w-3 h-3 animate-spin" /> : "Testar Token Meta"}
                 </button>
@@ -802,7 +802,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
                 type="text"
                 value={form.metaCapiToken}
                 onChange={(e) => setForm({ ...form, metaCapiToken: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white tabular-nums text-xs focus:outline-none focus:border-[#D4AF37]"
                 placeholder="EAAB..."
               />
             </div>
@@ -812,7 +812,7 @@ export function IntegrationsWizard({ initialIntegrations }: Props) {
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="liquid-pill px-8 py-3 rounded-xl text-sm font-heading font-bold text-neutral-950 bg-[#D4AF37] hover:bg-[#F7E540] flex items-center gap-2 transition-all shadow-lg"
+              className="liquid-pill px-8 py-3 rounded-xl text-sm font-bold text-neutral-950 bg-[#D4AF37] hover:bg-[#F7E540] flex items-center gap-2 transition-all shadow-lg"
             >
               {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Salvar Todas as Configurações

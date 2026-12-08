@@ -262,54 +262,54 @@ export function SeoStructureManager({
   return (
     <div className="space-y-8">
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-[#303590] border border-[#85BCD7] text-white text-sm font-heading font-semibold shadow-2xl flex items-center gap-2.5">
+        <div className="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-[#303590] border border-[#85BCD7] text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5">
           <CheckCircle2 className="w-5 h-5 text-[#F7E540] shrink-0" />
           <span>{toast}</span>
         </div>
       )}
 
       {/* Barra Superior de Status de SEO & Sub-abas */}
-      <div className="liquid-glass p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="liquid-glass p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
           <button
             type="button"
             onClick={() => setSubTab("PAGES")}
-            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer transition-all ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center sm:justify-start gap-2 cursor-pointer transition-all whitespace-nowrap ${
               subTab === "PAGES"
                 ? "bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg"
                 : "liquid-pill text-neutral-300 hover:text-white"
             }`}
           >
-            <Layers className="w-4 h-4 text-[#85BCD7]" />
-            SEO por Página ({pages.length} URLs) + Sugestor IA
+            <Layers className="w-4 h-4 text-[#85BCD7] shrink-0" />
+            <span>SEO por Página ({pages.length} URLs) + IA</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSubTab("GLOBAL")}
-            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer transition-all ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center sm:justify-start gap-2 cursor-pointer transition-all whitespace-nowrap ${
               subTab === "GLOBAL"
                 ? "bg-[#303590] text-white border border-[#85BCD7]/60 shadow-lg"
                 : "liquid-pill text-neutral-300 hover:text-white"
             }`}
           >
-            <Globe className="w-4 h-4 text-[#F7E540]" />
-            SEO Global, NAP (Google Meu Negócio), Schema &amp; Search Console
+            <Globe className="w-4 h-4 text-[#F7E540] shrink-0" />
+            <span>SEO Global, NAP, Schema &amp; GSC</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-4 text-xs sm:text-sm">
+        <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm shrink-0">
           <div className="px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span className="text-neutral-300">Saúde Média SEO:</span>
-            <strong className="text-emerald-400 font-heading">{avgScore}/100</strong>
+            <strong className="text-emerald-400">{avgScore}/100</strong>
           </div>
 
           <a
             href="/sitemap.xml"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-heading font-semibold text-[#85BCD7] hover:text-white flex items-center gap-1"
+            className="text-xs font-semibold text-[#85BCD7] hover:text-white flex items-center gap-1"
           >
             Ver Sitemap.xml <ExternalLink className="w-3.5 h-3.5" />
           </a>
@@ -382,15 +382,15 @@ export function SeoStructureManager({
                     }`}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-mono text-[#85BCD7] truncate">{p.slugPath}</div>
-                      <div className="text-sm font-bold text-white font-heading truncate mt-0.5">
+                      <div className="text-xs tabular-nums text-[#85BCD7] truncate">{p.slugPath}</div>
+                      <div className="text-sm font-bold text-white truncate mt-0.5">
                         {p.primaryKeyword || p.h1Title}
                       </div>
                       <div className="text-xs text-neutral-400 truncate mt-0.5">{p.metaTitle}</div>
                     </div>
 
                     <span
-                      className={`px-2 py-0.5 rounded-full text-xs font-heading font-bold shrink-0 ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${
                         score >= 80
                           ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
                           : score >= 60
@@ -411,20 +411,20 @@ export function SeoStructureManager({
             {/* Preview em Tempo Real de Como Aparece no Google */}
             <div className="liquid-glass p-6 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                <span className="text-xs font-bold uppercase text-[#85BCD7]">
                   Simulação em Tempo Real no Google (SERP Preview)
                 </span>
                 <a
                   href={currentPage?.slugPath || "/"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-heading font-semibold text-[#F7E540] hover:underline flex items-center gap-1"
+                  className="text-xs font-semibold text-[#F7E540] hover:underline flex items-center gap-1"
                 >
                   Abrir Página no Site <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#101218] border border-white/10 space-y-1">
+              <div className="on-dark p-4 rounded-2xl bg-[#101218] border border-white/10 space-y-1">
                 <div className="text-xs text-neutral-400 flex items-center gap-1.5">
                   <span className="w-5 h-5 rounded-full bg-[#303590] text-white flex items-center justify-center text-[10px] font-bold">
                     SS
@@ -455,25 +455,25 @@ export function SeoStructureManager({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
                   <button
                     type="button"
                     onClick={handleRunAiPageAnalysis}
                     disabled={isAnalyzingAi}
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer shadow-lg"
+                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#303590] via-[#1C205C] to-[#303590] border border-[#85BCD7]/60 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg whitespace-nowrap"
                   >
                     {isAnalyzingAi ? (
                       <Loader2 className="w-4 h-4 animate-spin text-[#F7E540]" />
                     ) : (
                       <Bot className="w-4 h-4 text-[#F7E540]" />
                     )}
-                    Analisar &amp; Sugerir com IA
+                    Analisar &amp; Sugerir IA
                   </button>
 
                   <button
                     type="submit"
                     disabled={isSavingPage}
-                    className="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-xs sm:text-sm font-heading font-bold flex items-center gap-2 cursor-pointer shadow-lg"
+                    className="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg whitespace-nowrap"
                   >
                     {isSavingPage ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -488,11 +488,11 @@ export function SeoStructureManager({
               {/* Meta Title */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                  <label className="text-xs font-bold uppercase text-[#85BCD7]">
                     Meta Title (Título na Aba e no Google)
                   </label>
                   <span
-                    className={`text-xs font-mono ${
+                    className={`text-xs tabular-nums ${
                       metaTitle.length > 68 || metaTitle.length < 35
                         ? "text-amber-400 font-bold"
                         : "text-emerald-400"
@@ -512,11 +512,11 @@ export function SeoStructureManager({
               {/* Meta Description */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-heading font-bold uppercase text-[#85BCD7]">
+                  <label className="text-xs font-bold uppercase text-[#85BCD7]">
                     Meta Description (Resumo persuasivo na busca)
                   </label>
                   <span
-                    className={`text-xs font-mono ${
+                    className={`text-xs tabular-nums ${
                       metaDescription.length > 168 || metaDescription.length < 110
                         ? "text-amber-400 font-bold"
                         : "text-emerald-400"
@@ -536,7 +536,7 @@ export function SeoStructureManager({
               {/* H1 Principal e Palavra-chave foco */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                 <div className="md:col-span-7 space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-[#F7E540]">
+                  <label className="text-xs font-bold uppercase text-[#F7E540]">
                     Título H1 Visível na Página
                   </label>
                   <input
@@ -548,7 +548,7 @@ export function SeoStructureManager({
                 </div>
 
                 <div className="md:col-span-5 space-y-1.5">
-                  <label className="text-xs font-heading font-bold uppercase text-[#E06196]">
+                  <label className="text-xs font-bold uppercase text-[#E06196]">
                     Palavra-Chave Principal (Breadcrumb / Schema)
                   </label>
                   <input
@@ -562,7 +562,7 @@ export function SeoStructureManager({
 
               {/* Subtítulo Hero */}
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                <label className="text-xs font-bold uppercase text-neutral-300">
                   Subtítulo Técnico da Hero (Abaixo do H1)
                 </label>
                 <textarea
@@ -575,7 +575,7 @@ export function SeoStructureManager({
 
               {/* Palavras-chave secundárias */}
               <div className="space-y-1.5">
-                <label className="text-xs font-heading font-bold uppercase text-neutral-300">
+                <label className="text-xs font-bold uppercase text-neutral-300">
                   Palavras-Chave Secundárias (Separadas por vírgula)
                 </label>
                 <input
@@ -588,7 +588,7 @@ export function SeoStructureManager({
 
               {/* FAQ Extra Estruturada (Para Rich Snippets e IAs) */}
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
-                <span className="text-xs font-heading font-bold uppercase text-emerald-400 block">
+                <span className="text-xs font-bold uppercase text-emerald-400 block">
                   Pergunta &amp; Resposta Extra de FAQ (Injetada na Página e no Schema JSON-LD para IAs):
                 </span>
                 <input
@@ -610,7 +610,7 @@ export function SeoStructureManager({
               {/* Controles de Sitemap e Indexação */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     Prioridade no Sitemap (0.1 a 1.0)
                   </label>
                   <input
@@ -625,7 +625,7 @@ export function SeoStructureManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
                     Frequência no Sitemap
                   </label>
                   <select
@@ -640,7 +640,7 @@ export function SeoStructureManager({
                 </div>
 
                 <div className="flex items-end pb-1">
-                  <label className="flex items-center gap-2.5 cursor-pointer text-sm text-white font-heading font-semibold">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-sm text-white font-semibold">
                     <input
                       type="checkbox"
                       checked={indexable}
@@ -660,7 +660,7 @@ export function SeoStructureManager({
                   <Sparkles className="w-5 h-5 text-[#F7E540]" />
                   Diagnóstico Técnico &amp; Sugestões via IA para {currentPage?.slugPath}
                 </h3>
-                <span className="text-xs font-heading font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#85BCD7]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#85BCD7]">
                   {usedGeminiFlag || hasGeminiKey ? "Google Gemini 2.0 Flash" : "Motor SEO Técnico DF"}
                 </span>
               </div>
@@ -678,7 +678,7 @@ export function SeoStructureManager({
                       <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     )}
                     <div className="text-xs space-y-0.5">
-                      <div className="font-heading font-bold text-white">{chk.label}</div>
+                      <div className="font-bold text-white">{chk.label}</div>
                       <div className="text-neutral-400 font-sans">{chk.tip}</div>
                     </div>
                   </div>
@@ -688,8 +688,8 @@ export function SeoStructureManager({
               {/* Sugestões Geradas pela IA com Botão "Aplicar" em 1 Clique */}
               {aiSuggestions ? (
                 <div className="space-y-5 pt-3 border-t border-white/10">
-                  <div className="p-4 rounded-2xl bg-[#303590]/30 border border-[#85BCD7]/40 text-sm text-neutral-100 leading-relaxed">
-                    <strong className="text-[#F7E540] block font-heading text-xs uppercase mb-1">
+                  <div className="p-4 rounded-2xl bg-[#303590]/30 border border-[#85BCD7]/40 text-sm text-neutral-200 leading-relaxed">
+                    <strong className="text-[#F7E540] block text-xs uppercase mb-1">
                       Parecer da IA para Subir ao Top 1:
                     </strong>
                     {aiSuggestions.diagnosisSummary}
@@ -697,7 +697,7 @@ export function SeoStructureManager({
 
                   {/* Opções de Meta Title sugeridas */}
                   <div className="space-y-2">
-                    <span className="text-xs font-heading font-bold uppercase text-[#85BCD7] block">
+                    <span className="text-xs font-bold uppercase text-[#85BCD7] block">
                       Sugestões de Meta Title (Clique em &ldquo;Usar Este&rdquo; para preencher acima):
                     </span>
                     {aiSuggestions.suggestedTitles.map((t, i) => (
@@ -707,7 +707,7 @@ export function SeoStructureManager({
                       >
                         <div className="text-sm text-white font-sans">
                           {t}{" "}
-                          <span className="text-xs font-mono text-neutral-400">
+                          <span className="text-xs tabular-nums text-neutral-400">
                             ({t.length} chars)
                           </span>
                         </div>
@@ -727,7 +727,7 @@ export function SeoStructureManager({
 
                   {/* Opções de Meta Description sugeridas */}
                   <div className="space-y-2">
-                    <span className="text-xs font-heading font-bold uppercase text-[#F7E540] block">
+                    <span className="text-xs font-bold uppercase text-[#F7E540] block">
                       Sugestões de Meta Description (Alto CTR):
                     </span>
                     {aiSuggestions.suggestedDescriptions.map((d, i) => (
@@ -737,7 +737,7 @@ export function SeoStructureManager({
                       >
                         <div className="text-sm text-neutral-200 font-sans">
                           {d}{" "}
-                          <span className="text-xs font-mono text-neutral-400">
+                          <span className="text-xs tabular-nums text-neutral-400">
                             ({d.length} chars)
                           </span>
                         </div>
@@ -759,7 +759,7 @@ export function SeoStructureManager({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-heading font-bold uppercase text-[#E06196]">
+                        <span className="text-xs font-bold uppercase text-[#E06196]">
                           H1 &amp; Subtítulo Sugeridos
                         </span>
                         <button
@@ -774,7 +774,7 @@ export function SeoStructureManager({
                           Aplicar H1 + Subtítulo
                         </button>
                       </div>
-                      <div className="text-sm font-bold text-white font-heading">
+                      <div className="text-sm font-bold text-white">
                         {aiSuggestions.suggestedH1}
                       </div>
                       <div className="text-xs text-neutral-300">{aiSuggestions.suggestedSubtitle}</div>
@@ -782,7 +782,7 @@ export function SeoStructureManager({
 
                     <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-heading font-bold uppercase text-emerald-400">
+                        <span className="text-xs font-bold uppercase text-emerald-400">
                           FAQ Extra p/ Rich Snippet &amp; IAs
                         </span>
                         <button
@@ -798,7 +798,7 @@ export function SeoStructureManager({
                           Aplicar FAQ + Keywords
                         </button>
                       </div>
-                      <div className="text-sm font-bold text-white font-heading">
+                      <div className="text-sm font-bold text-white">
                         {aiSuggestions.suggestedFaqQuestion}
                       </div>
                       <div className="text-xs text-neutral-300">
@@ -836,7 +836,7 @@ export function SeoStructureManager({
             <button
               type="submit"
               disabled={isSavingGlobal}
-              className="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-sm font-heading font-bold flex items-center gap-2 cursor-pointer shadow-lg"
+              className="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-black text-sm font-bold flex items-center gap-2 cursor-pointer shadow-lg"
             >
               {isSavingGlobal ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Salvar Estrutura Global de SEO
@@ -845,7 +845,7 @@ export function SeoStructureManager({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
-              <label className="text-xs font-heading font-bold uppercase text-[#85BCD7] block mb-1">
+              <label className="text-xs font-bold uppercase text-[#85BCD7] block mb-1">
                 Nome Fantasia (Marca)
               </label>
               <input
@@ -857,7 +857,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-bold uppercase text-[#85BCD7] block mb-1">
+              <label className="text-xs font-bold uppercase text-[#85BCD7] block mb-1">
                 Razão Social (Idêntica ao CNPJ/Maps)
               </label>
               <input
@@ -869,7 +869,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-bold uppercase text-[#85BCD7] block mb-1">
+              <label className="text-xs font-bold uppercase text-[#85BCD7] block mb-1">
                 CNPJ Oficial
               </label>
               <input
@@ -883,7 +883,7 @@ export function SeoStructureManager({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="md:col-span-2">
-              <label className="text-xs font-heading font-bold uppercase text-[#F7E540] block mb-1">
+              <label className="text-xs font-bold uppercase text-[#F7E540] block mb-1">
                 Endereço Físico Completo (Unificado Google Maps + Receita/Diretórios)
               </label>
               <input
@@ -895,7 +895,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-bold uppercase text-[#F7E540] block mb-1">
+              <label className="text-xs font-bold uppercase text-[#F7E540] block mb-1">
                 CEP Oficial
               </label>
               <input
@@ -909,7 +909,7 @@ export function SeoStructureManager({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 Latitude (Google Maps)
               </label>
               <input
@@ -924,7 +924,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 Longitude (Google Maps)
               </label>
               <input
@@ -939,7 +939,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 Horário Abertura (Seg–Sex)
               </label>
               <input
@@ -951,7 +951,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 Horário Fechamento (Seg–Sex)
               </label>
               <input
@@ -966,7 +966,7 @@ export function SeoStructureManager({
           {/* Contatos, Redes Sociais (sameAs) e Verificação de Buscadores */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 border-t border-white/10">
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 E-mail Comercial Oficial
               </label>
               <input
@@ -978,7 +978,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 Instagram Oficial (sameAs Schema)
               </label>
               <input
@@ -990,7 +990,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-semibold text-neutral-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-300 block mb-1">
                 Facebook Oficial (sameAs Schema)
               </label>
               <input
@@ -1004,7 +1004,7 @@ export function SeoStructureManager({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-white/10">
             <div>
-              <label className="text-xs font-heading font-bold uppercase text-emerald-400 block mb-1">
+              <label className="text-xs font-bold uppercase text-emerald-400 block mb-1">
                 Código de Verificação Google Search Console (google-site-verification)
               </label>
               <input
@@ -1019,7 +1019,7 @@ export function SeoStructureManager({
             </div>
 
             <div>
-              <label className="text-xs font-heading font-bold uppercase text-[#85BCD7] block mb-1">
+              <label className="text-xs font-bold uppercase text-[#85BCD7] block mb-1">
                 Código de Verificação Bing Webmaster Tools / ChatGPT (msvalidate.01)
               </label>
               <input
@@ -1035,7 +1035,7 @@ export function SeoStructureManager({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-heading font-bold uppercase text-neutral-300 block">
+            <label className="text-xs font-bold uppercase text-neutral-300 block">
               Regiões Administrativas Cobertas (areaServed no Schema LocalBusiness)
             </label>
             <input
@@ -1047,7 +1047,7 @@ export function SeoStructureManager({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-heading font-bold uppercase text-neutral-300 block">
+            <label className="text-xs font-bold uppercase text-neutral-300 block">
               Palavras-Chave Globais da Marca (Separadas por vírgula)
             </label>
             <input

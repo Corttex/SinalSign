@@ -108,7 +108,7 @@ export function ScraperControl() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase text-neutral-300">
+            <label className="text-xs tabular-nums uppercase text-neutral-300">
               Nicho / Tema Campeão
             </label>
             <select
@@ -125,7 +125,7 @@ export function ScraperControl() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase text-neutral-300">
+            <label className="text-xs tabular-nums uppercase text-neutral-300">
               Região Administrativa (DF)
             </label>
             <select
@@ -142,7 +142,7 @@ export function ScraperControl() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase text-neutral-300">
+            <label className="text-xs tabular-nums uppercase text-neutral-300">
               Limite de Empresas por Busca
             </label>
             <input
@@ -151,19 +151,19 @@ export function ScraperControl() {
               max="100"
               value={maxResults}
               onChange={(e) => setMaxResults(parseInt(e.target.value) || 20)}
-              className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37] font-mono"
+              className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37] tabular-nums"
             />
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
           {statusMessage ? (
-            <div className="text-xs font-mono text-[#D4AF37] flex items-center gap-2">
+            <div className="text-xs tabular-nums text-[#D4AF37] flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               {statusMessage}
             </div>
           ) : (
-            <div className="text-xs text-neutral-500 font-mono">
+            <div className="text-xs text-neutral-500 tabular-nums">
               Pronto para iniciar extração controlada via Chromium Headless.
             </div>
           )}
@@ -195,11 +195,11 @@ export function ScraperControl() {
             <h3 className="text-lg font-semibold text-white tracking-tight">
               Leads Identificados com Oportunidade de Fachada / Letra Caixa
             </h3>
-            <p className="text-xs text-neutral-400 font-mono">
+            <p className="text-xs text-neutral-400 tabular-nums">
               Empresas com menos de 20 avaliações ou sem fachada moderna identificada
             </p>
           </div>
-          <span className="text-xs font-mono text-emerald-400 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+          <span className="text-xs tabular-nums text-emerald-400 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
             {extractedLeads.length} leads prontos para abordagem
           </span>
         </div>
@@ -207,7 +207,7 @@ export function ScraperControl() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm font-sans border-collapse">
             <thead>
-              <tr className="border-b border-white/10 text-xs font-mono text-neutral-400 uppercase">
+              <tr className="border-b border-white/10 text-xs tabular-nums text-neutral-400 uppercase">
                 <th className="py-3 px-4">Estabelecimento / Nicho</th>
                 <th className="py-3 px-4">Região DF</th>
                 <th className="py-3 px-4">WhatsApp Validado</th>
@@ -229,18 +229,18 @@ export function ScraperControl() {
                         <Building2 className="w-4 h-4 text-[#D4AF37]" />
                         {lead.tradeName}
                       </div>
-                      <div className="text-xs text-neutral-400 mt-0.5 font-mono">
+                      <div className="text-xs text-neutral-400 mt-0.5 tabular-nums">
                         {lead.niche}
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-xs font-mono text-neutral-300">
+                    <td className="py-4 px-4 text-xs tabular-nums text-neutral-300">
                       {lead.region}
                     </td>
-                    <td className="py-4 px-4 text-xs font-mono text-emerald-400 flex items-center gap-1.5 pt-5">
+                    <td className="py-4 px-4 text-xs tabular-nums text-emerald-400 flex items-center gap-1.5 pt-5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {lead.phone}
                     </td>
-                    <td className="py-4 px-4 text-xs font-mono text-amber-400">
+                    <td className="py-4 px-4 text-xs tabular-nums text-amber-400">
                       ★ {lead.googleRating} ({lead.reviews} avaliações)
                     </td>
                     <td className="py-4 px-4 text-right">
@@ -248,7 +248,7 @@ export function ScraperControl() {
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs font-mono transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs tabular-nums transition-colors"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         Abordar no WhatsApp
@@ -269,7 +269,7 @@ export function ScraperControl() {
             <History className="w-4 h-4 text-[#D4AF37]" />
             Logs &amp; Últimas 5 Pesquisas Salvas
           </h3>
-          <span className="text-xs font-mono text-neutral-400">
+          <span className="text-xs tabular-nums text-neutral-400">
             {historyLogs.length}/5 armazenadas
           </span>
         </div>
@@ -289,17 +289,17 @@ export function ScraperControl() {
                 <div className="text-xs font-semibold text-white truncate">
                   {log.theme} • {log.region}
                 </div>
-                <div className="text-[11px] font-mono text-[#D4AF37]">
+                <div className="text-[11px] tabular-nums text-[#D4AF37]">
                   {log.count} leads • {log.provider}
                 </div>
-                <div className="text-[10px] font-mono text-neutral-400">
+                <div className="text-[10px] tabular-nums text-neutral-400">
                   {new Date(log.timestamp).toLocaleString("pt-BR")}
                 </div>
               </button>
             ))}
           </div>
         ) : (
-          <div className="text-xs font-mono text-neutral-500 py-4 text-center">
+          <div className="text-xs tabular-nums text-neutral-500 py-4 text-center">
             Nenhuma pesquisa salva ainda. Clique em &ldquo;Iniciar Bateria de Prospecção&rdquo; para gerar e salvar.
           </div>
         )}

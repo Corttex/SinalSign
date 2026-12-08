@@ -8,6 +8,12 @@
   --color-ss-yellow: #f7e540;
   --color-ss-black: #231f20;
   --color-gold: #d4af37;
+  --color-canvas: #06070a;
+  --color-surface: #090b10;
+  --color-accent-cyan: #85bcd7;
+  --color-accent-yellow: #f7e540;
+  --color-accent-pink: #e06196;
+  --color-accent-gold: #d4af37;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
@@ -87,21 +93,23 @@
 }
 
 .liquid-pill {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 8px 32px 0 rgba(0, 0, 0, 0.4),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .liquid-pill:hover {
-  background: rgba(48, 53, 144, 0.2);
-  border-color: rgba(133, 188, 215, 0.6);
-  box-shadow: 0 0 20px rgba(48, 53, 144, 0.4);
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(48, 53, 144, 0.28) 0%, rgba(133, 188, 215, 0.12) 100%);
+  border-color: rgba(133, 188, 215, 0.5);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    0 10px 26px -8px rgba(48, 53, 144, 0.45);
+  transform: translateY(-1px);
 }
 
 /* Analog Film Grain Overlay */
@@ -215,4 +223,273 @@
 
 .animate-reviews-slow:hover {
   animation-play-state: paused;
+}
+
+/* ==========================================================================
+   MODO CLARO
+   As utilitárias do Tailwind leem variáveis: no claro elas são redefinidas aqui.
+   Fotos, modais e botões sólidos recuperam os valores escuros (.on-dark).
+   ========================================================================== */
+html.light {
+  color-scheme: light;
+  --bg-base: #f8f9fc;
+  --foreground: #111436;
+  --color-canvas: #f8f9fc;
+  --color-surface: #ffffff;
+  --color-white: #111436;
+  --color-neutral-200: #23274a;
+  --color-neutral-300: #3a3f5e;
+  --color-neutral-400: #50566f;
+  --color-neutral-500: #5d637b;
+  --color-neutral-600: #666c84;
+  --color-accent-cyan: #1d5f86;
+  --color-accent-yellow: #855d00;
+  --color-accent-pink: #a82d66;
+  --color-accent-gold: #7a5c0a;
+  --color-emerald-300: #046c4e;
+  --color-emerald-400: #058360;
+}
+
+html.light :is(
+  .on-dark,
+  .from-\[\#303590\],
+  .from-\[\#1c205c\],
+  .from-\[\#1C205C\],
+  .bg-\[\#303590\],
+  .hover\:bg-\[\#303590\]:hover,
+  .bg-emerald-600
+) {
+  --color-white: #ffffff;
+  --color-neutral-200: oklch(92.2% 0 0);
+  --color-neutral-300: oklch(87% 0 0);
+  --color-neutral-400: oklch(70.8% 0 0);
+  --color-neutral-500: oklch(55.6% 0 0);
+  --color-neutral-600: oklch(43.9% 0 0);
+  --color-accent-cyan: #85bcd7;
+  --color-accent-yellow: #f7e540;
+  --color-accent-pink: #e06196;
+  --color-accent-gold: #d4af37;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+}
+
+.on-dark {
+  color: #f4f4f6;
+}
+
+html.light .on-dark {
+  color-scheme: dark;
+  --bg-base: #06070a;
+  --color-canvas: #06070a;
+  --color-surface: #090b10;
+}
+
+/* Fundo limpo: a malha escura sobre o claro era a origem do cinza */
+html.light .ambient-mesh {
+  background: var(--bg-base);
+}
+html.light .ambient-blob {
+  opacity: 0.1;
+}
+html.light .film-grain {
+  display: none;
+}
+
+html.light .liquid-glass:not(.on-dark, .on-dark *) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 255, 0.74) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-color: rgba(48, 53, 144, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 12px 32px -18px rgba(28, 32, 92, 0.22);
+}
+html.light .liquid-glass:not(.on-dark, .on-dark *):hover {
+  border-color: rgba(48, 53, 144, 0.32);
+}
+html.light .liquid-glass.on-dark {
+  background: linear-gradient(135deg, #1c205c 0%, #303590 100%);
+}
+
+html.light .liquid-pill:not(.on-dark *) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 247, 254, 0.56) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-color: rgba(48, 53, 144, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 6px 20px -8px rgba(28, 32, 92, 0.16);
+}
+html.light .liquid-pill:not(.on-dark *):hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 240, 253, 0.76) 100%);
+  border-color: rgba(48, 53, 144, 0.35);
+}
+
+/* Campos e painéis que usam preto translúcido */
+html.light :is(.bg-black\/30, .bg-black\/40, .bg-black\/50):not(.on-dark, .on-dark *) {
+  background-color: #f1f3f9;
+}
+
+html.light [class*="shadow-black"] {
+  --tw-shadow-color: rgba(28, 32, 92, 0.14);
+}
+
+html.light .site-header > div {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(48, 53, 144, 0.12);
+  box-shadow: 0 12px 32px -18px rgba(28, 32, 92, 0.35);
+}
+
+/* Logos de clientes: monocromáticos escuros sobre cartão branco */
+html.light .client-logo {
+  filter: brightness(0);
+  opacity: 0.68;
+}
+html.light .group:hover .client-logo {
+  opacity: 0.95;
+}
+
+/* Elementos exclusivos de um tema */
+html:not(.light) .theme-light-only,
+.on-dark .theme-light-only {
+  display: none;
+}
+html.light .theme-dark-only:not(.on-dark *) {
+  display: none;
+}
+
+/* Tintas de azul translúcido ficam suaves sobre branco */
+html.light :is(.bg-\[\#303590\]\/30, .bg-\[\#303590\]\/40, .bg-\[\#303590\]\/50):not(.on-dark, .on-dark *) {
+  background-color: rgba(48, 53, 144, 0.09);
+}
+
+/* Botão sobre o bloco azul: branco para destacar a ação */
+html.light a.cta-contrast.bg-gradient-to-r {
+  --tw-gradient-stops: #fff, #fff;
+  --color-white: #1c205c;
+  --color-accent-cyan: #1d5f86;
+  --color-accent-yellow: #303590;
+}
+html.light section.on-dark.bg-gradient-to-br {
+  background: linear-gradient(135deg, #1c205c 0%, #303590 100%);
+}
+
+/* ==========================================================================
+   MODO CLARO & TIPOGRAFIA UNIFICADA PARA TODO O PAINEL ADMIN (Bento Glass System)
+   ========================================================================== */
+.admin-shell {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.admin-shell :is(h1, h2, h3, h4) {
+  font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.admin-shell :is(label, button, p, input, select, textarea, th, td, a) {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.admin-shell .font-mono:not(code, pre, kbd, [data-mono="true"]) {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-shell :is(code, pre, kbd, [data-mono="true"]) {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.admin-shell .liquid-glass {
+  border-radius: 1.5rem;
+}
+
+html.light .admin-shell :is(input, select, textarea):not(.on-dark, .on-dark *) {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(48, 53, 144, 0.18);
+  color: #111436;
+}
+html.light .admin-shell :is(input, select, textarea):not(.on-dark, .on-dark *):focus {
+  border-color: rgba(48, 53, 144, 0.5);
+  outline: none;
+}
+html.light .admin-shell :is(input, textarea)::placeholder {
+  color: #666c84;
+}
+
+html.light .admin-shell :is(.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/5, .bg-white\/\[0\.05\], .bg-white\/\[0\.06\], .bg-white\/10):not(.on-dark, .on-dark *, .from-\[\#303590\], .from-\[\#1C205C\], .bg-\[\#303590\]) {
+  background-color: rgba(48, 53, 144, 0.045);
+  border-color: rgba(48, 53, 144, 0.13);
+}
+
+html.light .admin-shell :is(.bg-black\/40, .bg-black\/50, .bg-black\/60):not(.on-dark, .on-dark *) {
+  background-color: rgba(48, 53, 144, 0.06);
+  border-color: rgba(48, 53, 144, 0.14);
+}
+
+html.light .admin-shell :is(.border-white\/5, .border-white\/10, .border-white\/15, .border-white\/20):not(.on-dark, .on-dark *, .from-\[\#303590\], .from-\[\#1C205C\], .bg-\[\#303590\]) {
+  border-color: rgba(48, 53, 144, 0.13);
+}
+
+html.light .admin-shell .bg-neutral-900:not(.on-dark, .on-dark *) {
+  background-color: #ffffff;
+  color: #111436;
+}
+
+/* Contraste WCAG AA no Light Mode para acentos pastel de texto e alertas */
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *, .from-\[\#1C205C\], .from-\[\#1C205C\] *).text-\[\#F7E540\],
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *, .from-\[\#1C205C\], .from-\[\#1C205C\] *).text-yellow-300,
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *, .from-\[\#1C205C\], .from-\[\#1C205C\] *).text-yellow-400 {
+  color: #8a5a00;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *, .from-\[\#1C205C\], .from-\[\#1C205C\] *).text-\[\#D4AF37\] {
+  color: #855c00;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *, .from-\[\#1C205C\], .from-\[\#1C205C\] *).text-\[\#85BCD7\] {
+  color: #145a82;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *, .from-\[\#1C205C\], .from-\[\#1C205C\] *).text-\[\#E06196\] {
+  color: #9d1f59;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *):is(.text-fuchsia-200, .text-fuchsia-300, .text-fuchsia-400) {
+  color: #86198f;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *):is(.text-sky-200, .text-sky-300, .text-sky-400, .text-cyan-200, .text-cyan-300, .text-cyan-400) {
+  color: #0369a1;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *):is(.text-indigo-200, .text-indigo-300, .text-indigo-400) {
+  color: #3730a3;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *):is(.text-amber-200, .text-amber-300, .text-amber-400) {
+  color: #92400e;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *):is(.text-emerald-200, .text-emerald-300, .text-emerald-400) {
+  color: #065f46;
+}
+
+html.light .admin-shell :not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *, .from-\[\#303590\], .from-\[\#303590\] *):is(.text-red-200, .text-red-300, .text-red-400, .text-rose-200, .text-rose-300, .text-rose-400) {
+  color: #991b1b;
+}
+
+html.light .admin-shell .bg-emerald-950\/60 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+html.light .admin-shell .bg-red-950\/60 {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+
+html.light .admin-shell .liquid-pill:not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#303590\] *):hover {
+  color: #1c205c;
+}
+
+html.light .admin-shell button:not(.on-dark, .on-dark *, .bg-\[\#303590\], .bg-\[\#D4AF37\], .bg-\[\#F7E540\], .bg-emerald-500, .bg-sky-500, .bg-\[\#25D366\], .from-\[\#303590\]).hover\:text-white:hover {
+  color: #1c205c;
 }

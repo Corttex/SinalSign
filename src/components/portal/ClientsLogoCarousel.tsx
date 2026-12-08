@@ -285,7 +285,7 @@ function LogoCard({
         height={client.height}
         loading="eager"
         decoding="async"
-        className={`w-auto h-auto object-contain select-none brightness-0 invert ${
+        className={`w-auto h-auto client-logo object-contain select-none brightness-0 invert ${
           client.restingOpacity ?? "opacity-90"
         } group-hover:opacity-100 group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_12px_rgba(133,188,215,0.35)] transition-all duration-300 ${
           client.logoClass
@@ -338,8 +338,8 @@ export function ClientsLogoCarousel() {
     <section aria-labelledby="clientes-df-heading" className="space-y-5 sm:space-y-8 py-3 sm:py-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-[#85BCD7] font-heading font-semibold mb-2 border border-[#85BCD7]/30">
-            <Award className="w-3.5 h-3.5 text-[#F7E540] shrink-0" />
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full liquid-pill text-xs sm:text-xs text-accent-cyan font-heading font-semibold mb-2 border border-[#85BCD7]/30">
+            <Award className="w-3.5 h-3.5 text-accent-yellow shrink-0" />
             <span>MARCAS &amp; EMPRESAS QUE CONFIAM NA SINAL SIGN</span>
           </div>
           <h3

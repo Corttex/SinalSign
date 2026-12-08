@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 interface HeroImage {
   url: string;
@@ -100,12 +101,25 @@ export function HeroBackgroundSlider() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(48,53,144,0.45),transparent_65%)]" />
 
       {/* Badge Flutuante no Canto Inferior Direito Identificando o Cliente Atual */}
-      <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 z-10 hidden sm:flex items-center gap-3 px-4 py-2 rounded-full liquid-glass border border-white/15 backdrop-blur-xl shadow-xl shadow-black/80">
-        <span className="w-2 h-2 rounded-full bg-[#85BCD7] animate-pulse" />
-        <div className="text-left font-mono text-xs leading-tight">
-          <span className="text-white font-bold block">{currentSlide.clientName}</span>
-          <span className="text-neutral-400 text-xs">{currentSlide.projectType}</span>
-        </div>
+      <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 z-10 hidden sm:flex items-center gap-3 px-4 py-2 rounded-full liquid-pill border border-white/20 backdrop-blur-xl shadow-xl shadow-black/80">
+        <span className="w-2 h-2 rounded-full bg-[#85BCD7] animate-pulse shrink-0" />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide.clientName}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.35 }}
+            className="text-left leading-tight"
+          >
+            <span className="font-heading font-semibold text-white text-xs block">
+              {currentSlide.clientName}
+            </span>
+            <span className="font-sans text-[11px] text-neutral-300">
+              {currentSlide.projectType}
+            </span>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

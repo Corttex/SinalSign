@@ -7,13 +7,13 @@ export default function PrivacidadePage() {
     <div className="w-full min-h-screen py-16 px-4 md:px-8 max-w-4xl mx-auto space-y-10 text-neutral-300">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-xs font-mono text-[#85BCD7] hover:underline"
+        className="inline-flex items-center gap-2 text-xs font-mono text-accent-cyan hover:underline"
       >
         <ArrowLeft className="w-3.5 h-3.5" /> Voltar ao Portal
       </Link>
 
       <div className="space-y-3 border-b border-white/10 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-[#E06196] font-heading font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs text-accent-pink font-heading font-semibold">
           <Lock className="w-3.5 h-3.5" />
           PRIVACIDADE DE DADOS • LGPD (LEI Nº 13.709/2018)
         </div>

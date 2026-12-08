@@ -1,0 +1,14 @@
+import React from "react";
+import { AdminShell } from "@/components/admin/AdminShell";
+
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="admin-shell bg-[var(--bg-base)] text-[var(--foreground)] min-h-screen transition-colors duration-300">
+      <AdminShell>{children}</AdminShell>
+    </div>
+  );
+}
