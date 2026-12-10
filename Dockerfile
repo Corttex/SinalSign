@@ -1,49 +1,35 @@
-# Dockerfile Otimizado para Coolify / VPS
-FROM node:20-alpine AS builder
+# syntax=docker/dockerfile:1
 
-RUN apk add --no-cache libc6-compat
+FROM node:22-alpine AS base
+RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_ENV=production
-ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
+# 1. Dependências (cacheado enquanto package.json não mudar)
+FROM base AS deps
+COPY package.json package-lock.json* ./
+RUN --mount=type=cache,target=/root/.npm npm ci
 
-# Copia explicitamente os arquivos de manifesto para garantir integridade
-COPY package.json package-lock.json ./
-COPY prisma ./prisma/
-
-# Instala as dependências travadas pelo lockfile
-RUN npm ci || npm install
-
-# Copia todo o código fonte
+# 2. Build (Prisma + Next.js standalone)
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-
-# Gera o client do Prisma e compila o Next.js
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN npx prisma generate
-RUN npm run build
+RUN --mount=type=cache,target=/app/.next/cache npm run build
 
-# Imagem de execução final
-FROM node:20-alpine AS runner
+# 3. Runner enxuto de produção
+FROM base AS runner
 WORKDIR /app
-
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
 COPY --from=builder /app/public ./public
-RUN mkdir .next && chown nextjs:nodejs .next
-
-COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
-COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
-
-USER nextjs
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/prisma ./prisma
 
 EXPOSE 3000
-
-CMD ["npm", "start"]
+CMD ["node", "server.js"]
