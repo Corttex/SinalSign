@@ -86,6 +86,7 @@ export function PortfolioGallery() {
               <img
                 src={caseItem.imageUrl || "/images/products/sinal-sign-comunicacao-fachadas-em-acm-01.webp"}
                 alt={`Obra de ${caseItem.projectType} (${caseItem.highlights}) instalada para ${caseItem.clientName} em ${caseItem.cityRegion} — Sinal Sign Brasília`}
+                title={`${caseItem.clientName} — ${caseItem.projectType} em ${caseItem.cityRegion} | Sinal Sign`}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0 opacity-70 group-hover:opacity-85 brightness-95"
                 loading="lazy"
                 decoding="async"

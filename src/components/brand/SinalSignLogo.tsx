@@ -20,8 +20,9 @@ export function SinalSignLogo({
       <div className={`relative inline-flex items-center justify-center ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/brand/Icon.svg"
-          alt="Sinal Sign Comunicação Visual"
+          src="/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg"
+          alt="Ícone oficial Sinal Sign Comunicação Visual em Brasília DF"
+          title="Sinal Sign Comunicação Visual — Fachadas em ACM e Letras Caixa em Brasília DF"
           className="w-10 h-10 object-contain drop-shadow-[0_4px_16px_rgba(48,53,144,0.4)]"
           width={40}
           height={40}
@@ -36,14 +37,16 @@ export function SinalSignLogo({
       <div className="flex flex-col items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/brand/Negativa White.svg"
-          alt="Sinal Sign Comunicação Visual"
+          src="/brand/sinal-sign-comunicacao-visual-brasilia-logo-negativa-white.svg"
+          alt="Logomarca Sinal Sign Comunicação Visual — Especialista em Fachadas ACM e Letras Caixa em Brasília DF"
+          title="Sinal Sign Comunicação Visual — Brasília DF"
           className="theme-dark-only h-7 md:h-8 w-auto object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/brand/logo-positiva.svg"
-          alt="Sinal Sign Comunicação Visual"
+          src="/brand/sinal-sign-comunicacao-visual-brasilia-logo-positiva.svg"
+          alt="Logomarca Sinal Sign Comunicação Visual — Especialista em Fachadas ACM e Letras Caixa em Brasília DF"
+          title="Sinal Sign Comunicação Visual — Brasília DF"
           className="theme-light-only h-7 md:h-8 w-auto object-contain"
         />
         {showSubtitle && (

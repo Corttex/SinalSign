@@ -408,6 +408,10 @@ html.light .admin-shell :is(input, select, textarea):not(.on-dark, .on-dark *) {
   border-color: rgba(48, 53, 144, 0.18);
   color: #111436;
 }
+html.light .admin-shell select option {
+  background-color: #ffffff;
+  color: #111436;
+}
 html.light .admin-shell :is(input, select, textarea):not(.on-dark, .on-dark *):focus {
   border-color: rgba(48, 53, 144, 0.5);
   outline: none;

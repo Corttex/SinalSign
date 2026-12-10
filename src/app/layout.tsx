@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
         { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
         { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
         { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-        { url: "/brand/Icon.svg", type: "image/svg+xml" },
+        { url: "/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg", type: "image/svg+xml" },
       ],
       shortcut: "/favicon.ico",
       apple: "/apple-touch-icon.png",
@@ -62,7 +62,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
         <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
-        <link rel="icon" href="/brand/Icon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {/* Schema.org estruturado em JSON-LD para SEO Local de Alto Impacto */}
         <script

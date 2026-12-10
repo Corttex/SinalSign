@@ -70,8 +70,9 @@ export function SitePreloader() {
           <div className="absolute inset-0 rounded-full overflow-hidden flex items-center justify-center opacity-25 grayscale">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/Icon.svg"
-              alt="Sinal Sign Loading B&W"
+              src="/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg"
+              alt="Carregando Sinal Sign Comunicação Visual Brasília DF"
+              title="Sinal Sign Comunicação Visual — Brasília DF"
               className="w-full h-full object-contain p-3"
             />
           </div>
@@ -86,8 +87,9 @@ export function SitePreloader() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/Icon.svg"
-              alt="Sinal Sign Loading Color"
+              src="/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg"
+              alt="Ícone oficial Sinal Sign Comunicação Visual em Brasília DF"
+              title="Sinal Sign Comunicação Visual — Brasília DF"
               className="w-full h-full object-contain p-3"
             />
           </div>
@@ -107,8 +109,13 @@ export function SitePreloader() {
           <div className="relative h-7 md:h-8 w-auto overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={isDark ? "/brand/Negativa White.svg" : "/brand/Logo Azul.svg"}
-              alt="Sinal Sign"
+              src={
+                isDark
+                  ? "/brand/sinal-sign-comunicacao-visual-brasilia-logo-negativa-white.svg"
+                  : "/brand/sinal-sign-comunicacao-visual-brasilia-logo-azul.svg"
+              }
+              alt="Logomarca Sinal Sign Comunicação Visual em Brasília DF"
+              title="Sinal Sign Comunicação Visual — Brasília DF"
               className="h-7 md:h-8 w-auto object-contain transition-opacity duration-300"
               style={{ opacity: Math.max(0.35, progress / 100) }}
             />

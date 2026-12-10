@@ -497,7 +497,10 @@ export function getDecryptedIntegrations(): MarketingIntegrations {
   return {
     ...store.integrations,
     metaCapiToken: decryptSecret(store.integrations.metaCapiToken),
-    metaMarketingToken: decryptSecret(store.integrations.metaMarketingToken),
+    metaMarketingToken:
+      decryptSecret(store.integrations.metaMarketingToken) ||
+      process.env.META_MARKETING_API_TOKEN ||
+      "",
     groqApiKey: decryptSecret(store.integrations.groqApiKey),
     geminiApiKey: decryptSecret(store.integrations.geminiApiKey),
     openrouterApiKey: decryptSecret(store.integrations.openrouterApiKey),

@@ -40,7 +40,8 @@ export function MediaBox({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageSrc}
-            alt={title}
+            alt={`${title}${badge ? ` (${badge})` : ""} — Sinal Sign Comunicação Visual Brasília DF`}
+            title={`${title} — Fabricação Própria Sinal Sign Brasília DF`}
             onError={() => setImageError(true)}
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-85 group-hover:opacity-100 brightness-95"
           />

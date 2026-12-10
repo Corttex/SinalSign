@@ -246,6 +246,69 @@ export function applyDynamicPageMetadata(slugPath: string, staticMeta: Metadata)
 // JSON-LD estruturado LocalBusiness + AggregateRating + Service lido dinamicamente do SEO Store
 export function getLocalBusinessSchema() {
   const dyn = getDynamicSiteConfig();
+  const locationObj = {
+    "@type": "Place",
+    name: "Brasília, DF",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: dyn.address.addressLocality,
+      addressRegion: dyn.address.addressRegion,
+      addressCountry: dyn.address.addressCountry,
+    },
+  };
+
+  const galleryImages = [
+    {
+      "@type": "ImageObject",
+      name: "Sinal Sign Comunicação Visual — Fachadas em ACM e Letras Caixa em Brasília DF",
+      description:
+        "Portal oficial da fábrica Sinal Sign Comunicação Visual atendendo todo o Distrito Federal e Entorno.",
+      caption: "Fachadas em ACM, Letras Caixa 3D e Sinalização Corporativa em Brasília DF",
+      contentUrl: `${dyn.url}/og-image.jpg`,
+      url: `${dyn.url}/og-image.jpg`,
+      contentLocation: locationObj,
+    },
+    {
+      "@type": "ImageObject",
+      name: "Fachada em ACM Estruturado instalada em Brasília DF — Sinal Sign",
+      description:
+        "Revestimento em ACM 3mm e 4mm com dobra tupia, estrutura metálica e acabamento resistente ao sol do DF.",
+      caption: "Fachada em ACM fabricada e instalada pela Sinal Sign em Brasília",
+      contentUrl: `${dyn.url}/images/servicos-reais/fachada-acm/sinal-sign-comunicacao-fachada-em-acm-01.webp`,
+      url: `${dyn.url}/images/servicos-reais/fachada-acm/sinal-sign-comunicacao-fachada-em-acm-01.webp`,
+      contentLocation: locationObj,
+    },
+    {
+      "@type": "ImageObject",
+      name: "Letras Caixa 3D Iluminadas em LED — Cartório Colorado Brasília DF",
+      description:
+        "Letras volumétricas em alto relevo com iluminação LED fabricadas e instaladas no Distrito Federal.",
+      caption: "Letra Caixa 3D em Brasília DF — Sinal Sign Comunicação Visual",
+      contentUrl: `${dyn.url}/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp`,
+      url: `${dyn.url}/images/servicos-reais/letra-caixa/sinal-sign-comunicacao-letra-caixa-01.webp`,
+      contentLocation: locationObj,
+    },
+    {
+      "@type": "ImageObject",
+      name: "Totem Monumental Corporativo e para Condomínios em Brasília DF",
+      description:
+        "Monolitos e totens externos de grande porte com estrutura em aço e revestimento em ACM.",
+      caption: "Totem Monumental fabricado pela Sinal Sign em Brasília DF",
+      contentUrl: `${dyn.url}/images/products/sinal-sign-comunicacao-totens-monumentais-01.webp`,
+      url: `${dyn.url}/images/products/sinal-sign-comunicacao-totens-monumentais-01.webp`,
+      contentLocation: locationObj,
+    },
+    {
+      "@type": "ImageObject",
+      name: "Logomarca e Placas em Acrílico com Corte a Laser em Brasília DF",
+      description:
+        "Corte computadorizado a laser em acrílico virgem e espelhado para recepções e consultórios no DF.",
+      caption: "Acrílico de precisão cortado a laser — Sinal Sign Brasília DF",
+      contentUrl: `${dyn.url}/images/products/sinal-sign-comunicacao-acrilicos-de-precisao-01.webp`,
+      url: `${dyn.url}/images/products/sinal-sign-comunicacao-acrilicos-de-precisao-01.webp`,
+      contentLocation: locationObj,
+    },
+  ];
 
   return {
     "@context": "https://schema.org",
@@ -260,7 +323,27 @@ export function getLocalBusinessSchema() {
     hasMap: dyn.social.googleMaps,
     telephone: dyn.telephone,
     priceRange: "$$",
-    image: `${dyn.url}/og-image.jpg`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${dyn.url}/#logo`,
+      url: `${dyn.url}/brand/sinal-sign-comunicacao-visual-brasilia-logo-positiva.svg`,
+      contentUrl: `${dyn.url}/brand/sinal-sign-comunicacao-visual-brasilia-logo-positiva.svg`,
+      name: "Logomarca Oficial Sinal Sign Comunicação Visual Brasília DF",
+      caption: "Sinal Sign Comunicação Visual — Fachadas em ACM, Letras Caixa e Impressão UV em Brasília DF",
+      description:
+        "Identidade visual oficial da fábrica Sinal Sign Impressão Digital LTDA sediada em Brasília, Distrito Federal.",
+      inLanguage: "pt-BR",
+    },
+    image: galleryImages,
+    subjectOf: {
+      "@type": "ImageGallery",
+      "@id": `${dyn.url}/#gallery`,
+      name: "Portfólio Real de Comunicação Visual e Fachadas em Brasília DF — Sinal Sign",
+      description:
+        "Galeria oficial de obras executadas pela Sinal Sign em Brasília e Entorno: fachadas em ACM, letras caixa 3D, acrílicos a laser, totens e adesivação.",
+      contentLocation: locationObj,
+      associatedMedia: galleryImages,
+    },
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: dyn.ratingValue,

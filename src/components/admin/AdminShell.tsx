@@ -72,7 +72,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           className="w-11 h-11 rounded-2xl bg-[#303590]/15 border border-[#303590]/25 flex items-center justify-center hover:scale-105 transition-transform"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/Icon.svg" alt="Sinal Sign" className="w-6 h-6 object-contain" />
+          <img
+            src="/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg"
+            alt="Ícone Sinal Sign Comunicação Visual Brasília DF"
+            title="Sinal Sign OS — Comunicação Visual Brasília DF"
+            className="w-6 h-6 object-contain"
+          />
         </Link>
 
         {/* Centro: Ícones de Navegação */}
@@ -154,7 +159,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="flex md:hidden items-center justify-between liquid-glass rounded-2xl px-3 py-2.5 gap-2 overflow-x-auto">
         <Link href="/admin" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/Icon.svg" alt="Sinal Sign" className="w-7 h-7 object-contain" />
+          <img
+            src="/brand/sinal-sign-comunicacao-visual-brasilia-icon.svg"
+            alt="Ícone Sinal Sign Comunicação Visual Brasília DF"
+            title="Sinal Sign OS — Comunicação Visual Brasília DF"
+            className="w-7 h-7 object-contain"
+          />
         </Link>
         <div className="flex items-center gap-1.5">
           {NAV_ITEMS.map((item) => {

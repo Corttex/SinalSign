@@ -85,6 +85,7 @@ export function OfficialServicesBannerGrid() {
               <img
                 src={item.imageUrl}
                 alt={`Serviço de ${item.name} fabricado e instalado em Brasília DF pela Sinal Sign`}
+                title={`${item.name} (${item.badge}) — Fabricação Própria Sinal Sign Brasília DF`}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0 opacity-70 group-hover:opacity-85 brightness-95"
                 loading="lazy"
                 decoding="async"
@@ -199,6 +200,7 @@ export function OfficialServicesBannerGrid() {
                   <img
                     src={selectedService.realPhotos[currentPhotoIdx]}
                     alt={`Obra real de ${selectedService.name} fabricada e instalada em Brasília DF pela Sinal Sign — Foto ${currentPhotoIdx + 1}`}
+                    title={`Obra real de ${selectedService.name} — Sinal Sign Brasília DF (Foto ${currentPhotoIdx + 1})`}
                     className="max-h-[60vh] max-w-full object-contain rounded-xl shadow-2xl transition-all duration-300"
                   />
 
@@ -252,6 +254,7 @@ export function OfficialServicesBannerGrid() {
                     <img
                       src={photo}
                       alt={`Miniatura da obra de ${selectedService.name} em Brasília — Foto ${idx + 1}`}
+                      title={`Miniatura ${selectedService.name} — Sinal Sign Brasília DF (Foto ${idx + 1})`}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />

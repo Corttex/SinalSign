@@ -46,7 +46,8 @@ export function ProductsBannerCatalog() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.imageUrl}
-                alt={item.title}
+                alt={`${item.title} (${item.categoryBadge}) — Fabricação Própria Sinal Sign Brasília DF`}
+                title={`${item.title} em Brasília DF — Sinal Sign Comunicação Visual`}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0 opacity-70 group-hover:opacity-85 brightness-95"
               />
 

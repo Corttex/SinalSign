@@ -292,6 +292,7 @@ export function PillarPageLayout({
                       <img
                         src={c.imageUrl}
                         alt={`Projeto ${c.clientName} executado pela Sinal Sign em ${c.location}`}
+                        title={`${c.clientName} (${c.niche}) em ${c.location} — Sinal Sign Brasília DF`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />

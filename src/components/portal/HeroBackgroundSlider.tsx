@@ -84,6 +84,7 @@ export function HeroBackgroundSlider() {
             <img
               src={slide.url}
               alt={slide.alt}
+              title={`${slide.clientName} — ${slide.projectType} | Sinal Sign Brasília DF`}
               loading={idx === 0 ? "eager" : "lazy"}
               fetchPriority={idx === 0 ? "high" : "low"}
               decoding="async"

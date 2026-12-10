@@ -6,7 +6,7 @@ function getGoogleConfig() {
     clientSecret: process.env.GOOGLE_OAUTH_CLIENT_SECRET || "",
     refreshToken: process.env.GOOGLE_OAUTH_REFRESH_TOKEN || "",
     developerToken: process.env.GOOGLE_ADS_DEVELOPER_TOKEN || "",
-    loginCustomerId: (process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID || "5255589070").replace(/-/g, ""),
+    loginCustomerId: (process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID || "").replace(/-/g, ""),
     customerId: (process.env.GOOGLE_ADS_CUSTOMER_ID || "9143617881").replace(/-/g, ""),
     ga4PropertyId: process.env.GA4_PROPERTY_ID || "375106079",
   };
@@ -63,14 +63,14 @@ export async function GET() {
     `;
 
     const adsRes = await fetch(
-      `https://googleads.googleapis.com/v18/customers/${cfg.customerId}/googleAds:searchStream`,
+      `https://googleads.googleapis.com/v23/customers/${cfg.customerId}/googleAds:searchStream`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${accessToken}`,
           "developer-token": cfg.developerToken,
-          "login-customer-id": cfg.loginCustomerId,
+          ...(cfg.loginCustomerId ? { "login-customer-id": cfg.loginCustomerId } : {}),
         },
         body: JSON.stringify({ query: gaql }),
       }
@@ -201,7 +201,7 @@ export async function POST(req: NextRequest) {
 
     // 1) Criar orçamento diário
     const budgetRes = await fetch(
-      `https://googleads.googleapis.com/v18/customers/${cfg.customerId}/campaignBudgets:mutate`,
+      `https://googleads.googleapis.com/v23/customers/${cfg.customerId}/campaignBudgets:mutate`,
       {
         method: "POST",
         headers,
@@ -229,7 +229,7 @@ export async function POST(req: NextRequest) {
 
     // 2) Criar campanha de Pesquisa
     const campRes = await fetch(
-      `https://googleads.googleapis.com/v18/customers/${cfg.customerId}/campaigns:mutate`,
+      `https://googleads.googleapis.com/v23/customers/${cfg.customerId}/campaigns:mutate`,
       {
         method: "POST",
         headers,
