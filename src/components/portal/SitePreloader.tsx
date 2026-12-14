@@ -19,22 +19,21 @@ export function SitePreloader() {
 
     const fallbackTimer = setTimeout(() => {
       setFadeOut(true);
-      setTimeout(() => setLoading(false), 300);
-    }, 3500);
+      setTimeout(() => setLoading(false), 150);
+    }, 350);
 
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           clearTimeout(fallbackTimer);
-          setTimeout(() => setFadeOut(true), 150);
-          setTimeout(() => setLoading(false), 500);
+          setFadeOut(true);
+          setTimeout(() => setLoading(false), 180);
           return 100;
         }
-        const increment = prev < 50 ? 12 : prev < 85 ? 8 : 5;
-        return Math.min(prev + increment, 100);
+        return Math.min(prev + 35, 100);
       });
-    }, 35);
+    }, 20);
 
     return () => {
       clearInterval(interval);

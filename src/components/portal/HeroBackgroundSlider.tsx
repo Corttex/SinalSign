@@ -73,6 +73,8 @@ export function HeroBackgroundSlider() {
       {/* Imagens com Crossfade Suave e Efeito de Escala Ken Burns */}
       {HERO_SLIDES.map((slide, idx) => {
         const isActive = idx === currentIndex;
+        const isNext = idx === (currentIndex + 1) % HERO_SLIDES.length;
+        if (!isActive && !isNext) return null;
         return (
           <div
             key={slide.url}

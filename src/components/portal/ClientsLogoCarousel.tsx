@@ -283,7 +283,7 @@ function LogoCard({
         title={isClone ? undefined : `${client.name} — ${client.niche}`}
         width={client.width}
         height={client.height}
-        loading="eager"
+        loading="lazy"
         decoding="async"
         className={`w-auto h-auto client-logo object-contain select-none brightness-0 invert ${
           client.restingOpacity ?? "opacity-90"

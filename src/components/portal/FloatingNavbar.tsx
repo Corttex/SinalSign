@@ -21,6 +21,7 @@ interface FloatingNavbarProps {
 
 export function FloatingNavbar({ whatsappUrl }: FloatingNavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,21 +69,33 @@ export function FloatingNavbar({ whatsappUrl }: FloatingNavbarProps) {
           <SinalSignLogo showSubtitle={true} />
         </a>
 
-        {/* Menu com tipografia arquitetônica e entrada em cascata */}
-        <nav className="hidden xl:flex flex-1 justify-center items-center gap-6 2xl:gap-8 mx-6 2xl:mx-10 font-heading text-xs font-semibold tracking-wide text-neutral-300 whitespace-nowrap">
-          {NAV_LINKS.map((link, idx) => (
-            <motion.a
-              key={link.href}
-              href={link.href}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: EASE }}
-              whileHover={{ y: -2 }}
-              className="hover:text-accent-cyan transition-colors"
-            >
-              {link.label}
-            </motion.a>
-          ))}
+        {/* Menu com tipografia arquitetônica, maior espaçamento e linha inferior no hover/ativo */}
+        <nav className="hidden xl:flex flex-1 justify-center items-center gap-8 2xl:gap-11 mx-6 2xl:mx-10 font-heading text-sm font-semibold tracking-wide text-neutral-300 whitespace-nowrap">
+          {NAV_LINKS.map((link, idx) => {
+            const isActive = activeHref === link.href;
+            return (
+              <motion.a
+                key={link.href}
+                href={link.href}
+                onClick={() => setActiveHref(link.href)}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: EASE }}
+                whileHover={{ y: -2 }}
+                className={`group relative py-1.5 px-1 transition-colors ${
+                  isActive ? "text-accent-cyan" : "hover:text-accent-cyan"
+                }`}
+              >
+                <span>{link.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#303590] via-[#85BCD7] to-[#E06196] origin-left transition-transform duration-300 ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </motion.a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
